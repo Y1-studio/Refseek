@@ -9,11 +9,11 @@ fn seed(lib: &mut Library, source: &Path, files: &[(&str, &[u8])]) -> Res<()> {
         let path = source.join(name); fs::write(&path, content).map_err(err)?;
         let m = fs::metadata(&path).map_err(err)?;
         let mut v = vec![0.;768]; v[0] = 1.;
-        records.push(Record {path, hash:hash(content), size:m.len(),
+        records.push(Record {video_ms:None, path, hash:hash(content), size:m.len(),
             modified:m.modified().map_err(err)?.duration_since(std::time::UNIX_EPOCH).map_err(err)?.as_nanos(),
-            kind:"image".into(), snippet:String::new(), chunk:0, vector:v.into(), search_vector:Default::default()});
+            kind:"image".into(), snippet:String::new(), chunk:0, pdf:None, vector:v.into(), search_vector:Default::default()});
     }
-    lib.roots = vec![Root {info:RootInfo {path:source.into(), ..Default::default()}, records}]; lib.commit()
+    lib.roots = vec![Root {media:Default::default(),info:RootInfo {path:source.into(), ..Default::default()}, records}]; lib.commit()
 }
 fn setup(base: &Path, files: &[(&str, &[u8])]) -> Res<(Library, std::path::PathBuf)> {
     let source = base.join("source"); fs::create_dir_all(&source).map_err(err)?;

@@ -18,16 +18,16 @@ pub fn run(home: &Path, count: usize, dimension: usize) -> Res<serde_json::Value
         let metadata = fs::metadata(&path).map_err(err)?;
         let mut vector = vec![0.; 768];
         vector[axis] = 1.;
-        Ok(Record {path, hash: hash(content), size: metadata.len(),
+        Ok(Record {video_ms:None, path, hash: hash(content), size: metadata.len(),
             modified: metadata.modified().map_err(err)?.duration_since(std::time::UNIX_EPOCH).map_err(err)?.as_nanos(),
-            kind: "image".into(), snippet: String::new(), chunk: 0,
+            kind: "image".into(), snippet: String::new(), chunk: 0, pdf: None,
             vector: vector.into(), search_vector: Default::default()})
     };
     let mut records = Vec::new();
     for i in 0..count { records.push(make(source.join(format!("{i:06}.jpg")), &bytes, 0)?); }
     let mut library = Library::open_with_dimension(&base.join("library"), dimension)?;
-    library.roots = vec![Root {info: RootInfo {path: source.clone(), ..Default::default()}, records},
-        Root {info: RootInfo {path: other.clone(), ..Default::default()}, records: vec![
+    library.roots = vec![Root {media:Default::default(),info: RootInfo {path: source.clone(), ..Default::default()}, records},
+        Root {media:Default::default(),info: RootInfo {path: other.clone(), ..Default::default()}, records: vec![
             make(other.join("alternate.jpg"), &alternate, 1)?, make(other.join("original.jpg"), &bytes, 0)?]}];
     library.commit()?;
     let kinds: HashSet<String> = ["image".into()].into_iter().collect();

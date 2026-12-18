@@ -12,13 +12,15 @@ Keep the app in its own folder, such as `Documents\Art Search`. To make one, ope
 
 Leave several gigabytes free for its working files. On opening, a small startup window appears, followed by model-loading progress. Wait for loading to finish. The first launch takes longer because the app prepares its included resources.
 
-The left menu has **Search**, **Library**, and **Settings**.
+Choose the local library to work with files on this PC. Select **Search**, **Library** or **Settings** in the navigation bar. This guide includes examples from 2.2.0. See [the Desktop 2.5.0 changes](RELEASE_NOTES.md) for newer controls.
+
+## Use the web interface
+
+Desktop includes a web server. See [how to start it and share folders](RELEASE_NOTES.md). The old standalone Python Browser is deprecated.
 
 ## Add a picture folder
 
-[![Library controls and indexing progress](screenshots/library.png)](screenshots/library.png)
-
-1. Click **Library**, then **Browse…**.
+1. Click **Library**, then **Browseâ€¦**.
 2. Choose a folder of pictures. Refseek also looks inside its subfolders.
 3. Leave **image** checked for pictures. Images are selected by default; any file-type changes are remembered.
 4. Click **Add & index**.
@@ -41,8 +43,6 @@ You can search while indexing runs. Results use completed work saved in batches;
 
 ## Search with words
 
-[![Search description and reference-image controls](screenshots/search.png)](screenshots/search.png)
-
 Open **Search**. In **What are you looking for?**, type a description such as `a person sitting on the floor` or `a forest path in warm evening light`. Click **Search library**, then click a result to preview it.
 
 Start with a short description. If the results are too broad, add a detail and search again. If an old reference image is selected, click **Clear** beneath it for a text-only search. That removes the search example from the controls; your image file stays on disk.
@@ -51,7 +51,7 @@ Start with a short description. If the results are too broad, add a detail and s
 
 A reference image is the example Refseek compares against your collection. It can come from any folder, including one you haven't indexed.
 
-Click **Choose an image…**, or drag a picture from a Windows folder into the app. Select a matching feature, then click **Search library**.
+Click **Choose an imageâ€¦**, or drag a picture from a Windows folder into the app. Select a matching feature, then click **Search library**.
 
 | Feature | What it asks the search to match |
 | --- | --- |
@@ -70,7 +70,7 @@ For Style, start with the default **Contrastive style adapter**. **Current style
 
 **Aspect strength** sets how much the selected feature affects the ranking. Lower it to include more overall resemblance. Click **Search library** after adjusting it.
 
-Use **Change…** for another reference or **Clear** to remove it.
+Use **Changeâ€¦** for another reference or **Clear** to remove it.
 
 ## Combine a reference with words
 
@@ -84,13 +84,11 @@ For text-only searches, **Match all** combines the descriptions, while **Match a
 
 ## Refine results
 
-[![Negative-image, exclusion and folder controls](screenshots/refine.png)](screenshots/refine.png)
-
 Open **Refine results & search scope** for the following controls. Search again after changing them.
 
 ### Negative image
 
-A negative image is an example of what to move down the results. Click **Choose negative image…**, select a picture, and search again. **Negative image weight** sets how strongly it affects ranking.
+A negative image is an example of what to move down the results. Click **Choose negative imageâ€¦**, select a picture, and search again. **Negative image weight** sets how strongly it affects ranking.
 
 The comparison uses the whole negative image. It doesn't remove a particular object from the reference, and it can push down pictures you wanted. Use **Clear negative image** to remove its effect. The collapsed Refine heading indicates when a negative image is active.
 
@@ -108,11 +106,9 @@ The folder list starts with the indexed roots. Click **+** beside a folder to se
 
 Open a result's image preview and choose **Search this folder only** to repeat your search in the picture's immediate folder. Subfolders are excluded. **Search all folders** beside the main search button clears the folder filters and runs your search across the library again.
 
-These controls filter saved results. They don't remove files from the index or change what gets indexed. A label such as `H:\draw` is a folder's address on your computer; select its checkbox instead of typing the address.
+These controls filter saved results. They don't remove files from the index or change what gets indexed. A label such as `D:\Pictures\References` is a folder's address on your computer; select its checkbox instead of typing the address.
 
 ## Browse pictures
-
-[![Image preview with browsing controls](screenshots/viewer.png)](screenshots/viewer.png)
 
 Click a result for a large preview. **Previous / Next** or the arrow keys move through pictures: Left/Up goes back, Right/Down goes forward. **Esc** closes it. The preview keeps its size and position when pictures change.
 
@@ -133,8 +129,6 @@ Keep external drives connected when searching their pictures. If you move or ren
 You can keep a picture collection in its own folder beside the EXE. Refseek includes that collection's subfolders. Its private `data` folder and active index cache remain excluded.
 
 ## Change display settings
-
-[![Settings for scale, text, theme and result layout](screenshots/settings.png)](screenshots/settings.png)
 
 Open **Settings**. Changes save automatically.
 
@@ -210,7 +204,7 @@ Close normally with the X at the top right. Allow ongoing work time to finish cl
 
 For an error report, include the exact message or a screenshot, what you clicked, and the image or folder involved.
 
-[Back to the overview](../README.md) · [Build instructions](NATIVE_BUILDING.md)
+[Back to the overview](../README.md) Â· [Build instructions](NATIVE_BUILDING.md)
 
 ## Faster updates and content verification
 

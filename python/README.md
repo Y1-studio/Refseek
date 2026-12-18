@@ -1,8 +1,10 @@
 # Refseek Browser 2.2.0 source
 
+> **Deprecated since Desktop 2.5.0.** This guide covers the standalone Python Browser 2.2.0. For new setups, use the [Rust web server](../docs/RELEASE_NOTES.md). Keep your old installation and backups until you have rebuilt your index and accounts in Desktop.
+
 This folder contains the Python edition. Its launcher starts the bundled model server and opens a local page in the default browser. Closing the launcher with **Stop and exit** saves completed indexing work and stops its model process.
 
-For the Windows download, use [Refseek-Browser.exe](https://github.com/Y1-studio/Refseek/releases/latest/download/Refseek-Browser.exe) and follow the [browser guide](../docs/PYTHON_GUIDE.md). It includes Python and the model.
+For the Windows download, use [Refseek-Browser.exe](https://github.com/Y1-studio/Refseek/releases/download/v2.2.0/Refseek-Browser.exe) and follow the [browser guide](../docs/PYTHON_GUIDE.md). It includes Python and the model.
 
 ## Run from source on Windows
 

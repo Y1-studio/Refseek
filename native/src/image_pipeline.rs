@@ -44,6 +44,7 @@ impl Pool {
                 while !stop.load(Ordering::Relaxed) {
                     let job=match receiver.lock() {Ok(r)=>r.recv(),Err(_)=>break};
                     let Ok(job)=job else {break};
+                    let _stage=crate::debug_log::stage("file_preparation", ||serde_json::json!({"path":display_path(&job.path),"kind":job.kind}));
                     if stop.load(Ordering::Relaxed) {break;}
                     let start=Instant::now();let mut hashed=false;
                     let result=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||prepare(&job.path,&job.kind,&known,&stop,&mut hashed)))
@@ -89,7 +90,11 @@ impl Drop for Pool {
 fn prepare(path:&Path,kind:&str,known:&RwLock<HashSet<String>>,stop:&AtomicBool,hashed:&mut bool)->Res<Prepared>{
     let metadata=fs::metadata(path).map_err(err)?;
     if metadata.len()==0 {return Err("Empty file".into());}
-    if metadata.len()>256*1024*1024 {return Err("File exceeds 256 MiB".into());}
+    // PDFs are hashed as a stream and rendered one page at a time. They do not
+    // need the general whole-file media limit; keep a bounded PDF ceiling.
+    if let Some((limit,message))=crate::extract::source_limit(path,kind){
+        if metadata.len()>limit{return Err(message.into());}
+    }
     if stop.load(Ordering::Relaxed){return Err("Preparation cancelled".into());}
     // Hash the same owned bytes we decode. Keep the later source validation before
     // publishing vectors; this removes only the duplicate preparation read/hash.

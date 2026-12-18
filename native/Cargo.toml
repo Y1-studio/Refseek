@@ -1,8 +1,15 @@
 [package]
 name = "semantic-search-native"
-version = "2.2.0"
+version = "2.5.0"
 edition = "2024"
 rust-version = "1.92"
+
+[features]
+default = []
+# Only an explicitly opted-in private DEV bundle can load tutorial recordings.
+dev-tutorials = ["dev-index-reader"]
+desktop-debug = []
+dev-index-reader = []
 
 [dependencies]
 eframe = { version = "=0.34.3", default-features = false, features = ["default_fonts", "glow", "wgpu", "accesskit"] }
@@ -10,11 +17,32 @@ image = { version = "=0.25.10", default-features = false, features = ["png", "jp
 serde = { version = "=1.0.228", features = ["derive"] }
 serde_json = "=1.0.149"
 base64 = "=0.22.1"
+raw-window-handle = "=0.6.2"
+windows-core = "=0.62.2"
+crc32fast = "=1.5.3"
 sha2 = "0.10.9"
 zip = { version = "=2.4.2", default-features = false, features = ["deflate"] }
 matrixmultiply = "0.3.10"
-pdf-extract = "0.10"
-windows = { version = "=0.62.2", features = ["Win32_Foundation", "Win32_System_Com", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging", "Win32_UI_Controls", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_Storage_FileSystem", "Win32_Security"] }
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "query", "tokio"] }
+tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring", "tls12"] }
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+rcgen = { version = "=0.14.10", default-features = false, features = ["ring", "pem", "crypto"] }
+time = "=0.3.55"
+ring = "=0.17.14"
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "net", "time", "sync", "io-util", "macros"] }
+hyper = { version = "=1.12.0", features = ["server", "http1"] }
+hyper-util = { version = "=0.1.21", features = ["tokio", "service"] }
+http-body-util = "=0.1.5"
+httparse = "=1.10.1"
+rusqlite = { version = "=0.42.0", features = ["bundled"] }
+scrypt = { version = "=0.11.0", default-features = false }
+hmac = "=0.12.1"
+subtle = "=2.6.1"
+socket2 = "=0.6.5"
+url = "=2.5.8"
+pdf-extract = "=0.12.1"
+lopdf = { version = "0.42", default-features = false }
+windows = { version = "=0.62.2", features = ["Media_Editing", "Media_MediaProperties", "Graphics_Imaging", "Data_Pdf", "Foundation", "Storage", "Storage_Streams", "UI", "Win32_System_WinRT", "Win32_Foundation", "Win32_System_Com", "Win32_Media_MediaFoundation", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging", "Win32_UI_Controls", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_Time", "Win32_Storage_FileSystem", "Win32_Security"] }
 
 [profile.release]
 opt-level = 3

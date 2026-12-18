@@ -48,8 +48,10 @@ fn verify_backend(assets: &Path, kind: &str) -> Res<()> {
 }
 impl Drop for Runtime {
     fn drop(&mut self) {
+        crate::debug_event!("owned_model_stopping", serde_json::json!({"pid":self.child.id(),"prior_exit":format!("{:?}",self.child.try_wait())}));
         let _ = self.child.kill();
         let _ = self.child.wait();
+        crate::debug_event!("owned_model_stopped", serde_json::json!({"pid":self.child.id()}));
     }
 }
 pub fn assets(
@@ -58,6 +60,11 @@ pub fn assets(
     cancel: &AtomicBool,
     progress: &dyn Fn(String),
 ) -> Res<PathBuf> {
+    let path=resolve_assets(home,explicit,cancel,progress)?;
+    crate::pdf_text::configure(&path);
+    Ok(path)
+}
+fn resolve_assets(home:&Path, explicit:Option<&Path>, cancel:&AtomicBool, progress:&dyn Fn(String))->Res<PathBuf> {
     if let Some(p) = explicit {
         return canonical(p);
     }

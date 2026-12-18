@@ -40,3 +40,12 @@
 .vscode/
 Thumbs.db
 Desktop.ini
+
+*.f32
+*.mp4
+*.sqlite*
+*.key
+*.pem
+*.pfx
+*.pdb
+**/tutorials/guide14/

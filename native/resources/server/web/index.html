@@ -1,0 +1,1942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refseek Browser Debug</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg:#0e1116; --surface:#161b22; --surface2:#161b22; --inset:#161b22;
+    --border:#30363d; --border-soft:#21262d;
+    --text:#e6edf3; --muted:#8b949e; --faint:#6e7681;
+    --accent:#1f6feb; --accent-hi:#58a6ff; --accent-ink:#fff;
+    --accent-soft:rgba(31,111,235,.15);
+    --green:#7ee787; --red:#f85149;
+    --header:rgba(14,17,22,.9); --ui-zoom:1; --card-width:230px; --thumb-height:155px;
+    --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  }
+  :root[data-theme="light"] {
+    color-scheme:light; --bg:#f2f5f9; --surface:#fff; --surface2:#edf1f6; --inset:#f7f9fc;
+    --border:#9eabb9; --border-soft:#cbd3dd; --text:#182536; --muted:#425366; --faint:#526477;
+    --accent:#185bc0; --accent-hi:#0d4eaa; --green:#12683a; --red:#ad2222; --header:rgba(242,245,249,.94);
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none!important; }
+  :root[data-account="guest"] #method_report { display:none!important; }
+  .aspectbox { border:1px solid var(--border); border-radius:12px; padding:14px 16px;
+      margin-bottom:16px; background:var(--inset); }
+  .aspectbox .bar { gap:7px; margin-bottom:8px; }
+  .aspect { padding:8px 12px; font-size:0.78125rem; font-weight:600; }
+  .aspect[aria-pressed=true] { background:var(--accent); border-color:var(--accent-hi); }
+  .aspectbox label { color:var(--muted); font-size:0.75rem; }
+  #focus_strength { flex:1; max-width:330px; accent-color:var(--accent-hi); }
+  #focus_hint { color:var(--muted); font-size:0.75rem; margin:0; }
+  #focus_amount { min-width:40px; font:0.75rem var(--mono); }
+  .chip:disabled { opacity:.55; }
+  .drop img { max-width:100%; object-fit:contain; }
+  body { margin:0; font:0.9375rem/1.55 var(--sans); background:var(--bg); color:var(--text);
+      min-height:100vh; }
+  header { position:sticky; top:0; z-index:10; padding:16px 22px 13px;
+      background:var(--header); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border-soft); }
+  :root[data-large-ui] header { position:static; }
+  header .wrap { max-width:1080px; margin:0 auto; }
+  h1 { font-size:1.25rem; margin:0 0 3px; font-weight:650; letter-spacing:0; }
+  .sub { color:var(--muted); font-size:0.78125rem; font-family:var(--mono); }
+  main { padding:22px 22px 70px; max-width:1080px; margin:0 auto; }
+  .panel { border:1px solid var(--border-soft); border-radius:18px; padding:20px 22px;
+      margin-bottom:22px; background:var(--surface); }
+  .panel.index { border-radius:12px; background:var(--inset); }
+  header .wrap, .panel { zoom:var(--ui-zoom); }
+  .navtabs { display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center; }
+  .navtabs [role=tab] { background:transparent;border-color:transparent;color:var(--muted);padding:9px 18px; }
+  .navtabs [aria-selected=true] { background:var(--accent-soft);border-color:var(--accent);color:var(--text); }
+  .tabbadge { display:inline-block;font:0.6875rem var(--mono);margin-left:7px;color:var(--green); }
+  .tools { margin-top:8px;font-size:0.75rem;color:var(--muted); }
+  .tools summary,.refine summary { cursor:pointer; }
+  .tools a { display:inline-block;color:var(--accent-hi);margin:7px 14px 0 0;text-decoration:none; }
+  .refine { margin:10px 0 16px;border:1px solid var(--border-soft);border-radius:12px;padding:10px 14px;color:var(--muted); }
+  .refine[open] summary { margin-bottom:12px; }
+  .libraryintro { color:var(--muted);font-size:0.8125rem;margin-top:-5px; }
+  .rootrow .rname { white-space:normal;word-break:break-word; }
+  #dataloc, #index_backend, #indexreport, #idxstatus { overflow-wrap:anywhere; min-width:0; }
+  .rootstorage { margin-top:4px;font:0.6875rem var(--mono);color:var(--faint); }
+  .rootrow { flex-wrap:wrap; }
+  .panel > h2 { font-size:0.9375rem; color:var(--text); margin:0 0 14px; font-weight:600; }
+  .panel h3 { font-size:0.8125rem; color:var(--muted); margin:18px 0 8px; font-weight:600; }
+  .panel h3:first-of-type { margin-top:0; }
+  .hint { color:var(--faint); font-size:0.75rem; margin-top:7px; }
+  .bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .bar:last-child { margin-bottom:0; }
+  input[type=search], input[type=text] { flex:1 1 340px; padding:12px 15px; border-radius:12px;
+      border:1px solid var(--border); background:var(--inset); color:var(--text); font-size:0.9375rem;
+      outline:none; transition:border-color .15s, box-shadow .15s; min-width:0; font-family:var(--sans); }
+  #q { font-size:1.125rem; padding:15px 18px; border-radius:14px; }
+  #q::placeholder { color:var(--faint); }
+  input[type=search]:focus, input[type=text]:focus, input[type=number]:focus, select:focus {
+      border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  input[type=number] { width:76px; padding:11px 10px; border-radius:12px; font-family:var(--mono);
+      border:1px solid var(--border); background:var(--inset); color:var(--text); outline:none; }
+  input.want { flex:1 1 340px; padding:10px 14px; border-radius:12px;
+      border:1px dashed var(--border); background:var(--inset); color:var(--text); font-size:0.875rem; outline:none; }
+  select { padding:11px 12px; border-radius:12px; border:1px solid var(--border);
+      background:var(--inset); color:var(--text); outline:none; font-family:var(--sans); }
+  button { padding:11px 20px; border-radius:12px; border:1px solid #30363d;
+      background:#238636; color:#fff; font-weight:700; font-size:0.875rem;
+      cursor:pointer; transition:filter .12s, transform .05s; white-space:nowrap;
+      font-family:var(--sans); }
+  button:hover { filter:brightness(1.12); }
+  button:active { transform:translateY(1px); }
+  button.ghost { background:var(--surface2); color:var(--text); border-color:var(--border); font-weight:500; }
+  button.ghost:hover { border-color:var(--faint); background:#1d2431; }
+  button.danger { background:transparent; color:var(--red); border-color:rgba(248,81,73,.4); }
+  button.danger:hover { background:rgba(248,81,73,.12); border-color:var(--red); }
+  button:disabled { opacity:.4; cursor:default; transform:none; }
+  button:focus-visible, input:focus-visible, select:focus-visible, .chip:focus-visible {
+      outline:2px solid var(--accent); outline-offset:2px; }
+  @media (prefers-reduced-motion:reduce) {
+    * { animation:none !important; transition:none !important; }
+  }
+  .chips { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; align-items:center; }
+  .chip { padding:5px 12px; border-radius:999px; border:1px solid var(--border);
+      background:var(--surface2); color:var(--muted); font-size:0.78125rem; cursor:pointer;
+      user-select:none; transition:color .12s, border-color .12s; font-family:var(--mono); }
+  .chip:hover { border-color:var(--faint); color:var(--text); }
+  .chip.on { background:var(--accent); border-color:var(--accent); color:#fff;
+      font-weight:600; }
+  .drop { border:1.5px dashed var(--border); border-radius:12px; padding:14px 16px;
+      text-align:center; color:var(--muted); margin-bottom:16px; font-size:0.8125rem;
+      display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;
+      background:var(--inset); transition:border-color .15s; }
+  .drop.over { border-color:var(--accent); color:var(--text); }
+  .drop.small { padding:9px 12px; font-size:0.75rem; }
+  .drop.small img { max-height:56px; }
+  .drop img { max-height:90px; vertical-align:middle; border-radius:8px; }
+  #rmimg { padding:4px 12px; margin-left:4px; }
+  #results { columns:var(--card-width); column-gap:12px; }
+  .card { background:var(--surface); border:1px solid var(--border-soft); border-radius:10px;
+      overflow:hidden; display:flex; flex-direction:column; text-decoration:none; color:inherit; break-inside:avoid; margin-bottom:12px;
+      transition:border-color .12s; }
+  .card:hover { border-color:var(--accent); }
+  .thumb { min-height:80px; background:var(--inset) center/cover no-repeat; display:flex;
+      align-items:center; justify-content:center; font-size:2.25rem; color:var(--faint); }
+  .thumb img { display:block; width:100%; height:auto; object-fit:contain; }
+  .thumb-unavailable { padding:12px; text-align:center; font-size:0.8125rem; color:var(--muted); }
+  .body { padding:11px 13px 12px; display:flex; flex-direction:column; gap:2px; }
+  .kind { font-size:0.6875rem; color:var(--green); font-weight:700; font-family:var(--mono); }
+  .name { font-weight:600; font-size:0.84375rem; word-break:break-all; }
+  .result-path { display:none; overflow-wrap:anywhere; color:var(--muted); }
+  .show-paths .result-path { display:block; }
+  .hide-scores .result-score { display:none; }
+  .compact-cards .body { padding:5px 8px; }
+  .compact-cards .snip { display:none; }
+  .settings-grid { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+  .settings-grid label { display:flex; gap:.45rem; align-items:center; flex-wrap:wrap; }
+  .snip { color:var(--muted); font-size:0.75rem; max-height:57px; overflow:hidden; }
+  .meta { display:flex; justify-content:space-between; align-items:center; color:var(--faint);
+      font-size:0.6875rem; margin-top:8px; font-family:var(--mono); }
+  .meta .result-score { background:var(--surface2); border:1px solid var(--border);
+      border-radius:999px; padding:1px 9px; color:var(--muted); }
+  .status { color:var(--muted); font-size:0.78125rem; margin-bottom:12px; font-family:var(--mono); }
+  .status:empty { display:none; }
+  .err { color:var(--red); }
+  .lab { font-size:0.78125rem; color:var(--muted); align-self:center; margin-right:2px; }
+  label.check { display:inline-flex; align-items:center; gap:8px; font-size:0.8125rem; color:var(--muted);
+      cursor:pointer; }
+  label.check:hover { color:var(--text); }
+  input[type=checkbox] { width:15px; height:15px; accent-color:var(--accent); cursor:pointer; }
+  input[type=range] { flex:1 1 200px; accent-color:var(--accent); cursor:pointer; }
+  .idxbar { display:flex; gap:8px; flex-wrap:wrap; }
+  .idxbar input { flex:1 1 300px; padding:11px 14px; border-radius:12px;
+      border:1px solid var(--border); background:var(--inset); color:var(--text); font-size:0.875rem;
+      outline:none; min-width:0; }
+  .idxrow { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  .idxrow .spacer { flex:1; }
+  #idxstatus { margin:10px 0 0; }
+  #idxstatus:empty { display:none; }
+  .idxtrack { display:none; height:8px; background:#20262f; border-radius:5px; overflow:hidden;
+      margin:12px 0 4px; }
+  .idxfill { height:100%; width:0; background:var(--accent); border-radius:5px; transition:width .5s; }
+  .idxtrack.indet .idxfill { width:35%; transition:none; animation:idxslide 1.1s infinite ease-in-out; }
+  @keyframes idxslide { 0%{margin-left:-35%} 100%{margin-left:100%} }
+  .idxfoot { display:flex; gap:10px; align-items:flex-start; margin-top:10px; }
+  .idxfoot .status { flex:1; margin:0; }
+  .pager { display:flex; gap:12px; align-items:center; justify-content:center; margin:18px 0 6px; }
+  .pager[hidden] { display:none; }
+  .pager button { padding:8px 18px; font-size:0.8125rem; }
+  .rootrow { display:flex; gap:10px; align-items:center; padding:8px 12px;
+      border:1px solid var(--border-soft); border-radius:10px; margin-bottom:8px;
+      background:var(--inset); }
+  .rootrow .rname { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis;
+      white-space:nowrap; font-family:var(--mono); font-size:0.78125rem; }
+  .rootrow .rcounts { color:var(--faint); font-size:0.71875rem; font-family:var(--mono);
+      white-space:nowrap; }
+  .rootrow button { padding:6px 12px; font-size:0.78125rem; }
+  #foldertree { max-height:18rem; overflow:auto; }
+  .folder-filter-row { display:flex; align-items:center; flex-wrap:wrap; gap:0.45rem; margin:0.2rem 0; }
+  .folder-toggle { padding:0.15rem; width:2rem; flex:none; }
+  .folder-label { min-width:0; overflow-wrap:anywhere; }
+  html { scrollbar-gutter:stable; }
+  #lightbox { position:fixed; inset:0; z-index:50; display:flex; align-items:center;
+      justify-content:center; box-sizing:border-box; width:100%; height:100%; max-width:none; max-height:none;
+      margin:0; border:0; color:inherit; background:transparent; padding:24px; }
+  #lightbox[hidden] { display:none; }
+  #lb-back { position:absolute; inset:0; background:rgba(4,6,10,.82); }
+  #lb-box { position:relative; margin:0; width:min(960px,calc(100vw - 48px)); height:min(760px,calc(100dvh - 48px));
+      display:flex; flex-direction:column; background:var(--surface);
+      border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+  #lb-stage { flex:1; min-height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#000; }
+  #lb-img { display:block; width:100%; height:100%; object-fit:contain; }
+  #lb-img[hidden] { display:none; }
+  #lb-box figcaption { padding:12px 16px 14px; }
+  #lb-box figcaption { max-height:58%; overflow:auto; }
+  #lb-name { font-weight:650; font-size:0.875rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #lb-meta { color:var(--muted); font-size:0.75rem; font-family:var(--mono); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #lb-nav { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:8px; }
+  #lb-position { min-width:110px; text-align:center; font-size:0.75rem; }
+  #lb-snip { color:var(--muted); font-size:0.78125rem; margin-top:8px; max-height:120px;
+      overflow:auto; white-space:pre-wrap; }
+  #lb-snip:empty { display:none; }
+  .lbrow { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  @media (max-width:640px) {
+    header { padding:12px 14px 10px; }
+    main { padding:14px 14px 60px; }
+    .panel { padding:14px 14px; }
+    #results { gap:10px; }
+    .thumb { height:110px; }
+  }
+
+  /* Pixel Windows: supplied Refseek artwork and classic square window frames. */
+  .pixel-mark,.pixel-mascot {display:none;}
+  .interface-switch {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;font-size:.82rem;}
+  .interface-switch select {width:auto;max-width:100%;}
+  :root[data-interface="pixel"] {
+    --bg:#101b23;--surface:#303846;--surface2:#263440;--inset:#060e15;
+    --border:#7bacb4;--border-soft:#5c7c89;--text:#fff6e5;--muted:#b4c7cc;--faint:#9eb5bc;
+    --accent:#2b8cac;--accent-hi:#9ef4e7;--accent-soft:#254554;--accent-ink:#fff6e5;
+    --green:#9ef4e7;--header:#14232c;
+  }
+  :root[data-interface="pixel"][data-theme="light"] {
+    --bg:#e8efdf;--surface:#fff6e5;--surface2:#d6e1d8;--inset:#f8fff6;
+    --border:#4d6e79;--border-soft:#7e9b9d;--text:#060e15;--muted:#375461;--faint:#466574;
+    --accent:#236e88;--accent-hi:#07516b;--accent-soft:#cae6df;--header:#d6e1d8;
+  }
+  :root[data-interface="pixel"] body {
+    background-color:var(--bg);
+    background-image:linear-gradient(#9ef4e70b 1px,transparent 1px),linear-gradient(90deg,#9ef4e70b 1px,transparent 1px);
+    background-size:32px 32px;
+  }
+  :root[data-interface="pixel"] header {border-bottom:3px solid #2b8cac;box-shadow:0 3px 0 #060e15;backdrop-filter:none;}
+  :root[data-interface="pixel"] header .wrap {position:relative;}
+  :root[data-interface="pixel"] .brand-name {display:none;}
+  :root[data-interface="pixel"] .pixel-mark {display:inline-block;width:168px;height:28px;image-rendering:pixelated;vertical-align:middle;margin-right:12px;}
+  :root[data-interface="pixel"][data-theme="light"] .pixel-mark {background:#303846;padding:4px;box-sizing:content-box;}
+  :root[data-interface="pixel"] .pixel-mascot {display:block;position:absolute;right:20px;bottom:16px;width:74px;height:auto;image-rendering:pixelated;pointer-events:none;}
+  :root[data-interface="pixel"] .navtabs {padding-right:105px;}
+  :root[data-interface="pixel"] .panel,:root[data-interface="pixel"] .card,:root[data-interface="pixel"] #lb-box {
+    border:2px solid var(--border);border-radius:0;box-shadow:3px 3px 0 #060e15,5px 5px 0 #2b8cac;
+  }
+  :root[data-interface="pixel"] h2,:root[data-interface="pixel"] h3 {font-family:var(--mono);text-transform:uppercase;letter-spacing:1px;}
+  :root[data-interface="pixel"] .panel>h2 {background:#2b8cac;color:#fff6e5;padding:8px 10px;border:1px solid #9ef4e7;margin-bottom:18px;}
+  :root[data-interface="pixel"] button,:root[data-interface="pixel"] select,:root[data-interface="pixel"] input,:root[data-interface="pixel"] textarea {
+    border-radius:0;font-family:var(--mono);border:2px solid var(--border);box-shadow:inset 1px 1px 0 #c5d8d866,inset -1px -1px 0 #060e1580;
+  }
+  :root[data-interface="pixel"] button:hover {outline:1px solid #9ef4e7;outline-offset:1px;}
+  :root[data-interface="pixel"] button:active {box-shadow:inset 2px 2px 0 #060e15;transform:translate(1px,1px);}
+  :root[data-interface="pixel"] .chip {border-radius:0;border:1px solid var(--border);font-family:var(--mono);}
+  :root[data-interface="pixel"] .drop,:root[data-interface="pixel"] .refine {border-radius:0;border:1px solid var(--border-soft);}
+  :root[data-interface="pixel"] .kind,:root[data-interface="pixel"] .meta {font-family:var(--mono);}
+  :root[data-interface="pixel"] :focus-visible {outline:2px dashed var(--accent-hi);outline-offset:3px;}
+  @media(max-width:720px) {
+    :root[data-interface="pixel"] .pixel-mascot {display:none;}
+    :root[data-interface="pixel"] .navtabs {padding-right:0;}
+    :root[data-interface="pixel"] .pixel-mark {width:126px;height:21px;}
+  }
+</style>
+<link rel="stylesheet" href="/ui-assets/cobalt.css"><link rel="stylesheet" href="/ui-assets/folder-map.css"><link rel="stylesheet" href="/ui-assets/pdf-reader.css"></head>
+<body>
+<header>
+  <div class="wrap">
+    <h1><span class="brand-name">Refseek</span><img class="pixel-mark" src="/ui-assets/wordmark.svg" alt="Refseek"> <span class="lab" id="appversion">Browser Debug</span></h1>
+    <div class="sub" id="sub">loading index…</div>
+    <img class="pixel-mascot" src="/ui-assets/mascot.png" alt="" aria-hidden="true">
+    <details class="tools"><summary>Tools & reports</summary>
+      <a href="/match">Picture ↔ text match</a><a href="/focus">Compare image aspects</a>
+      <a href="/style-report">Style adapter comparison</a><a href="/research">Aspect research</a>
+    </details>
+    <nav class="navtabs" role="tablist" aria-label="Workspace">
+      <button id="search_tab" role="tab" aria-selected="true" aria-controls="search_panel">Search</button>
+      <button id="map_tab" role="tab" aria-selected="false" aria-controls="map_panel" tabindex="-1">Map</button>
+      <button id="library_tab" role="tab" aria-selected="false" aria-controls="library_panel" tabindex="-1">Library & indexing <span class="tabbadge" id="library_badge"></span></button>
+      <button id="settings_tab" role="tab" aria-selected="false" aria-controls="settings_panel" tabindex="-1">Settings</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="panel" id="search_panel" role="tabpanel" aria-labelledby="search_tab">
+    <h2>Search</h2>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search images, PDFs, docs, code… (Enter)">
+    </div>
+    <div class="bar">
+      <input id="k" type="number" value="24" min="1" max="200" title="results per page">
+      <button id="go">Search</button>
+      <button class="ghost" id="searchall" hidden>Search all folders</button>
+      <button class="ghost" id="clear">Clear</button>
+    </div>
+    <div id="folderonly" class="hint" hidden></div>
+    <details class="refine" id="refine_search"><summary id="refine_label">Refine search · extra terms & exclusions</summary>
+    <div class="bar">
+      <input id="nx" type="search" placeholder="Exclude… (optional)" title="things you do not want to see">
+      <input id="nxw" type="number" value="0.5" min="0" max="2" step="0.1" title="exclude strength: how hard the Exclude term pushes results down">
+    </div>
+    <div id="wants"></div>
+    <div class="bar">
+      <button class="ghost" id="addwant" title="match another thing as well">+ want</button>
+      <select id="combine" hidden title="how multiple wants combine">
+        <option value="avg">match all</option>
+        <option value="max">match any</option>
+      </select>
+    </div>
+    <div class="drop small" id="dropneg">
+      <img id="negpreview" hidden alt="">
+      <span id="negdropmsg">Drop an image here to ignore its look (optional)</span>
+      <button id="chooseneg" class="ghost">Choose ignore-image</button>
+      <input id="negfile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" hidden>
+      <input id="negw" type="number" value="1.0" min="0" max="2" step="0.1" title="ignore-image strength">
+      <button id="rmneg" class="ghost" hidden title="remove ignore-image">×</button>
+    </div>
+    </details>
+    <div class="chips" id="chips"></div>
+    <details class="refine" id="folderfilters" hidden>
+      <summary>Folders and subfolders</summary>
+      <p class="hint">Open a folder with +. Include and Skip apply to its subfolders. Deeper rules take precedence. With no Include rules, Refseek searches every folder except those you skip.</p>
+      <div class="bar"><button class="ghost" id="collapsefolders">Collapse all</button><button class="ghost" id="clearfolders">Clear folder filters</button><span class="hint" id="foldercount"></span></div>
+      <div id="foldertree"></div>
+    </details>
+    <div class="drop" id="drop">
+      <img id="preview" hidden alt="">
+      <span id="dropmsg">Drop a full image here, or choose one to search visually</span>
+      <button id="chooseimage" class="ghost">Choose image</button>
+      <input id="imagefile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" hidden>
+      <button id="rmimg" class="ghost" hidden title="remove image">×</button>
+    </div>
+    <div class="aspectbox" aria-label="Image aspect search">
+      <div class="bar" id="focus_modes" role="group" aria-label="Match image by">
+        <span class="lab">Match image by:</span>
+        <button class="ghost aspect" data-focus="original" aria-pressed="true">Similarity</button>
+        <button class="ghost aspect" data-focus="subject" aria-pressed="false">Subject</button>
+        <button class="ghost aspect" data-focus="style" aria-pressed="false">Style</button>
+        <button class="ghost aspect" data-focus="pose" aria-pressed="false">Pose</button>
+        <button class="ghost aspect" data-focus="viewpoint" aria-pressed="false">Viewpoint</button>
+        <button class="ghost aspect" data-focus="composition" aria-pressed="false">Composition</button>
+        <button class="ghost aspect" data-focus="color" aria-pressed="false">Color palette</button>
+        <button class="ghost aspect" data-focus="lighting" aria-pressed="false">Lighting</button>
+      </div>
+      <div class="bar" id="focus_slider" hidden>
+        <label for="focus_strength">Aspect strength</label>
+        <input id="focus_strength" type="range" min="0" max="100" value="100" step="5">
+        <output id="focus_amount" for="focus_strength">100%</output>
+      </div>
+      <div class="bar" id="method_row" hidden>
+        <label for="aspect_method">Search method</label>
+        <select id="aspect_method">
+          <option value="baseline">Existing method (v1.7B)</option>
+        </select>
+        <a id="method_report" href="/style-report" style="color:var(--accent-hi);font-size:12px">Compare style results</a>
+      </div>
+      <p id="focus_hint">Upload a full image, or open a result and choose “Use as reference”. No cropping needed.</p>
+      <p class="hint" id="method_hint" hidden></p>
+      <p class="hint" id="style_bundle_hint">Checking installed style adapters…</p>
+    </div>
+    <div class="bar" id="blendrow" hidden>
+      <span class="lab">text</span>
+      <input id="blend" type="range" min="0" max="100" value="50" step="5"
+             title="balance between the image sample and the text query">
+      <span class="lab">image</span>
+      <span class="lab" id="blendinfo">image 50 · text 50</span>
+    </div>
+    <div class="status" id="status"></div>
+    <div id="results"></div>
+    <div class="pager" id="pager" hidden>
+      <button class="ghost" id="prevb">← Prev</button>
+      <span id="pageinfo" class="lab"></span>
+      <button class="ghost" id="nextb">Next →</button>
+    </div>
+  </section>
+  <section class="panel" id="map_panel" role="tabpanel" aria-labelledby="map_tab" hidden></section>
+  <section class="panel index" id="library_panel" role="tabpanel" aria-labelledby="library_tab" hidden>
+    <h2>Library & indexing</h2>
+    <p class="libraryintro">Each scanned folder has its own index and vectors. Update one folder here, or search across them in the Search tab.</p>
+    <p class="hint" id="storage_summary"></p>
+    <div class="hint" id="dataloc" style="margin:-6px 0 4px"></div>
+    <h3>Library folders</h3>
+    <div id="rootslist"></div>
+    <div class="hint" id="norootsh" hidden>No folders indexed yet — add one below.</div>
+    <h3>Add a folder</h3><div class="idxrow"><label><input id="add-spicy" type="checkbox"> Spicy</label><label><input id="add-degenerate" type="checkbox"> Degenerate</label><label><input id="add-course" type="checkbox"> Course</label></div>
+    <div class="idxbar">
+      <input id="folder" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Folder to add & index, e.g. ~/Pictures or /home/dim/Documents">
+      <button id="doidx" title="Index this folder (existing folders stay indexed)">Index</button>
+    </div>
+    <div class="idxrow">
+      <label class="check" title="When off, only the folder above is scanned; the rest of the index is left untouched">
+        <input type="checkbox" id="rescan"> update the other indexed folders too</label>
+      <span class="spacer"></span>
+      <button class="ghost" id="reidx" title="Rescan all indexed folders (incremental)">Update all folders</button>
+    </div>
+    <h3>File types to index</h3>
+    <div class="chips" id="kchips" style="margin-bottom:6px"></div>
+    <div class="hint">Only ticked types get indexed — update a folder or choose Update all folders to apply changes.
+      This choice is saved for future runs.</div>
+    <h3>Progress</h3>
+    <p class="hint" id="index_backend"></p>
+    <div class="idxtrack" id="idxtrack"><div class="idxfill" id="idxfill"></div></div>
+    <div class="idxfoot">
+      <div class="status" id="idxstatus"></div>
+      <button class="ghost" id="cancelb" hidden title="Stop indexing now (embedded work stays saved)">Cancel</button>
+    </div>
+    <div class="bar">
+      <button class="ghost" id="cleanupindex">Clean up old snapshots</button>
+      <button class="ghost" id="indexdetails">Show latest indexing details</button>
+    </div>
+    <p class="hint" id="cleanupresult" aria-live="polite"></p>
+    <div id="indexreport" hidden></div>
+  </section>
+  <section class="panel" id="settings_panel" role="tabpanel" aria-labelledby="settings_tab" hidden>
+    <h2 id="settings_title">Settings</h2>
+    <div id="account_controls" class="bar cobalt-session" hidden>
+      <span id="signed-in-account" class="cobalt-session-name"></span>
+      <button type="button" id="sign_out" class="ghost">Log out</button>
+    </div>
+    <p class="hint" id="client_settings_hint" hidden>Appearance and result preferences are saved in this browser.</p>
+    <h3>Search results</h3>
+    <label class="check"><input type="checkbox" id="ignore-useless-pages" checked> Ignore useless pages</label>
+    <h3>Appearance</h3>
+    <label class="check"><input type="checkbox" id="show-spicy"> Show spicy content</label>
+    <label class="check"><input type="checkbox" id="show-degenerate"> Show degenerate content</label>
+    <div class="settings-grid">
+      <label>UI scale <input id="ui_zoom" type="range" min="75" max="200" value="110" step="5"><output id="ui_zoom_value">110%</output></label>
+      <label>Text size <input id="ui_text" type="range" min="12" max="24" value="16"><output id="ui_text_value">16</output></label>
+      <label>Card width <input id="ui_cards" type="range" min="160" max="380" value="230" step="10"></label>
+      <label>Thumbnail height <input id="ui_thumbs" type="range" min="90" max="300" value="155" step="5"></label>
+      <label>Results per page <input id="ui_results" type="number" min="1" max="200" value="24"></label>
+      <label>Theme <select id="ui_layout_theme">
+        <option value="pixel-sidebar">Pixel Side</option>
+        <option value="cobalt-gelatin">Modern Side</option>
+      </select></label>
+      <label class="check"><input id="ui_show_ad" type="checkbox" checked> Show Photo Chat ad</label>
+      <label>Color mode <select id="ui_theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label><input id="ui_pin_header" type="checkbox"> Keep top bar visible while scrolling</label>
+      <label><input id="ui_compact" type="checkbox"> Compact cards</label>
+      <label><input id="ui_scores" type="checkbox" checked> Show scores</label>
+      <label><input id="ui_names" type="checkbox" checked> Show file names</label>
+      <label id="ui_paths_option"><input id="ui_paths" type="checkbox"> Show full paths</label>
+    </div>
+    <div id="index-dim-controls"><h3>Indexing</h3>
+      <label>CPU preparation workers <input id="prepareworkers" type="number" min="1" step="1" value="2"></label>
+      <p class="hint">Defaults to two workers. Your count and file-type selections are remembered for future runs.</p>
+      <h3>Library</h3>
+      <label>Index dimensions <select id="indexdim"></select></label>
+      <p class="hint" id="dimension_note" aria-live="polite"></p>
+      <div id="dimension_sizes"></div></div>
+  </section>
+  <dialog id="lightbox" aria-labelledby="lb-name" hidden>
+    <div id="lb-back"></div>
+    <figure id="lb-box">
+      <div id="lb-reader-actions" hidden>
+        <button type="button" id="lb-open-reader">Open reader</button>
+        <button type="button" id="lb-resume-reader" hidden></button>
+        <button type="button" id="lb-save-pdf-page">Save page as PNG</button>
+        <button type="button" id="lb-download-pdf">Download PDF</button>
+        <button type="button" id="lb-close-pdf" class="ghost">Close</button>
+        <span id="lb-reader-status" role="status"></span>
+        <span id="lb-reader-export-status" role="status"></span>
+      </div>
+      <div id="lb-pdf-nav" hidden role="group" aria-label="PDF pages">
+        <button id="lb-pdf-prev" class="ghost">← Previous page</button>
+        <label for="lb-pdf-page">Page <input id="lb-pdf-page" type="number" min="1" step="1" inputmode="numeric"></label>
+        <span id="lb-pdf-total"></span>
+        <button id="lb-pdf-next" class="ghost">Next page →</button>
+        <button type="button" id="lb-pdf-only">Search only this PDF</button>
+      </div>
+      <div id="lb-pages" hidden role="group" aria-label="PDF page thumbnails"></div>
+      <div id="lb-stage"><img id="lb-img" alt=""><button type="button" id="lb-page-reader" aria-label="Open this page in PDF reader" hidden></button></div>
+      <figcaption>
+        <div id="lb-nav"><button id="lb-prev" class="ghost">← Previous</button><span id="lb-position"></span><button id="lb-next" class="ghost">Next →</button></div>
+        <div id="lb-name"></div>
+        <div id="lb-scope-row">
+          <span id="lb-score" class="result-score" hidden></span>
+          <button type="button" id="lb-skip" class="ghost" aria-expanded="false" aria-controls="lb-skip-options" hidden>Skip</button>
+          <div id="lb-skip-options" hidden>
+            <button type="button" id="lb-skip-pdf" class="ghost">Skip this PDF</button>
+            <button type="button" id="lb-skip-folder" class="ghost">Skip this folder</button>
+            <button type="button" id="lb-jump-map" class="ghost">Jump to Map</button>
+          </div>
+          <div id="lb-meta"></div>
+        </div>
+        <div id="lb-snip"></div>
+        <div class="lbrow">
+          <button id="lb-open">Open original</button>
+          <button id="lb-reference" class="ghost" hidden>Use as reference</button>
+          <button id="lb-favorite" type="button" class="ghost map-favorite" hidden><span class="map-star" aria-hidden="true"></span><span>Favorite</span></button>
+          <button id="lb-negative" class="ghost" hidden>Use negative</button>
+          <button id="lb-folder" class="ghost" hidden>Search this folder only</button>
+          <button type="button" id="lb-report-useless" class="ghost ignore-preview-item" hidden>Ignore this image</button>
+          <button class="ghost" id="lb-close">Close</button>
+        </div>
+        <p class="hint" id="lb-useless-status" role="status" hidden></p>
+      </figcaption>
+    </figure>
+  </dialog>
+  <dialog id="pdf-reader" aria-labelledby="pdf-reader-name">
+    <div class="pdf-reader-titlebar">
+      <h2 id="pdf-reader-name">PDF reader</h2>
+      <div class="pdf-reader-title-actions">
+        <button type="button" id="pdf-reader-download" aria-label="Download PDF"><span class="pdf-reader-full-label">Download PDF</span><span class="pdf-reader-short-label" aria-hidden="true">PDF</span></button>
+        <button id="pdf-reader-close" type="button">Close</button>
+      </div>
+    </div>
+    <div class="pdf-reader-toolbar">
+      <div class="pdf-reader-main-tools">
+        <div class="pdf-reader-group" role="group" aria-label="Pages">
+          <button type="button" id="pdf-reader-prev" aria-label="Previous page">Prev</button>
+          <label class="pdf-reader-page-label">Page <input id="pdf-reader-page" type="number" min="1" step="1" inputmode="numeric"></label>
+          <span id="pdf-reader-total"></span>
+          <button type="button" id="pdf-reader-next" aria-label="Next page">Next</button>
+        </div>
+        <div class="pdf-reader-group" role="group" aria-label="Zoom">
+          <button type="button" id="pdf-reader-fit-width" aria-pressed="false">Fit width</button>
+          <button type="button" id="pdf-reader-fit-page" aria-pressed="false">Fit page</button>
+          <span class="pdf-reader-zoom-step">
+            <button type="button" id="pdf-reader-zoom-out" aria-label="Zoom out">−</button>
+            <output id="pdf-reader-zoom">100%</output>
+            <button type="button" id="pdf-reader-zoom-in" aria-label="Zoom in">+</button>
+          </span>
+        </div>
+      </div>
+      <div class="pdf-reader-group pdf-reader-actions">
+        <button type="button" id="pdf-reader-reference" aria-label="Use this page as reference"><span class="pdf-reader-full-label">Use as reference</span><span class="pdf-reader-short-label" aria-hidden="true">Use ref</span></button>
+        <button type="button" id="pdf-reader-save" aria-label="Save page as PNG"><span class="pdf-reader-full-label">Save page as PNG</span><span class="pdf-reader-short-label" aria-hidden="true">Save PNG</span></button>
+        <button type="button" id="pdf-reader-back" class="ghost" aria-label="Back to preview"><span class="pdf-reader-full-label">Back to preview</span><span class="pdf-reader-short-label" aria-hidden="true">Back</span></button>
+      </div>
+    </div>
+    <div id="pdf-reader-stage" tabindex="0" role="region" aria-label="PDF page">
+      <p id="pdf-reader-status" role="status"></p>
+      <p id="pdf-reader-export-status" role="status"></p>
+      <div id="pdf-reader-sheet"></div>
+    </div>
+  </dialog>
+  <dialog id="useless-report" class="useless-report" aria-labelledby="useless-report-title" aria-describedby="useless-report-item">
+    <form method="dialog">
+      <h2 id="useless-report-title"></h2>
+      <div class="useless-report-body">
+        <p id="useless-report-item"></p>
+        <p>The item will be skipped in search when Ignore useless pages is on.</p>
+      </div>
+      <div class="bar"><button value="cancel" class="ghost" autofocus>Cancel</button><button value="mark" id="useless-report-confirm" class="ignore-preview-item">Confirm ignore</button></div>
+    </form>
+  </dialog>
+</main>
+<script>
+const state = { kinds: new Set(['still','gif','document','audio','video']), query: "", image: null, negimage: null, rootsSel: new Set(), skipFolders: new Set(), onlyFolder: null, onlyPdf: null, includePdfs: new Set(), skipPdfs: new Set(), disabledScope: new Set(),
+  idxKinds: new Set(), jobTimer: null, wasRunning: false, lastJobSeen: null, page: 0, focus: "original", canMarkUselessPages: false };
+let searchSerial = 0, searchController = null;
+let visibleResults = [], currentPageHasMore = false, resultRequest = null;
+let selectedTab = "search";
+const role = document.documentElement.dataset.account;
+const guest = role === 'guest' || document.documentElement.dataset.viewer === 'true';
+const ignoreUselessPages = document.getElementById('ignore-useless-pages');
+const uselessPreferenceKey = 'refseek-ignore-useless-pages:' + (document.querySelector('meta[name="refseek-username"]')?.content || 'local');
+try { ignoreUselessPages.checked = localStorage.getItem(uselessPreferenceKey) !== 'false'; } catch {}
+let reportUselessPending = false;
+
+function uselessItemKey(record, page = record?.pdf?.page) {
+  if (!record?.path || record.reference_only) return null;
+  if (record.pdf ? !Number.isInteger(page) || page < 1 : record.kind !== 'image') return null;
+  const path = record.path.replaceAll('/', '\\').replace(/^\\\\\?\\UNC\\/i, '\\\\').replace(/^\\\\\?\\/, '').toLowerCase();
+  return JSON.stringify([path, record.pdf ? page : null]);
+}
+
+function invalidateUselessSearch(keep, message) {
+  window.clearResultBatches?.();
+  ++searchSerial;
+  searchController?.abort();
+  window.RefseekMapUselessChanged?.(keep);
+  window.RefseekRelatedUselessChanged?.(keep);
+  window.RefseekNavigation?.invalidateSearchResults(keep, message);
+  const nameLookup = document.getElementById('results').classList.contains('name-lookup-results');
+  const items = keep ? visibleResults.filter(item => nameLookup && item.pdf || keep(item)) : [];
+  if (!keep) {
+    state.page = 0;
+    currentPageHasMore = false;
+    window.RefseekResultScope = resultRequest = null;
+  }
+  if (items.length !== visibleResults.length) {
+    render(items);
+    window.CobaltSearch?.refreshLayout();
+  }
+  renderPager(currentPageHasMore);
+  if (lbRecord) syncLightboxNavigation();
+  const status = document.getElementById('status');
+  if (status.textContent) status.textContent = message;
+}
+
+ignoreUselessPages.onchange = () => {
+  try { localStorage.setItem(uselessPreferenceKey, String(ignoreUselessPages.checked)); } catch {}
+  invalidateUselessSearch(null, 'Search again to apply this setting.');
+};
+
+function updateUselessReportButton(button, record, page) {
+  const key = uselessItemKey(record, page);
+  button.hidden = !state.canMarkUselessPages || !key;
+  button.textContent = record?.pdf ? 'Ignore this page' : 'Ignore this image';
+  button.disabled = reportUselessPending;
+}
+
+async function reportUselessItem(record, page, status, refresh, currentKey) {
+  const key = uselessItemKey(record, page);
+  if (!state.canMarkUselessPages || !key || reportUselessPending) return;
+  const dialog = document.getElementById('useless-report');
+  const message = text => {
+    if (currentKey() !== key) return;
+    status.hidden = false;
+    status.textContent = text;
+  };
+  const label = record.pdf ? `page ${page ?? record.pdf.page}` : 'this image';
+  document.getElementById('useless-report-title').textContent = `Ignore ${label} in search?`;
+  document.getElementById('useless-report-item').textContent = record.rel || '';
+  dialog.returnValue = '';
+  reportUselessPending = true;
+  try {
+    const confirmed = await new Promise(resolve => {
+      dialog.addEventListener('close', () => resolve(dialog.returnValue === 'mark'), {once:true});
+      dialog.showModal();
+    });
+    if (!confirmed) return;
+    refresh();
+    message('Saving mark…');
+    const body = {path: record.path};
+    if (record.pdf) body.page = page ?? record.pdf.page;
+    const response = await fetch('/api/useless_pages', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    const data = await response.json();
+    if (!response.ok || !data.marked) throw Error(data.error || 'The item could not be marked.');
+    message('Marked as useless.');
+    if (ignoreUselessPages.checked) invalidateUselessSearch(item => uselessItemKey(item) !== key, 'Marked item hidden from search.');
+  } catch (error) {
+    message(error.message || 'The item could not be marked.');
+  } finally { reportUselessPending = false; refresh(); }
+}
+const tabs = guest ? ['search','map','settings'] : ['search','map','library','settings'];
+document.getElementById('account_controls').hidden = !role;
+
+document.getElementById('library_tab').hidden = guest;
+document.querySelector('.tools').hidden = guest;
+document.getElementById('index-dim-controls').hidden = guest;
+document.getElementById('ui_paths_option').hidden = guest;
+if (guest) {
+  document.getElementById('settings_tab').textContent = 'Client settings';
+  document.getElementById('settings_title').textContent = 'Client settings';
+  document.getElementById('client_settings_hint').hidden = false;
+  document.getElementById('searchall').textContent = 'Search all shared folders';
+}
+document.getElementById('sign_out').onclick = async () => {
+  if (!window.confirm('Are you sure you want to log out?')) return;
+  const button = document.getElementById('sign_out');
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    if (response.ok || response.status === 401) location.replace('/login');
+    else window.alert('Could not log out. Please try again.');
+  } catch {
+    window.alert('Could not reach the server. Please try again.');
+  } finally {
+    button.disabled = false;
+  }
+};
+function showTab(name, focusTab=false) {
+  selectedTab = tabs.includes(name) ? name : 'search';
+  for (const tab of tabs) {
+    const button=document.getElementById(tab+"_tab");
+    const active=tab === selectedTab;
+    button.setAttribute("aria-selected",String(active));button.tabIndex=active ? 0 : -1;
+    document.getElementById(tab+"_panel").hidden=!active;
+    if(active && focusTab)button.focus();
+  }
+  if (!window.RefseekNavigation) {
+    const url = new URL(location.href);
+    url.hash = selectedTab === 'search' ? '' : selectedTab;
+    history.replaceState(history.state, '', url);
+  }
+}
+for (const [index, name] of tabs.entries()) {
+  const button=document.getElementById(name+"_tab");
+  button.onclick=()=>showTab(name);
+  button.onkeydown=event=>{
+    if(["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) {
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+        : (index + tabs.length + (event.key === 'ArrowLeft' ? -1 : 1)) % tabs.length;
+      showTab(tabs[next], true);
+    }
+  };
+}
+showTab(location.hash.slice(1));
+const preferenceIds = ['ui_layout_theme','ui_show_ad','ui_zoom','ui_text','ui_cards','ui_thumbs','ui_results','ui_theme','ui_pin_header','ui_compact','ui_scores','ui_names'];
+if (!guest) preferenceIds.push('ui_paths');
+const phoneAppearance = matchMedia('(max-width:640px)');
+function activeLayoutTheme(value) {
+  return ['gallery','cobalt-pinboard','cobalt-gelatin','current'].includes(value) ? 'cobalt-gelatin' : 'pixel-sidebar';
+}
+let desktopLayoutTheme = 'pixel-sidebar', phoneLayoutTheme = null;
+function applyAppearance(save=false) {
+  const read = id => document.getElementById(id);
+  const root = document.documentElement;
+  const zoom = phoneAppearance.matches ? 1 : Number(read('ui_zoom').value) / 100;
+  root.style.setProperty('--ui-zoom', zoom);
+  root.toggleAttribute('data-large-ui', zoom * Number(read('ui_text').value) >= 24);
+  root.style.fontSize = read('ui_text').value + 'px';
+  root.style.setProperty('--card-width', read('ui_cards').value + 'px');
+  root.style.setProperty('--thumb-height', read('ui_thumbs').value + 'px');
+  root.dataset.theme = read('ui_theme').value === 'light' ? 'light' : 'dark';
+  const layoutTheme = phoneAppearance.matches && phoneLayoutTheme ? phoneLayoutTheme : desktopLayoutTheme;
+  const galleryStyle = layoutTheme === 'cobalt-gelatin' ? layoutTheme : null;
+  const themeSelect = read('ui_layout_theme');
+  themeSelect.value = layoutTheme;
+  root.dataset.themePreset = layoutTheme;
+  root.toggleAttribute('data-search-sidebar', !phoneAppearance.matches);
+  root.dataset.layoutTheme = galleryStyle ? 'gallery' : 'refseek';
+  root.setAttribute('data-search-workspace','');
+  if (galleryStyle) root.dataset.galleryStyle = galleryStyle;
+  else delete root.dataset.galleryStyle;
+  root.setAttribute('data-theme-font','');
+  root.dataset.font = galleryStyle ? 'system' : 'pixel';
+  root.dataset.interface = 'pixel';
+  root.toggleAttribute('data-pin-header', read('ui_pin_header').checked);
+  root.toggleAttribute('data-scroll-header', !read('ui_pin_header').checked);
+  root.classList.toggle('compact-cards',read('ui_compact').checked);
+  root.classList.toggle('hide-scores',!read('ui_scores').checked);
+  root.classList.toggle('hide-names',!read('ui_names').checked);
+  root.classList.toggle('show-paths',!guest && read('ui_paths').checked);
+  read('ui_zoom_value').value = read('ui_zoom').value + '%';
+  read('ui_text_value').value = read('ui_text').value;
+  read('k').value = read('ui_results').value;
+  if (save) {
+    const settings = Object.fromEntries(preferenceIds.map(id => [id, read(id).type === 'checkbox' ? read(id).checked : read(id).value]));
+    settings.ui_layout_theme = desktopLayoutTheme;
+    if (phoneLayoutTheme) settings.phone_layout_theme = phoneLayoutTheme;
+    try { localStorage.setItem(appearanceKey, JSON.stringify(settings)); } catch (_) {}
+  }
+}
+const appearanceKey = guest ? 'refseek-guest-appearance' : 'refseek-browser-appearance';
+try {
+  const saved = JSON.parse(localStorage.getItem(appearanceKey) || '{}');
+  desktopLayoutTheme = activeLayoutTheme(saved.ui_layout_theme);
+  if (typeof saved.phone_layout_theme === 'string') phoneLayoutTheme = activeLayoutTheme(saved.phone_layout_theme);
+  for (const id of preferenceIds) {
+    const input = document.getElementById(id);
+    if (input.type === 'checkbox' && typeof saved[id] === 'boolean') input.checked = saved[id];
+    if (input.type !== 'checkbox' && typeof saved[id] === 'string') input.value = saved[id];
+  }
+} catch (_) {}
+for (const id of preferenceIds) {
+  const input=document.getElementById(id);
+  input.oninput=()=>{
+    if(id==='ui_zoom'||id==='ui_text')document.getElementById(id+'_value').value=input.value+(id==='ui_zoom'?'%':'');
+    else if(id!=='ui_layout_theme')applyAppearance(true);
+  };
+  input.onchange=()=>{
+    if (id === 'ui_layout_theme') {
+      if (phoneAppearance.matches) phoneLayoutTheme = activeLayoutTheme(input.value);
+      else desktopLayoutTheme = activeLayoutTheme(input.value);
+    }
+    applyAppearance(true);
+  };
+}
+phoneAppearance.addEventListener('change',()=>applyAppearance());
+document.getElementById('k').onchange = event => {
+  document.getElementById('ui_results').value = event.currentTarget.value;
+  applyAppearance(true);
+};
+applyAppearance();
+
+let indexSettings = null;
+function renderDimension(settings) {
+  if (!settings) return;
+  indexSettings = settings;
+  const workers = document.getElementById('prepareworkers');
+  workers.max = settings.max_prepare_workers;
+  workers.value = settings.prepare_workers;
+  workers.disabled = state.wasRunning;
+  const select = document.getElementById('indexdim');
+  select.replaceChildren(...[...new Set([...settings.choices, settings.dimension])].map(dim => new Option(dim === 768 ? '768 (default)' : dim, dim)));
+  select.value = settings.dimension;
+  select.disabled = settings.locked || state.wasRunning;
+  document.getElementById('dimension_note').textContent = settings.locked
+    ? 'This library keeps its existing dimensions.' : 'Choose dimensions before indexing an empty library.';
+  const table = document.getElementById('dimension_sizes');
+  table.replaceChildren();
+  for (const estimate of settings.estimates) {
+    const row = document.createElement('div');
+    row.textContent = `${estimate.dimension} dimensions · ${formatBytes(estimate.total_bytes)} per 10,000 vectors`
+      + (estimate.native_bytes ? ` including ${formatBytes(estimate.native_bytes)} for Style` : '');
+    table.append(row);
+  }
+  const note = document.createElement('p'); note.className = 'hint';
+  note.textContent = 'Estimates cover vectors only. Metadata and the recovery copy take additional space.'; table.append(note);
+}
+document.getElementById('indexdim').onchange = async event => {
+  const select = event.currentTarget, dimension = Number(select.value);
+  select.disabled = true;
+  try {
+    const data = await (await fetch('/api/index_settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dimension})})).json();
+    if (data.error) throw new Error(data.error);
+    renderDimension(data);
+  } catch (error) { renderDimension(indexSettings); document.getElementById('dimension_note').textContent = error.message; }
+};
+let indexPreferenceSave = Promise.resolve(), indexPreferenceError = null;
+function saveIndexPreferences(changes) {
+  indexPreferenceSave = indexPreferenceSave.then(async () => {
+    const response = await fetch('/api/index_settings', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(changes)});
+    const data = await response.json();
+    if (data.error) throw new Error(data.error);
+    indexPreferenceError = null;
+    renderDimension(data);
+  }).catch(error => {
+    indexPreferenceError = error.message;
+    if (indexSettings) renderDimension(indexSettings);
+    idxSet('Could not save indexing preferences: ' + error.message, true);
+  });
+  return indexPreferenceSave;
+}
+document.getElementById('prepareworkers').onchange = event => saveIndexPreferences({prepare_workers:Number(event.target.value)});
+let styleModels = {available: false, research_available: false};
+// Explicit choices belong to their aspect; temporary loading fallbacks do not.
+const aspectMethodChoices = Object.create(null);
+const FOCUS_HINTS = {
+  original: "Match the overall image, including subject, style and layout.",
+  subject: "Match what is depicted while reducing photo, painting and drawing style differences.",
+  style: "Match the visual treatment across different subjects, such as photos, paintings or sketches.",
+  pose: "Match broad body poses and gestures across different people. Exact joint positions are not detected.",
+  viewpoint: "Match the viewing angle, such as front, side, overhead or from below.",
+  composition: "Match the arrangement and framing, such as centered subjects, close-ups or wide scenes.",
+  color: "Match the overall color palette and tones across different subjects.",
+  lighting: "Match lighting qualities, such as soft daylight, backlighting or dramatic shadows."
+};
+function imageOnly() { return !!state.image && (state.focus !== "original" || !!state.image.path); }
+const ASPECT_METHODS = {
+  baseline: "Existing method (v1.7B)",
+  style_current: "Current style adapter",
+  style_contrastive: "Contrastive style adapter",
+  pisco: "Paired-image method — experimental",
+  model_aware: "Model-specific method — experimental"
+};
+function syncFocus() {
+  const focused = state.focus !== "original";
+  const methodSelect = document.getElementById("aspect_method");
+  const available=["baseline"];
+  if(state.focus === "style" && styleModels.available) available.push("style_current","style_contrastive");
+  if(!guest && styleModels.research_available !== false && ["subject","style"].includes(state.focus)) available.push("pisco");
+  if(!guest && styleModels.research_available !== false && ["subject","style","pose"].includes(state.focus)) available.push("model_aware");
+  const recommended=state.focus === "style" && styleModels.available
+    ? (styleModels.default_method || "style_contrastive") : "baseline";
+  const preferred=aspectMethodChoices[state.focus] || recommended;
+  const selection=available.includes(preferred) ? preferred : "baseline";
+  const optionsKey=available.join(",");
+  if(methodSelect.dataset.optionsKey !== optionsKey) {
+    methodSelect.replaceChildren(...available.map(value=>{
+      const option=document.createElement("option");option.value=value;option.textContent=ASPECT_METHODS[value];return option;
+    }));
+    methodSelect.dataset.optionsKey=optionsKey;
+  }
+  methodSelect.value=selection;
+  document.getElementById("method_row").hidden=available.length === 1;
+  const methodReport=document.getElementById("method_report");
+  methodReport.href=state.focus === "style" ? "/style-report" : "/research";
+  methodReport.textContent=state.focus === "style" ? "Compare style results" : "Compare aspect results";
+  document.getElementById("style_bundle_hint").hidden=state.focus !== "style";
+  const methodHint = document.getElementById("method_hint");
+  methodHint.hidden = methodSelect.value === "baseline";
+  const notes = {
+    "style_current/style": "Artist-reference style matching. Keeps the adapter’s saved blend with original similarity.",
+    "style_contrastive/style": "Artist-reference style matching with a learned correction. Keeps its saved blend with original similarity.",
+    "pisco/subject": "Paired-image experiment: subject AP improved by 1.7 points in the reused pilot, but top-result accuracy fell by 3.1 points. Fresh confirmation pending.",
+    "pisco/style": "Paired-image experiment: synthetic appearance transformations did not improve artistic-style AP in the reused pilot (-0.3 points).",
+    "model_aware/subject": "Model-specific experiment: subject AP fell by 0.3 points in the reused pilot.",
+    "model_aware/style": "Model-specific experiment: style AP improved by 0.2 points in the reused pilot. Fresh confirmation pending.",
+    "model_aware/pose": "Model-specific experiment: pose AP fell by 4.1 points and broad-pose AP by 4.6 points. The existing pose method remains recommended."
+  };
+  methodHint.textContent = notes[methodSelect.value + "/" + state.focus] || "";
+  document.querySelectorAll("button[data-focus]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.focus === state.focus)));
+  document.getElementById("focus_slider").hidden = !focused;
+  document.getElementById("focus_amount").textContent = document.getElementById("focus_strength").value + "%";
+  document.getElementById("focus_hint").textContent = FOCUS_HINTS[state.focus] +
+    (!state.image ? " Choose a full reference image to use this mode." :
+     imageOnly() ? " Image results only; text blend, exclusions and folder filters still apply." : "") +
+    (focused ? " 0% restores overall similarity; 100% uses the selected method. Separation is approximate." : "");
+  document.querySelectorAll("#chips [data-kind]").forEach(el => {
+    const imageResults = imageOnly();
+    const on = imageResults ? el.dataset.kind === 'image' : state.kinds.has(el.dataset.kind);
+    el.disabled = imageResults;
+    el.classList.toggle('on', on);
+    el.setAttribute('aria-pressed', String(on));
+  });
+}
+document.querySelectorAll("button[data-focus]").forEach(b => b.onclick = () => {
+  state.focus = b.dataset.focus; state.page = 0; syncFocus();
+  if (state.image) run();
+});
+document.getElementById("focus_strength").oninput = syncFocus;
+document.getElementById("focus_strength").onchange = () => { state.page = 0; if (state.image) run(); };
+document.getElementById("aspect_method").onchange = () => {
+  aspectMethodChoices[state.focus] = document.getElementById("aspect_method").value;
+  syncFocus(); state.page = 0; if (state.image) run();
+};
+async function loadStyleModels() {
+  const hint = document.getElementById("style_bundle_hint");
+  try {
+    styleModels = await (await fetch("/api/style_models")).json();
+    if (guest) {
+      hint.textContent = styleModels.available ? 'Trained Style adapters available.' : 'Trained Style adapters unavailable.';
+    } else if (styleModels.native_shared) hint.textContent = 'Frozen native Style adapters · Contrastive default · same engine as Desktop.';
+    else hint.textContent = styleModels.available
+      ? `Style adapters installed · ${styleModels.artists} artists · ${styleModels.images.toLocaleString()} images. Style defaults to the Contrastive adapter; you can choose another method.` + (styleModels.quantization_transfer ? " BF16-trained adapters transferred to Q8; retrieval quality needs fresh evaluation." : "")
+      : "Trained style adapters unavailable: " + (styleModels.error || "missing model bundle");
+  } catch (error) { hint.textContent = "Could not check the installed style adapters."; }
+  const previousMethod = document.getElementById("aspect_method").value;
+  syncFocus();
+  if (state.image && state.focus === "style" &&
+      document.getElementById("aspect_method").value !== previousMethod) {
+    state.page = 0; run();
+  }
+}
+loadStyleModels();
+let folderChildren = new Map(), openFolders = new Set(), idxKindInit = false;
+const IDX_ALL = ["image","pdf","docx","pptx","xlsx","epub","odt","text","code","audio","video"];
+const KIND_LABEL = {image:"image",pdf:"pdf",docx:"doc",pptx:"slides",xlsx:"sheet",epub:"book",
+  odt:"doc",text:"txtfiles",document:"Books",code:"code",audio:"audio",video:"video"};
+const ICON = {pdf:"📄",docx:"📝",pptx:"📊",xlsx:"📈",epub:"📚",odt:"📝",text:"📃",code:"⌨️",
+  audio:"🎵",video:"🎬",image:"🖼️"};
+
+let bootSerial=0,bootController=null;
+const retryLibrary=document.createElement('button');retryLibrary.id='retry-library';retryLibrary.type='button';retryLibrary.textContent='Retry loading';retryLibrary.hidden=true;document.getElementById('sub').after(retryLibrary);retryLibrary.onclick=()=>boot(false,true);
+async function boot(refresh=false,recovering=false) {
+  if(refresh&&bootController)return;
+  const ticket=++bootSerial;bootController?.abort();const controller=new AbortController();bootController=controller;
+  if(!state.libraryReady)document.getElementById('go').disabled=true;
+  if(!refresh)retryLibrary.hidden=true;
+  if(recovering)document.getElementById('sub').textContent='Waiting for the shared library…';
+  const continueRecovery=()=>setTimeout(()=>{if(ticket===bootSerial)boot(false,true);},1000);
+  let timedOut=false;const deadline=setTimeout(()=>{timedOut=true;controller.abort();},30000);
+  try {
+  const response = await fetch("/api/status",{signal:controller.signal});
+  if (response.status === 401 && role) { location.replace('/login'); return; }
+  const s = await response.json();
+  if(ticket!==bootSerial)return;
+  if (!response.ok) {
+    if(recovering && response.status===503 && response.headers.has('Retry-After')) {
+      continueRecovery();
+      return;
+    }
+    if(!refresh){document.getElementById("sub").textContent = s.error || 'Could not load the library.'; retryLibrary.hidden=false;}
+    return;
+  }
+  const resultStamp=JSON.stringify([s.library_id,s.catalog_sha256,s.permission_stamp,s.browser_session,s.label_revision]);
+  if(refresh&&resultStamp===state.resultStamp)return;
+  if(state.resultStamp!==resultStamp)window.clearResultBatches?.();
+  state.resultStamp=resultStamp;
+  state.resultBatches=s.result_batches===true;
+  state.libraryId = s.library_id || s.data_dir;
+  window.RefseekPdfReader?.setLibrary(state.libraryId);
+  if (s.shared_native) {
+    IDX_ALL.splice(0, IDX_ALL.length, 'image', 'text', 'document', 'audio', 'video');
+    KIND_LABEL.document = 'Books';
+    for (const tool of document.querySelectorAll('a[href="/focus"]')) tool.hidden = true;
+  }
+  state.queuedPages = s.queued_pages === true;
+  state.canMarkUselessPages = s.can_mark_useless_pages === true;
+  updateLightboxUselessReport();
+  document.getElementById('appversion').textContent = s.app_version ? `Browser Debug · ${s.app_version}` : 'Browser Debug';
+  if (guest) {
+    document.getElementById("sub").textContent = `${s.files.toLocaleString()} shared files`;
+  } else {
+    let base = `${s.vectors.toLocaleString()} vectors · ${s.files.toLocaleString()} files · ${s.index_settings?.dimension || s.dim || "?"}d · ` +
+      `model ${s.model||"?"} via ${s.api_type||"?"} @ ${s.api_url||"?"}` +
+      (s.app_version ? ` · app v${s.app_version}` : "");
+    if (s.runtime) base += ` · ${s.runtime.backend.toUpperCase()} / ${s.runtime.device_name}`;
+    if (s.index_error) base += " · INDEX PROBLEM: " + s.index_error;
+    document.getElementById("sub").textContent = base;
+    document.getElementById('index_backend').textContent = s.runtime
+      ? `Embedding backend · ${s.runtime.backend.toUpperCase()} · ${s.runtime.device_name}` +
+        (s.runtime.fallback ? ' · No GPU backend could start. See backend-attempts.json.' : '')
+      : 'Embeddings use the configured server. File scanning and preparation use the CPU.';
+    document.getElementById("dataloc").textContent = s.data_dir ? "index at " + s.data_dir : "";
+    const storage=s.storage || {};
+    document.getElementById("storage_summary").textContent = storage.format === "per-folder"
+      ? `${storage.folders} independent folder indexes · unchanged folders keep their existing files · automatic checkpoints`
+      : "Combined index; it will be split into folder indexes automatically when saved.";
+    renderRoots(s.root_stats || []);
+    renderCleanup(s.last_cleanup);
+    renderDimension(s.index_settings);
+    renderIdxKinds(s.kind_filter, s.files);
+  }
+  if (s.shared_native) renderSearchKinds(s.kinds);
+  else renderSearchKinds(s.kinds, [...IDX_ALL, ...Object.keys(s.kinds || {})]);
+  folderChildren = new Map();
+  for (const row of s.folder_tree || []) {
+    if (!folderChildren.has(row.parent)) folderChildren.set(row.parent, []);
+    folderChildren.get(row.parent).push(row);
+  }
+  renderFolders();
+  syncFocus();
+  if (!guest) pollJob();
+  state.catalogStamp=s.catalog_sha256;
+  state.libraryReady=true;document.getElementById('go').disabled=false;
+  retryLibrary.hidden=true;
+  if(s.shared_native&&!state.catalogTimer)state.catalogTimer=setInterval(()=>boot(true),5000);
+  } catch(error) {
+    if(ticket!==bootSerial||refresh)return;
+    if(recovering && timedOut){continueRecovery();return;}
+    document.getElementById('sub').textContent=timedOut?'Library loading timed out. Use Retry loading.':'Could not load the library. Check the connection and use Retry loading.';
+    retryLibrary.hidden=false;
+  } finally {clearTimeout(deadline);if(bootController===controller)bootController=null;}
+}
+function renderSearchKinds(counts = {}, catalogKinds = ['document', 'audio', 'video']) {
+  const box = document.getElementById("chips");
+  box.innerHTML = "";
+  const lab = document.createElement('span');
+  lab.className = 'lab';
+  lab.textContent = 'Search file types';
+  box.appendChild(lab);
+  for (const k of new Set(['still', 'gif', 'text', ...catalogKinds.filter(kind => kind !== 'image')])) {
+    if(k==='video'){for(const view of ['videos','courses']){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=view==='videos'?'Videos':'Courses';b.dataset.mediaView=view;b.onclick=()=>window.RefseekMedia?.open(view);box.append(b);}}
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'chip';
+    const searchLabels = {still:'Images', gif:'GIFs', text:'Text files', document:'Books / PDFs', audio:'Audio', video:'Video scenes'};
+    el.textContent = (searchLabels[k] || KIND_LABEL[k] || k) +
+      (counts[k] ? ` · ${counts[k].toLocaleString()}` : '');
+    el.onclick = () => {
+      window.RefseekMedia?.closeBrowser();
+      if (state.kinds.has(k)) state.kinds.delete(k); else state.kinds.add(k);
+      syncFocus();
+      state.page = 0;
+      if (document.getElementById('status').textContent) run();
+    };
+    el.dataset.kind = k;
+    box.appendChild(el);
+  }
+  document.dispatchEvent(new Event('refseek-kinds'));
+}
+
+function scopeRuleKey(kind, path) {
+  const identity=String(path).replaceAll('\\','/').replace(/^\/\/\?\/unc\//i,'//').replace(/^\/\/\?\//,'').replace(/\/+$/,'').toLowerCase();
+  return JSON.stringify([kind,identity]);
+}
+function scopeRuleChecked(kind,path) {
+  return !!path&&!state.disabledScope.has(scopeRuleKey(kind,path));
+}
+function checkScopeRule(kind,path,checked) {
+  const key=scopeRuleKey(kind,path);
+  if(checked)state.disabledScope.delete(key);else state.disabledScope.add(key);
+}
+function activeOnlyPdf() { return scopeRuleChecked('only-pdf',state.onlyPdf)?state.onlyPdf:null; }
+function checkedPaths(kind,paths) {return [...paths].filter(path=>scopeRuleChecked(kind,path)).sort();}
+function scopePayload() {
+  const exact=activeOnlyPdf(), onlyFolder=scopeRuleChecked('direct-folder',state.onlyFolder)?state.onlyFolder:null;
+  if(exact)return {scope_union:true,roots:[],excluded_roots:checkedPaths('skip-folder',state.skipFolders),only_folder:null,included_pdfs:[exact],excluded_pdfs:checkedPaths('skip-pdf',state.skipPdfs)};
+  return {scope_union:true,roots:checkedPaths('folder',state.rootsSel),excluded_roots:checkedPaths('skip-folder',state.skipFolders),
+    only_folder:onlyFolder,included_pdfs:checkedPaths('pdf',state.includePdfs),excluded_pdfs:checkedPaths('skip-pdf',state.skipPdfs)};
+}
+function folderFiltered() {
+  const scope=scopePayload();
+  return !!(scope.only_folder||scope.roots.length||scope.excluded_roots.length||scope.included_pdfs.length||scope.excluded_pdfs.length);
+}
+function clearFolderFilters() {
+  state.onlyPdf = null;
+  state.onlyFolder = null;
+  state.rootsSel.clear();
+  state.skipFolders.clear();
+  state.includePdfs.clear();
+  state.skipPdfs.clear();
+  state.disabledScope.clear();
+  window.RefseekClearPreviewSkips?.();
+}
+function syncFolderControls() {
+  document.getElementById('searchall').hidden = !folderFiltered();
+  document.getElementById('clearfolders').disabled = !(state.onlyPdf||state.onlyFolder||state.rootsSel.size||state.skipFolders.size||state.includePdfs.size||state.skipPdfs.size);
+  const only = document.getElementById('folderonly');
+  only.hidden = !state.onlyFolder;
+  const folder = state.onlyFolder;
+  const label = guest && folder ? folder.split(/[\\/]/).filter(Boolean).pop() : folder;
+  only.textContent = label ? `Folder only · ${label}` : '';
+  document.getElementById('foldercount').textContent = `${state.rootsSel.size} included · ${state.skipFolders.size} skipped`;
+}
+function renderFolders(focusPath) {
+  const box = document.getElementById('foldertree');
+  document.getElementById('folderfilters').hidden = !folderChildren.has(null) && !folderFiltered();
+  box.replaceChildren();
+  function append(parent, depth) {
+    for (const folder of folderChildren.get(parent) || []) {
+      const folderLabel = guest || depth ? folder.label : folder.path;
+      const row = document.createElement('div');
+      row.className = 'folder-filter-row';
+      row.style.paddingInlineStart = `min(25%, ${depth * 1.15}rem)`;
+      const toggle = document.createElement('button');
+      const open = openFolders.has(folder.path);
+      toggle.type = 'button'; toggle.className = 'ghost folder-toggle';
+      toggle.textContent = open ? '−' : '+';
+      toggle.setAttribute('aria-label', `${open ? 'Collapse' : 'Expand'} ${folder.label}`);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (!folderChildren.has(folder.path)) { toggle.disabled = true; toggle.style.visibility = 'hidden'; }
+      toggle.onclick = () => {
+        open ? openFolders.delete(folder.path) : openFolders.add(folder.path);
+        renderFolders(folder.path);
+      };
+      row.append(toggle);
+      for (const [label, set, other] of [['Include',state.rootsSel,state.skipFolders], ['Skip',state.skipFolders,state.rootsSel]]) {
+        const tag = document.createElement('label'); tag.className = 'check';
+        const input = document.createElement('input'); input.type = 'checkbox'; input.checked = set.has(folder.path);
+        input.setAttribute('aria-label', `${label} ${guest ? folderLabel : folder.path}`);
+        input.onchange = () => {
+          state.onlyFolder = null;
+          if (input.checked) {set.add(folder.path); other.delete(folder.path);} else set.delete(folder.path);
+          if (input.checked) for (const checkbox of row.querySelectorAll('input')) if (checkbox !== input) checkbox.checked = false;
+          state.page = 0; syncFolderControls();
+        };
+        tag.append(input, label); row.append(tag);
+      }
+      const label = document.createElement('span'); label.className = 'folder-label'; label.title = guest ? folderLabel : folder.path;
+      label.textContent = `${folderLabel} · ${folder.files} ${folder.files === 1 ? 'file' : 'files'}`;
+      row.append(label); box.append(row);
+      if (folder.path === focusPath) toggle.focus();
+      if (open) append(folder.path, depth + 1);
+    }
+  }
+  append(null, 0);
+  document.getElementById('collapsefolders').disabled = !openFolders.size;
+  syncFolderControls();
+}
+function searchAllFolders() { clearFolderFilters(); renderFolders(); state.page = 0; run(); }
+document.getElementById('searchall').onclick = searchAllFolders;
+document.getElementById('clearfolders').onclick = searchAllFolders;
+document.getElementById('collapsefolders').onclick = () => { openFolders.clear(); renderFolders(); };
+
+function blendAlpha() {
+  const v = parseInt(document.getElementById("blend").value || "50", 10);
+  return Math.min(100, Math.max(0, isNaN(v) ? 50 : v)) / 100;
+}
+function syncBlendInfo() {
+  const v = Math.round(blendAlpha() * 100);
+  document.getElementById("blendinfo").textContent = `image ${v} · text ${100 - v}`;
+}
+
+function renderIdxKinds(filter, files) {
+  if (!idxKindInit) {
+    state.idxKinds = new Set(indexSettings?.kinds ?? filter ?? ['image']);
+    idxKindInit = true;
+  }
+  const box = document.getElementById("kchips");
+  box.innerHTML = "";
+  const lab = document.createElement("span");
+  lab.className = "lab";
+  lab.textContent = "index types:";
+  lab.title = "double-click to select all types";
+  lab.ondblclick = () => {
+    if (state.wasRunning) return;
+    state.idxKinds = new Set(IDX_ALL);
+    saveIndexPreferences({kinds:[...state.idxKinds]});
+    box.querySelectorAll(".chip").forEach(c => c.classList.add("on"));
+  };
+  box.appendChild(lab);
+  for (const k of IDX_ALL) {
+    const el = document.createElement("span");
+    el.className = "chip" + (state.idxKinds.has(k) ? " on" : "");
+    el.textContent = KIND_LABEL[k] || k;
+    el.title = k;
+    el.onclick = () => {
+      if (state.wasRunning) return;
+      if (state.idxKinds.has(k)) state.idxKinds.delete(k); else state.idxKinds.add(k);
+      el.classList.toggle("on");
+      saveIndexPreferences({kinds:[...state.idxKinds]});
+    };
+    box.appendChild(el);
+  }
+}
+
+async function run(paginate=false) {
+  const submitted = paginate && window.RefseekResultScope ? window.RefseekResultScope : scopePayload();
+  const q = document.getElementById("q").value.trim();
+  const nx = document.getElementById("nx").value.trim();
+  const wants = [...document.querySelectorAll("input.want")].map(el => el.value.trim()).filter(Boolean);
+  const combine = document.getElementById("combine").value;
+  const k = parseInt(document.getElementById("k").value || "24", 10);
+  const nwRaw = parseFloat(document.getElementById("nxw").value);
+  const nw = Math.min(2, Math.max(0, isNaN(nwRaw) ? 0.5 : nwRaw));
+  const niwRaw = parseFloat(document.getElementById("negw").value);
+  const niw = Math.min(2, Math.max(0, isNaN(niwRaw) ? 1.0 : niwRaw));
+  const status = document.getElementById("status");
+  const requestId = ++searchSerial;
+  if (searchController) searchController.abort();
+  const kinds = activeOnlyPdf() ? ['document'] : imageOnly() ? ['image'] : [...state.kinds];
+  if (!kinds.length) {
+    render([]);
+    currentPageHasMore = false;
+    renderPager(false);
+    status.textContent = 'Select at least one search file type.';
+    return;
+  }
+  searchController = new AbortController();
+  const signal = searchController.signal;
+  status.textContent = "searching…";
+  let data;
+  try {
+    if (state.image || state.negimage) {
+      const r = await fetch("/api/search_image", {method: "POST",
+        signal,
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(Object.assign({k, kind: kinds, not: nx ? [nx] : [],
+          not_weight: nw, q: q, wants: wants, combine: combine, img_weight: blendAlpha(),
+          focus: state.image ? state.focus : 'original', focus_strength: Number(document.getElementById("focus_strength").value) / 100,
+          method: state.image ? document.getElementById("aspect_method").value : 'baseline',
+          neg_image: state.negimage || undefined, neg_image_weight: niw,
+          ...submitted,
+          ignore_useless_pages: ignoreUselessPages.checked,
+          offset: state.page * k}, state.image))});
+      data = await r.json();
+    } else {
+      const params = new URLSearchParams({k, kind: kinds.join(","), ignore_useless_pages: ignoreUselessPages.checked});
+      if (state.page) params.append("o", state.page * k);
+      params.append("not_weight", nw);
+      if (q) params.append("q", q);
+      for (const w of wants) params.append("q", w);
+      if (wants.length) params.append("combine", combine);
+      if (nx) params.append("not", nx);
+      for (const [key, value] of Object.entries(submitted)) {
+        if (Array.isArray(value)) for (const item of value) params.append(key, item);
+        else if (value) params.append(key, value);
+      }
+      const r = await fetch("/api/search?" + params, {signal});
+      data = await r.json();
+    }
+  } catch (e) {
+    if (requestId === searchSerial && e.name !== "AbortError") status.textContent = "Request failed: " + e;
+    return;
+  }
+  if (requestId !== searchSerial) return;
+  if (data.error) { status.textContent = data.error; return; }
+  window.RefseekResultScope = submitted;
+  render(data.results || []);
+  currentPageHasMore = !!data.more;
+  renderPager(!!data.more);
+  const desc = [q, ...wants].filter(Boolean).map(s => `“${s}”`).join(combine === "max" ? " or " : " + ");
+  const hasText = !!(q.trim() || wants.length);
+  status.textContent = `${(data.results||[]).length} result(s)` +
+    (state.image
+      ? (hasText ? ` for ${desc} + image @${Math.round(blendAlpha() * 100)}%` : " · searching by image")
+      : desc ? ` for ${desc}` : "") +
+    (nx ? ` · excluding “${nx}” @${nw}` : "") +
+    (state.negimage ? ` · ignoring image @${niw}` : "") +
+    (state.image && state.focus !== "original" ? ` · ${data.label || state.focus}` + (data.method === "style_original" ? "" : ` @${document.getElementById("focus_strength").value}%`) : "") +
+    (data.seconds != null ? ` · ${data.seconds}s` : "") +
+    (data.warning ? " · " + data.warning : "");
+  if (data.method_note) document.getElementById("method_hint").textContent = data.method_note;
+  return data;
+}
+
+document.getElementById("addwant").onclick = () => {
+  const box = document.getElementById("wants");
+  const row = document.createElement("div");
+  row.className = "bar";
+  const input = document.createElement("input");
+  input.className = "want";
+  input.type = "search";
+  input.placeholder = "must also match… (Enter)";
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { state.page = 0; run(); } });
+  const rm = document.createElement("button");
+  rm.className = "ghost";
+  rm.textContent = "−";
+  rm.title = "remove this want";
+  rm.onclick = () => { row.remove(); syncCombine(); };
+  row.appendChild(input); row.appendChild(rm);
+  box.appendChild(row);
+  syncCombine();
+  input.focus();
+};
+function syncCombine() {
+  document.getElementById("combine").hidden =
+    document.querySelectorAll("input.want").length === 0;
+}
+
+function render(items) {
+  const box = document.getElementById("results");
+  visibleResults = items;
+  box.innerHTML = "";
+  for (const r of visibleResults) {
+    const card = document.createElement("article");
+    card.className = "card";
+    const open = document.createElement("a");
+    open.className = "result-open";
+    if (r.pdf) open.classList.add("result-pdf-open");
+    open.href = r.open;
+    open.target = "_blank";
+    open.rel = "noopener";
+    open.setAttribute("aria-label", `Preview ${r.rel || r.kind}${r.pdf ? `, page ${r.pdf.page}` : ""}`);
+    const showResult = event => {
+      event.preventDefault();
+      if (r.video && window.RefseekMedia) window.RefseekMedia.openMatch(r);
+      else openLightbox(r, open);
+    };
+    open.onclick = showResult;
+    card.onclick = event => {
+      if (!event.defaultPrevented && !event.target.closest("button, a")) showResult(event);
+    };
+    const thumb = document.createElement("div");
+    thumb.className = "thumb";
+    const videoThumb = r.kind === "video" && r.video && r.thumb;
+    if (videoThumb) {
+      thumb.classList.add('video-thumb');
+      const placeholder = document.createElement('span');
+      placeholder.className = 'video-thumb-placeholder';
+      placeholder.setAttribute('aria-hidden', 'true');
+      placeholder.textContent = ICON.video;
+      thumb.appendChild(placeholder);
+    }
+    if (r.kind === "image" || r.pdf || videoThumb) {
+      const preview = document.createElement('img');
+      preview.alt = '';
+      preview.loading = 'lazy';
+      preview.decoding = 'async';
+      preview.onerror = () => {
+        if (!preview.isConnected) return;
+        preview.remove();
+        // Leave the video result playable if its thumbnail cannot be decoded.
+        if (videoThumb) return;
+        thumb.classList.add('thumb-unavailable');
+        const retry=document.createElement('button'); retry.textContent='Preview unavailable · Retry';
+        retry.onclick=e=>{e.preventDefault();e.stopPropagation();retry.remove();thumb.appendChild(preview);
+          const url=new URL(r.thumb,location.href);url.searchParams.set('_retry',Date.now());preview.dataset.previewSrc=url.href;window.RefseekPreviews?.observe(preview);};
+        thumb.appendChild(retry);
+      };
+      if(r.thumb) preview.dataset.previewSrc=r.thumb;
+      thumb.appendChild(preview);
+    } else { thumb.textContent = ICON[r.kind] || "📄"; }
+    const body = document.createElement("div"); body.className = "body";
+    const match = (r.pos != null ? r.pos : r.score) * 100;
+    const pen = r.penalty
+      ? ` ${r.penalty < 0 ? "+" : "−"}${Math.abs(r.penalty * 100).toFixed(1)}` : "";
+    body.innerHTML = `<div class="kind">${KIND_LABEL[r.kind]||r.kind}</div>
+      <div class="name">${escapeHtml(r.rel)}</div>
+      ${guest ? '' : `<div class="result-path">${escapeHtml(r.path)}</div>`}
+      ${r.pdf ? `<div>Page ${r.pdf.page} / ${r.pdf.pages}</div>` : `<div class="snip">${escapeHtml(r.snippet || r.title || "")}</div>`}
+      <div class="meta"><span>${r.chunks > 1 ? "chunk " + (r.chunk+1) + "/" + r.chunks : ""}</span>
+      <span class="result-actions"><span class="result-score" title="${r.penalty ? `match ${match.toFixed(1)}%, penalty ${pen.trim()}` : "match score"}">${match.toFixed(1)}%${pen}</span></span></div>`;
+    const skip = window.RefseekResultSkip?.(r);
+    if (skip) body.querySelector(".result-actions").append(skip);
+    card.append(open, thumb, body);
+    box.append(card);
+  }
+}
+function escapeHtml(s) { return (s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+let lbUrl = null, lbRecord = null, lastPreviewRecord = null, lbScroll = null, lbPaging = false;
+const lbReportUseless = document.getElementById('lb-report-useless');
+const lbUselessStatus = document.getElementById('lb-useless-status');
+function updateLightboxUselessReport() { updateUselessReportButton(lbReportUseless, lbRecord); }
+lbReportUseless.onclick = () => reportUselessItem(lbRecord, undefined, lbUselessStatus, updateLightboxUselessReport, () => uselessItemKey(lbRecord));
+function syncLightboxNavigation() {
+  const pdf=lbRecord?.pdf;
+  document.getElementById('lb-pdf-nav').hidden=!pdf;
+  if(pdf){
+    const input=document.getElementById('lb-pdf-page');input.value=pdf.page;input.max=pdf.pages;
+    document.getElementById('lb-pdf-total').textContent=`/ ${pdf.pages}`;
+    document.getElementById('lb-pdf-prev').disabled=pdf.page<=1;
+    document.getElementById('lb-pdf-next').disabled=pdf.page>=pdf.pages;
+  }
+  const images=visibleResults.filter(r=>r.kind==='image');
+  const at=images.findIndex(r=>r.path===lbRecord?.path);
+  const image=lbRecord?.kind==='image';
+  document.getElementById('lb-nav').hidden=!image;
+  document.getElementById('lb-prev').disabled=lbPaging || (at<=0 && state.page===0);
+  document.getElementById('lb-next').disabled=lbPaging || (at+1>=images.length && !currentPageHasMore);
+  document.getElementById('lb-position').textContent=`Page ${state.page+1} · ${Math.max(0,at)+1} / ${images.length}`;
+}
+async function navigateLightbox(direction) {
+  if(lbRecord?.pdf){showPdfPage(lbRecord.pdf.page+direction);return;}
+  if(!lbRecord || lbRecord.kind!=='image' || lbPaging) return;
+  const images=visibleResults.filter(r=>r.kind==='image');
+  const at=images.findIndex(r=>r.path===lbRecord.path), next=at+direction;
+  if(next>=0 && next<images.length) {openLightbox(images[next]);return;}
+  if((direction>0 && !currentPageHasMore)||(direction<0 && state.page===0))return;
+  lbPaging=true;syncLightboxNavigation();
+  const originalPage=state.page, originalRecord=lbRecord;
+  try {
+    let data;
+    do {
+      state.page+=direction;
+      data=await run(true);
+      if(!data) {state.page=originalPage;return;}
+      if(!lbRecord || lbRecord!==originalRecord)return;
+      const pageImages=visibleResults.filter(r=>r.kind==='image');
+      if(pageImages.length){openLightbox(direction>0?pageImages[0]:pageImages[pageImages.length-1]);return;}
+    }while((direction>0 && data.more)||(direction<0 && state.page>0));
+  }finally{lbPaging=false;if(lbRecord)syncLightboxNavigation();}
+}
+function matchingPdfPages(record) {
+  return [...new Map(visibleResults.filter(r=>r.path===record.path&&r.pdf).map(r=>[r.pdf.page,r])).values()].sort((a,b)=>a.pdf.page-b.pdf.page);
+}
+function pdfPageRecord(source,page) {
+  const match=matchingPdfPages(source).find(r=>r.pdf.page===page);
+  const record=match?{...match}:{...source,score:undefined,pdf:{...source.pdf,page}};
+  for(const key of ['thumb','preview'])if(record[key]){const url=new URL(record[key],location.href);url.searchParams.set('page',page);record[key]=url.href;}
+  return record;
+}
+function showPdfPage(value) {
+  if(!lbRecord?.pdf)return;
+  const page=Math.max(1,Math.min(lbRecord.pdf.pages,Math.trunc(Number(value))||lbRecord.pdf.page));
+  if(page===lbRecord.pdf.page){syncLightboxNavigation();return;}
+  openLightbox(pdfPageRecord(lbRecord,page));
+}
+function openLightbox(r, trigger=document.activeElement) {
+  const lightbox = document.getElementById('lightbox');
+  if(!lbScroll){lbScroll={x:window.scrollX,y:window.scrollY,overflow:document.documentElement.style.overflow,trigger};document.documentElement.style.overflow='hidden';}
+  lbUrl = r.open;
+  if(r.pdf){
+    const url=new URL(r.thumb,location.href);
+    url.searchParams.set('page',r.pdf.page);
+    url.searchParams.set('large','1');
+    url.searchParams.set('lossless','1');
+    lbUrl=url.href;
+  }
+  lbRecord = r;
+  lbUselessStatus.hidden = true;
+  lbUselessStatus.textContent = '';
+  updateLightboxUselessReport();
+  document.getElementById("lb-reference").hidden = r.kind !== "image" && !r.pdf;
+  document.getElementById("lb-negative").hidden = r.kind !== "image";
+  document.getElementById("lb-folder").hidden = r.kind !== "image" || !r.folder;
+  const img = document.getElementById("lb-img");
+  img.alt=r.pdf?`${r.rel||'PDF'} · Page ${r.pdf.page} / ${r.pdf.pages}`:r.rel||'';
+  if (r.kind === "image" || r.pdf) {
+    img.src = r.preview || r.open; img.hidden = false;
+    document.getElementById("lb-snip").textContent = "";
+  } else {
+    img.hidden = true; img.removeAttribute("src");
+    document.getElementById("lb-snip").textContent = r.snippet || r.title || "";
+  }
+  const strip=document.getElementById('lb-pages');strip.hidden=!r.pdf;
+  if(r.pdf&&(strip.dataset.path!==r.path||Number(strip.dataset.pages)!==r.pdf.pages)){
+    const pages=document.createDocumentFragment();
+    const thumb=new URL(r.thumb,location.href);thumb.searchParams.set('strip','1');
+    for(let page=1;page<=r.pdf.pages;page++){
+      const button=document.createElement('button');button.type='button';button.dataset.page=page;button.setAttribute('aria-label','View PDF page '+page);
+      button.setAttribute('aria-current','false');
+      const small=document.createElement('img');thumb.searchParams.set('page',page);small.dataset.previewSrc=thumb.href;small.loading='lazy';small.decoding='async';small.alt='';
+      const label=document.createElement('span');label.textContent='Page '+page;
+      button.append(small,label);button.onclick=()=>showPdfPage(page);pages.append(button);
+    }
+    strip.replaceChildren(pages);strip.dataset.path=r.path;strip.dataset.pages=r.pdf.pages;
+    for(const button of strip.children)window.RefseekPreviews?.observe(button.firstElementChild);
+    strip.scrollLeft=0;
+  }
+  if(r.pdf){
+    strip.querySelector('[aria-current="page"]')?.setAttribute('aria-current','false');
+    strip.children[r.pdf.page-1]?.setAttribute('aria-current','page');
+  }
+  const name = r.rel || (!guest && r.path) || '';
+  document.getElementById("lb-name").textContent = name;
+  document.getElementById("lb-name").title = guest ? name : r.path || name;
+  const score = document.getElementById("lb-score");
+  score.hidden = !Number.isFinite(r.score) || document.getElementById('results').classList.contains('name-lookup-results');
+  score.textContent = score.hidden ? '' : `${(r.score * 100).toFixed(1)}%`;
+  document.getElementById("lb-meta").textContent =
+    `${KIND_LABEL[r.kind] || r.kind || "?"}` +
+    (r.pdf ? ` · Page ${r.pdf.page} / ${r.pdf.pages}` : r.chunks > 1 ? ` · chunk ${(r.chunk || 0) + 1}/${r.chunks}` : "") +
+    (!guest && r.path ? ` · ${r.path}` : "");
+  window.RefseekPdfReader?.setPreview(r);
+  lightbox.hidden = false;
+  if (!lightbox.open) lightbox.showModal();
+  if (r.pdf) {
+    const selected = strip.children[r.pdf.page - 1];
+    if (selected) {
+      const area = strip.getBoundingClientRect();
+      const thumb = selected.getBoundingClientRect();
+      if (thumb.left < area.left || thumb.right > area.right) {
+        strip.scrollLeft += thumb.left - area.left - (strip.clientWidth - thumb.width) / 2;
+      }
+    }
+  }
+  window.RefseekPreviewScope?.(r);
+  syncLightboxNavigation();
+}
+function closeLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  lightbox.close();
+  lightbox.hidden = true;
+  window.RefseekPdfReader?.setPreview(null);
+  window.RefseekPreviewScope?.(null);
+  const img = document.getElementById("lb-img");
+  img.hidden = true; img.removeAttribute("src");
+  lbUrl = null;
+  lbRecord = null;
+  const strip=document.getElementById('lb-pages');strip.replaceChildren();delete strip.dataset.path;delete strip.dataset.pages;
+  if(lbScroll){const saved=lbScroll;lbScroll=null;document.documentElement.style.overflow=saved.overflow;window.scrollTo({left:saved.x,top:saved.y,behavior:'instant'});if(saved.trigger?.isConnected)saved.trigger.focus({preventScroll:true});}
+  window.RefseekRevealScope?.();
+}
+document.getElementById('lb-prev').onclick=()=>navigateLightbox(-1);
+document.getElementById('lb-next').onclick=()=>navigateLightbox(1);
+document.getElementById('lb-pdf-prev').onclick=()=>navigateLightbox(-1);
+document.getElementById('lb-pdf-next').onclick=()=>navigateLightbox(1);
+document.getElementById('lb-pdf-page').onchange=e=>showPdfPage(e.target.value);
+document.getElementById('lb-pdf-page').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();showPdfPage(e.target.value);}};
+document.getElementById("lb-close").onclick = closeLightbox;
+document.getElementById("lb-back").onclick = closeLightbox;
+document.getElementById("lb-open").onclick = () => { if (lbUrl) window.open(lbUrl, "_blank", "noopener"); };
+document.getElementById("lb-reference").onclick = () => {
+  if (!lbRecord || lbRecord.kind !== "image") return;
+  state.image = {path: lbRecord.path};
+  const preview = document.getElementById("preview");
+  preview.src = lbRecord.thumb; preview.hidden = false;
+  preview.alt = "Reference: " + (lbRecord.rel || lbRecord.path);
+  document.getElementById("dropmsg").textContent = "Reference: " + (lbRecord.rel || lbRecord.path);
+  document.getElementById("rmimg").hidden = false;
+  document.getElementById("blendrow").hidden = false;
+  closeLightbox(); syncFocus(); syncBlendInfo(); state.page = 0;
+  window.scrollTo({top: 0}); run();
+};
+document.getElementById('lb-negative').onclick = () => {
+  if (lbRecord?.kind !== 'image') return;
+  state.negimage = {path: lbRecord.path};
+  const preview = document.getElementById('negpreview');
+  preview.src = lbRecord.thumb; preview.hidden = false;
+  document.getElementById('rmneg').hidden = false;
+  document.getElementById('negdropmsg').textContent = `Ignoring: ${lbRecord.rel || lbRecord.path}`;
+  syncNegativeLabel();
+  closeLightbox();
+};
+document.getElementById('lb-folder').onclick = () => {
+  if (lbRecord?.kind !== 'image' || !lbRecord.folder) return;
+  clearFolderFilters(); state.onlyFolder = lbRecord.folder; state.page = 0;
+  closeLightbox(); renderFolders();
+  window.RefseekRevealLookIn?.({kind:'folder',path:state.onlyFolder,direct:true});
+  run();
+};
+document.addEventListener("keydown", e => {
+  if(document.getElementById('lightbox').hidden || document.querySelector('dialog[open]:not(#lightbox)'))return;
+  if(e.key!=='Escape'&&e.target.closest('input,textarea,select,[contenteditable="true"]'))return;
+  if(['Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
+    e.preventDefault();e.stopImmediatePropagation();
+    if(e.key==='Escape'){if(!window.RefseekNavigation?.back())closeLightbox();}
+    else navigateLightbox(['ArrowRight','ArrowDown'].includes(e.key)?1:-1);
+  }
+},true);
+
+function renderRoots(stats) {
+  const box = document.getElementById("rootslist");
+  box.innerHTML = "";
+  const rows = stats || [];
+  document.getElementById("norootsh").hidden = rows.length > 0;
+  for (const s of rows) {
+    const row = document.createElement("div");
+    row.className = "rootrow";
+    const nm = document.createElement("span");
+    nm.className = "rname"; nm.textContent = s.root; nm.title = s.root;
+    if(s.index_dir) {
+      const label=document.createElement("div");label.textContent=s.root;nm.textContent="";nm.appendChild(label);
+      const disk=document.createElement("div");disk.className="rootstorage";
+      disk.textContent=`Saved index: ${formatBytes(s.index_bytes ?? s.size_bytes)} · Indexed originals: ${formatBytes(s.source_bytes)}`;
+      disk.title=s.index_dir;nm.appendChild(disk);
+    }
+    const ct = document.createElement("span");
+    ct.className = "rcounts";
+    ct.textContent = `${(s.files ?? "?")} files · ${(s.vectors ?? "?")} vectors`;
+    const update=document.createElement("button");update.className="ghost updateroot";update.textContent="Update";
+    update.title="Scan and update only this folder";update.onclick=()=>{showTab("library");startIdx([s.root],false,true);};
+    const verify=document.createElement('button');verify.className='ghost verifyroot';verify.textContent='Verify file contents';
+    verify.title='Read and hash every file. Older records without hashes may be re-embedded on the first verification.';
+    verify.onclick=()=>{showTab('library');startIdx([s.root],false,true,true);};
+    const rm = document.createElement("button");
+    rm.className = "danger rmroot"; rm.textContent = "Remove";
+    rm.title = "Remove this folder's files from the index";
+    rm.onclick = () => forgetRoot(s.root);
+    row.appendChild(nm); row.appendChild(ct); row.appendChild(update); row.appendChild(verify); row.appendChild(rm);
+    box.appendChild(row);
+  }
+}
+async function forgetRoot(root) {
+  if (!confirm("Remove " + root + " and its files from the index?")) return;
+  try {
+    const r = await fetch("/api/forget", {method: "POST",
+      headers: {"Content-Type": "application/json"}, body: JSON.stringify({folders: [root]})});
+    const d = await r.json();
+    if (d.error) { idxSet(d.error, true); return; }
+    idxSet(`removed ${d.removed} vectors (${d.total} left)`, false);
+    boot();
+  } catch (e) { idxSet("request failed: " + e, true); }
+}
+
+function renderPager(more) {
+  const pg = document.getElementById("pager");
+  const show = state.page > 0 || more;
+  pg.hidden = !show;
+  document.getElementById("prevb").disabled = state.page === 0;
+  document.getElementById("nextb").disabled = !more;
+  document.getElementById("pageinfo").textContent = show ? `page ${state.page + 1}` : "";
+}
+function scrollToSearchPage(){if(matchMedia('(max-width:640px)').matches)document.getElementById('shared-search-results').scrollIntoView({block:'start'});else window.scrollTo({top:0});}
+let pageRequestPending=false;
+async function turnResultPage(direction) {
+  if(pageRequestPending || lbPaging || (direction<0 ? state.page===0 : !currentPageHasMore))return;
+  pageRequestPending=true;
+  document.getElementById('prevb').disabled=true;
+  document.getElementById('nextb').disabled=true;
+  const old=state.page;
+  state.page+=direction;
+  const requested=state.page;
+  try {
+    if(await run(true))scrollToSearchPage();
+    else if(state.page===requested)state.page=old;
+  } finally {pageRequestPending=false;renderPager(currentPageHasMore);}
+}
+document.getElementById('prevb').onclick=()=>turnResultPage(-1);
+document.getElementById('nextb').onclick=()=>turnResultPage(1);
+
+document.getElementById("go").onclick = () => { state.page = 0; run(); };
+document.getElementById("clear").onclick = () => { clearImage(); clearNegImage();
+  state.page = 0;
+  document.getElementById("focus_strength").value = "100"; syncFocus();
+  document.getElementById("q").value = ""; document.getElementById("nx").value = "";
+  document.getElementById("nxw").value = "0.5";
+  document.getElementById("negw").value = "1.0";
+  document.getElementById("wants").innerHTML = ""; syncCombine();
+  renderPager(false);
+  document.getElementById("results").innerHTML = ""; document.getElementById("status").textContent = ""; };
+document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter") { state.page = 0; run(); } });
+document.getElementById("nx").addEventListener("keydown", e => { if (e.key === "Enter") { state.page = 0; run(); } });
+
+function readAsDataURL(f) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(new Error("read failed"));
+    r.readAsDataURL(f);
+  });
+}
+function setImage(f, dataUrl) {
+  const m = /^data:([^;,]+)?;base64,([\s\S]*)$/.exec(dataUrl || "");
+  if (!m) {
+    document.getElementById("status").innerHTML = '<span class="err">could not read image</span>';
+    return false;
+  }
+  state.image = {base64: m[2], mime: f.type || m[1] || "image/png"};
+  const prev = document.getElementById("preview");
+  prev.src = dataUrl; prev.hidden = false;
+  prev.alt = "Reference: " + f.name;
+  document.getElementById("rmimg").hidden = false;
+  document.getElementById("blendrow").hidden = false;
+  syncBlendInfo();
+  document.getElementById("dropmsg").textContent =
+    `Reference: ${f.name} (${(f.size / 1048576).toFixed(1)} MB)`;
+  syncFocus();
+  return true;
+}
+function clearImage() {
+  searchSerial++;
+  if (searchController) searchController.abort();
+  state.image = null;
+  state.focus = "original";
+  const prev = document.getElementById("preview");
+  prev.hidden = true; prev.removeAttribute("src");
+  document.getElementById("rmimg").hidden = true;
+  document.getElementById("blendrow").hidden = true;
+  document.getElementById("dropmsg").textContent = "Drop a full image here, or choose one to search visually";
+  document.getElementById("imagefile").value = "";
+  syncFocus();
+}
+
+document.addEventListener('paste', async event=>{
+  // Clipboard text continues through the normal text-field path.
+  const file=Array.from(event.clipboardData?.items||[]).find(item=>item.type.startsWith('image/'))?.getAsFile();
+  if(!file)return;
+  event.preventDefault();
+  if(file.size>25*1048576){document.getElementById('status').textContent='Pasted photo exceeds 25 MB';return;}
+  try {setImage(file,await readAsDataURL(file));document.getElementById('status').textContent='Pasted reference ready. Press Search when ready.';}
+  catch(error){document.getElementById('status').textContent='Could not paste photo: '+error;}
+});
+const drop = document.getElementById("drop");
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => {
+  e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => {
+  e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", async e => {
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (!f) return;
+  const status = document.getElementById("status");
+  if (f.type && !f.type.startsWith("image/")) {
+    status.innerHTML = '<span class="err">not an image file</span>';
+    return;
+  }
+  if (f.size > 25 * 1048576) {
+    status.innerHTML = '<span class="err">image too large (max 25 MB)</span>';
+    return;
+  }
+  let dataUrl;
+  try {
+    dataUrl = await readAsDataURL(f);
+  } catch (err) {
+    status.innerHTML = '<span class="err">could not read file</span>';
+    return;
+  }
+  if (setImage(f, dataUrl)) { state.page = 0; run(); }
+});
+document.getElementById("rmimg").onclick = () => {
+  clearImage(); state.page = 0;
+  document.getElementById("results").innerHTML = "";
+  renderPager(false); document.getElementById("status").textContent = "";
+  if (document.getElementById("q").value.trim() || document.querySelectorAll("input.want").length) run();
+};
+document.getElementById("chooseimage").onclick = () => document.getElementById("imagefile").click();
+document.getElementById("imagefile").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 25 * 1048576) { document.getElementById("status").textContent = "Image too large (max 25 MB)"; return; }
+  try {
+    if (setImage(file, await readAsDataURL(file))) { state.page = 0; run(); }
+  } catch (err) { document.getElementById("status").textContent = "Could not read image: " + err; }
+  e.target.value = "";
+};
+document.getElementById("blend").oninput = syncBlendInfo;
+
+function syncNegativeLabel() {
+  document.getElementById('refine_label').textContent = state.negimage
+    ? 'Refine search · negative image active' : 'Refine search · extra terms & exclusions';
+}
+function setNegImage(f, dataUrl) {
+  const m = /^data:([^;,]+)?;base64,([\s\S]*)$/.exec(dataUrl || "");
+  if (!m) {
+    document.getElementById("status").innerHTML = '<span class="err">could not read image</span>';
+    return false;
+  }
+  state.negimage = {base64: m[2], mime: f.type || m[1] || "image/png"};
+  const prev = document.getElementById("negpreview");
+  prev.src = dataUrl; prev.hidden = false;
+  document.getElementById("rmneg").hidden = false;
+  document.getElementById("negdropmsg").textContent =
+    `ignoring: ${f.name} (${(f.size / 1048576).toFixed(1)} MB)`;
+  syncNegativeLabel();
+  return true;
+}
+function clearNegImage() {
+  state.negimage = null;
+  const prev = document.getElementById("negpreview");
+  prev.hidden = true; prev.removeAttribute("src");
+  document.getElementById("rmneg").hidden = true;
+  document.getElementById("negdropmsg").textContent = "Drop an image here to ignore its look (optional)";
+  syncNegativeLabel();
+}
+const dropneg = document.getElementById("dropneg");
+["dragenter","dragover"].forEach(ev => dropneg.addEventListener(ev, e => {
+  e.preventDefault(); dropneg.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => dropneg.addEventListener(ev, e => {
+  e.preventDefault(); dropneg.classList.remove("over"); }));
+dropneg.addEventListener("drop", async e => {
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (!f) return;
+  const status = document.getElementById("status");
+  if (f.type && !f.type.startsWith("image/")) {
+    status.innerHTML = '<span class="err">not an image file</span>';
+    return;
+  }
+  if (f.size > 25 * 1048576) {
+    status.innerHTML = '<span class="err">image too large (max 25 MB)</span>';
+    return;
+  }
+  let dataUrl;
+  try {
+    dataUrl = await readAsDataURL(f);
+  } catch (err) {
+    status.innerHTML = '<span class="err">could not read file</span>';
+    return;
+  }
+  setNegImage(f, dataUrl);
+});
+document.getElementById("rmneg").onclick = () => { clearNegImage(); };
+document.getElementById("chooseneg").onclick = () => document.getElementById("negfile").click();
+document.getElementById("negfile").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 25 * 1048576) { document.getElementById("status").textContent = "Ignore-image too large (max 25 MB)"; return; }
+  try { setNegImage(file, await readAsDataURL(file)); }
+  catch (err) { document.getElementById("status").textContent = "Could not read ignore-image: " + err; }
+  e.target.value = "";
+};
+document.getElementById("blend").oninput = syncBlendInfo;
+
+function idxSet(text, err) {
+  const el = document.getElementById("idxstatus");
+  el.innerHTML = err ? '<span class="err">' + escapeHtml(text) + "</span>" : escapeHtml(text);
+}
+function idxBusy(on) {
+  for (const id of ["doidx", "reidx", "cleanupindex"]) document.getElementById(id).disabled = on;
+  document.querySelectorAll(".rmroot,.updateroot,.verifyroot").forEach(b => { b.disabled = on; });
+  document.getElementById("library_badge").textContent=on ? "Indexing…" : "";
+  document.getElementById("cancelb").hidden = !on;
+  document.getElementById('indexdim').disabled = on || !indexSettings || indexSettings.locked;
+  document.getElementById('prepareworkers').disabled = on;
+}
+function formatBytes(value) {
+  if (!Number.isFinite(value)) return 'unknown';
+  const units = ['B','KB','MB','GB','TB'];
+  let i = 0;
+  while (value >= 1000 && i < units.length - 1) { value /= 1000; i++; }
+  return `${value.toFixed(i ? 1 : 0)} ${units[i]}`;
+}
+function renderCleanup(report) {
+  const line = document.getElementById('cleanupresult');
+  if (!report) { line.textContent = 'Refseek keeps the active index and one recovery copy.'; return; }
+  if (report.error) { line.textContent = `Cleanup failed: ${report.error}`; return; }
+  line.textContent = report.removed || report.freed_bytes || report.failed
+    ? `Last cleanup removed ${report.removed} old snapshots and freed ${formatBytes(report.freed_bytes)}.` +
+      (report.failed ? ` ${report.failed} could not be fully removed.` : '')
+    : 'Last cleanup found no old snapshots to remove.';
+}
+document.getElementById('cleanupindex').onclick = async event => {
+  const button = event.currentTarget; button.disabled = true;
+  document.getElementById('cleanupresult').textContent = 'Checking the active and recovery indexes…';
+  try { renderCleanup(await (await fetch('/api/cleanup_snapshots',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json()); }
+  catch (error) { renderCleanup({error:String(error)}); }
+  finally { button.disabled = state.wasRunning; }
+};
+async function showIndexDetails() {
+  const box = document.getElementById('indexreport');
+  box.textContent = 'Loading indexing report…';
+  try {
+    const report = await (await fetch('/api/index_report')).json();
+    if (report.error) { box.textContent = report.error; return; }
+    box.textContent = `Last scan ${report.cancelled ? 'cancelled' : 'finished'} in ${fmtElapsed(report.seconds)} · ${report.indexed_files} indexed · ${report.unchanged} reused · ${report.dropped} removed from the index.`;
+    if (report.warnings?.length) {
+      const details = document.createElement('details'), heading = document.createElement('summary');
+      heading.textContent = `Warnings (${report.warnings.length})`; details.append(heading);
+      const list = document.createElement('ul');
+      for (const [path, warning] of report.warnings) {
+        const item = document.createElement('li'); item.textContent = `${path} · ${warning}`; list.append(item);
+      }
+      details.append(list); box.append(details);
+    }
+  } catch (error) { box.textContent = String(error); }
+}
+document.getElementById('indexdetails').onclick = event => {
+  const box = document.getElementById('indexreport'); box.hidden = !box.hidden;
+  event.currentTarget.textContent = box.hidden ? 'Show latest indexing details' : 'Hide latest indexing details';
+  if (!box.hidden) showIndexDetails();
+};
+async function startIdx(folders, rescan, onlyThisFolder=false, verifyContents=false) {
+  await indexPreferenceSave;
+  if (indexPreferenceError) await saveIndexPreferences({kinds:[...state.idxKinds],prepare_workers:Number(document.getElementById('prepareworkers').value)});
+  if (indexPreferenceError) {idxSet('Could not save indexing preferences: ' + indexPreferenceError,true);return;}
+  if (!idxKindInit) {
+    idxSet('Wait for the library to load before indexing.', true);
+    return;
+  }
+  if (state.idxKinds.size === 0) {
+    idxSet("tick at least one file type under 'index types' (double-click the label for all)", true);
+    return;
+  }
+  const also = !onlyThisFolder && (rescan || document.getElementById("rescan").checked);
+  try {
+    const r = await fetch("/api/index", {method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({folders: folders, media: "auto", rescan: also,
+        kinds: [...state.idxKinds], verify_contents:verifyContents})});
+    const d = await r.json();
+    if (d.error) { idxSet(d.error, true); return; }
+    idxBusy(true);
+    pollJob();
+  } catch (e) { idxSet("request failed: " + e, true); }
+}
+function fmtElapsed(s) {
+  s = Math.max(0, Math.round(s || 0));
+  return s < 60 ? s + "s" : Math.floor(s / 60) + "m " + (s % 60) + "s";
+}
+async function pollJob() {
+  let d;
+  try { d = await (await fetch("/api/job")).json(); } catch (e) { return; }
+  const track = document.getElementById("idxtrack");
+  const fill = document.getElementById("idxfill");
+  if (d.running) {
+    state.wasRunning = true;
+    idxBusy(true);
+    const pct = (typeof d.pct === "number") ? d.pct : null;
+    document.getElementById("library_badge").textContent=pct === null ? "Indexing…" : `${pct}%`;
+    track.style.display = "block";
+    track.classList.toggle("indet", pct === null);
+    if (pct !== null) fill.style.width = pct + "%";
+    const names = (d.folders || []).map(f => f.split(/[\\/]/).filter(Boolean).pop()).join(", ");
+    let line = "indexing " + names;
+    if (d.stage === "embedding" && d.progress) line += " — " + d.progress.trim();
+    else if (d.stage === "scanning") line += " — scanning folders…";
+    else if (d.stage === "preparing") line += " — reading files, building chunks…";
+    else line += d.progress ? " — " + d.progress.trim() : " — starting…";
+    if (d.started) {
+      const elapsed = Date.now() / 1000 - d.started;
+      line += ' · elapsed ' + fmtElapsed(elapsed);
+      if (d.stage === 'embedding' && d.files_done > 0 && elapsed > 0) line += ` · ${(d.files_done / elapsed).toFixed(1)} files/s overall`;
+    }
+    idxSet(line, false);
+    if (!state.jobTimer) state.jobTimer = setInterval(pollJob, 1200);
+    return;
+  }
+  track.style.display = "none";
+  const had = state.wasRunning;
+  state.wasRunning = false;
+  if (state.jobTimer) { clearInterval(state.jobTimer); state.jobTimer = null; }
+  const seen = (d.finished != null) ? d.finished : 0;
+  if (!had && state.lastJobSeen === seen) return;
+  state.lastJobSeen = seen;
+  idxBusy(false);
+  if (d.error) idxSet("index failed: " + d.error, true);
+  else if (d.result) {
+    const r = d.result;
+    let msg = (r.cancelled ? "cancelled, saved progress: " : "indexed: ") +
+      `+${r.vectors_added} vectors · ${r.indexed_files} files · ` +
+      `${r.unchanged} unchanged · ${r.dropped} removed · ${r.total} total in ${r.seconds}s`;
+    if (r.vectors_added && r.seconds) msg += ` · ${(r.vectors_added / r.seconds).toFixed(1)} vec/s`;
+    if (r.kinds_excluded) msg += ` · ${r.kinds_excluded} files skipped by type filter`;
+    if (r.warnings?.length) msg += " · " + r.warnings.join("; ");
+    if (r.skipped_reasons && r.skipped_reasons.length)
+      msg += " · skipped: " + r.skipped_reasons.map(x => x.count + " x " + x.why).join(", ");
+    if (r.api_errors && r.api_errors.length) msg += " · api errors: " + r.api_errors.length;
+    idxSet(msg, false);
+    if (!document.getElementById('indexreport').hidden) showIndexDetails();
+  }
+  boot();
+}
+document.getElementById("doidx").onclick = () => {
+  const f = document.getElementById("folder").value.trim();
+  if (!f) { idxSet("type a folder path first", true); return; }
+  idxSet("starting index…", false);
+  startIdx([f]);
+};
+document.getElementById("folder").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("doidx").click();
+});
+document.getElementById("reidx").onclick = () => {
+  idxSet("starting re-index…", false);
+  startIdx([], true);
+};
+document.getElementById("cancelb").onclick = async () => {
+  try {
+    const d = await (await fetch("/api/cancel", {method: "POST"})).json();
+    if (d.error) { idxSet(d.error, true); return; }
+    idxSet("cancelling — stopping queued work; completed files stay saved…", false);
+  } catch (e) { idxSet("request failed: " + e, true); }
+};
+
+renderSearchKinds();
+syncFocus();
+window.addEventListener("DOMContentLoaded",()=>boot(),{once:true});
+</script>
+<script src="/ui-assets/chat-format.js"></script><script src="/ui-assets/cobalt.js"></script><script src="/ui-assets/folder-map.js"></script><script src="/ui-assets/folder-labels.js"></script><script src="/ui-assets/media.js"></script><script src="/ui-assets/pdf-reader.js"></script><script src="/ui-assets/navigation.js"></script></body>
+</html>

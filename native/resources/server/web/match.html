@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture ↔ text match</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg:#f4f1ea; --bg2:#ece7db;
+    --card:#fffdf8; --ink:#23202a; --muted:#6f6a7d; --faint:#a09ab0;
+    --line:#e7e1d3; --accent:#6d28d9; --accent2:#0d9488; --accent-ink:#fff;
+    --gold:#b45309; --danger:#dc2626;
+    --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 var(--sans); color:var(--ink);
+    background:radial-gradient(1200px 500px at 15% -5%, #e9e2ff 0%, transparent 60%),
+               radial-gradient(1000px 480px at 95% 0%, #cbf3ec 0%, transparent 55%),
+               linear-gradient(var(--bg), var(--bg2));
+    min-height:100vh; }
+  header { padding:26px 22px 6px; }
+  .wrap { max-width:980px; margin:0 auto; }
+  .eyebrow { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--accent); background:#ede6ff;
+    border:1px solid #d9ccff; padding:4px 12px; border-radius:999px; }
+  h1 { font-size:30px; margin:10px 0 2px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); font-size:13px; font-family:var(--mono); }
+  .back { display:inline-block; margin-top:8px; font-size:13px; color:var(--accent);
+    text-decoration:none; font-weight:600; }
+  .back:hover { text-decoration:underline; }
+  main { padding:16px 22px 70px; max-width:980px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:22px; box-shadow:0 12px 32px rgba(60,40,120,.10); margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:340px 1fr; gap:20px; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } h1 { font-size:24px; } }
+  .drop { border:2px dashed #c9c1e8; border-radius:16px; background:#faf8ff;
+    min-height:280px; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:10px; padding:18px; text-align:center; color:var(--muted);
+    cursor:pointer; transition:border-color .15s, background .15s; }
+  .drop.over { border-color:var(--accent); background:#f1eaff; color:var(--ink); }
+  .drop img { max-width:100%; max-height:260px; border-radius:12px;
+    box-shadow:0 6px 18px rgba(60,40,120,.18); }
+  .drop .big { font-size:40px; }
+  .fname { font-size:12.5px; font-family:var(--mono); color:var(--muted); word-break:break-all; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .btn { padding:12px 22px; border-radius:12px; border:1px solid var(--accent);
+    background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:14.5px;
+    cursor:pointer; font-family:var(--sans); }
+  .btn:hover { filter:brightness(1.08); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .btn.ghost { background:transparent; color:var(--ink); border-color:var(--line); font-weight:600; }
+  .btn.ghost:hover { border-color:var(--faint); }
+  .btn.file { padding:9px 16px; font-size:13.5px; }
+  input[type=file] { display:none; }
+  textarea { width:100%; min-height:190px; resize:vertical; padding:13px 15px;
+    border-radius:14px; border:1px solid var(--line); background:#fff; color:var(--ink);
+    font:14px/1.6 var(--sans); outline:none; }
+  textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(109,40,217,.15); }
+  .hint { color:var(--muted); font-size:12.5px; margin-top:8px; }
+  .count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+  .status { min-height:22px; font-size:13.5px; color:var(--muted); margin:12px 0 4px; }
+  .status.err { color:var(--danger); font-weight:600; }
+  .spinner { display:inline-block; width:14px; height:14px; border-radius:50%;
+    border:2px solid #d9ccff; border-top-color:var(--accent); vertical-align:-2px;
+    animation:spin 0.8s linear infinite; margin-right:8px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  #results { display:flex; flex-direction:column; gap:12px; margin-top:14px; }
+  #results:empty { display:none; }
+  .result { border:1px solid var(--line); border-radius:14px; padding:13px 15px 14px;
+    background:#fff; }
+  .result.top { border-color:#f0c987; background:linear-gradient(#fffdf4,#fff); }
+  .rhead { display:flex; gap:10px; align-items:baseline; }
+  .rank { font:700 12px var(--mono); color:#fff; background:var(--accent2);
+    border-radius:999px; padding:2px 10px; white-space:nowrap; }
+  .result.top .rank { background:var(--gold); }
+  .rtext { flex:1; font-weight:600; word-break:break-word; }
+  .pct { font:700 22px var(--mono); white-space:nowrap; }
+  .bar { height:10px; border-radius:6px; background:#efece4; margin-top:10px; overflow:hidden; }
+  .fill { height:100%; border-radius:6px; width:0;
+    background:linear-gradient(90deg, var(--accent2), var(--accent));
+    transition:width .6s ease; }
+  .result.top .fill { background:linear-gradient(90deg, #f59e0b, #ea580c); }
+  .meta { display:flex; justify-content:space-between; gap:10px; margin-top:6px;
+    font:11.5px var(--mono); color:var(--faint); }
+  .foot { color:var(--faint); font-size:12px; text-align:center; margin-top:6px; }
+  #pickmsg { font-size:13px; }
+  .divider { border:0; border-top:1px solid var(--line); margin:20px 0 16px; }
+  h2.sec { font-size:15px; margin:0 0 2px; }
+  .drop2 { border:2px dashed #c9c1e8; border-radius:14px; background:#faf8ff;
+    min-height:86px; display:flex; align-items:center; justify-content:center; gap:10px;
+    padding:16px; text-align:center; color:var(--muted); font-size:13.5px; cursor:pointer;
+    transition:border-color .15s, background .15s; margin-top:10px; }
+  .drop2.over { border-color:var(--accent); background:#f1eaff; color:var(--ink); }
+  .drop2 .big { font-size:26px; }
+  .thumbs { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
+  .thumbs:empty { display:none; }
+  .thumb { position:relative; width:108px; }
+  .thumb img { width:108px; height:108px; object-fit:cover; border-radius:12px; display:block;
+    box-shadow:0 4px 14px rgba(60,40,120,.20); background:#eee; }
+  .thumb .x { position:absolute; top:-9px; right:-9px; width:24px; height:24px; border-radius:50%;
+    border:1px solid var(--line); background:#fff; color:var(--danger); font-weight:700;
+    font-size:14px; line-height:1; cursor:pointer; padding:0; }
+  .thumb .x:hover { background:#fee2e2; }
+  .thumb .nm { font:10.5px var(--mono); color:var(--muted); margin-top:4px;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rthumb { width:64px; height:64px; object-fit:cover; border-radius:10px; flex:none;
+    box-shadow:0 2px 8px rgba(60,40,120,.18); background:#eee; }
+  .kbadge { font:700 11px var(--mono); color:var(--accent); background:#ede6ff;
+    border-radius:999px; padding:2px 10px; white-space:nowrap; }
+  .kbadge.pic { color:var(--accent2); background:#d9f5f0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="eyebrow">second gui · direct check</span>
+    <h1>Picture ↔ text match</h1>
+    <div class="sub" id="sub">give it a picture, add words or more pictures, see how many % each one matches</div>
+    <a class="back" href="/">← back to semantic search</a>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <div class="grid">
+      <div>
+        <div class="drop" id="drop" role="button" tabindex="0" title="click to pick a picture, or drop one here">
+          <span class="big" id="dropicon">🖼️</span>
+          <img id="preview" hidden alt="">
+          <div id="pickmsg"><b>Drop a picture here</b><br>or click to choose one (max 25 MB)</div>
+          <div class="fname" id="fname"></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="btn ghost file" for="file">Choose picture…</label>
+          <input type="file" id="file" accept="image/*">
+          <button class="btn ghost file" id="rmimg" hidden>Remove</button>
+        </div>
+      </div>
+      <div>
+        <label for="texts" style="font-weight:700">What should the picture match?</label>
+        <div class="count" id="count">0 lines</div>
+        <textarea id="texts" placeholder="one idea per line, e.g.&#10;a sunset over the ocean&#10;a black cat on a sofa&#10;an invoice or receipt&#10;&#10;Enter = score"></textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="go">Check %</button>
+          <button class="btn ghost" id="clear">Clear</button>
+        </div>
+        <div class="hint">Each non-empty line is scored separately against the same picture and ranked best-first, together with any pictures you add below. Nothing is added to your index.</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <h2 class="sec">…or compare with other pictures</h2>
+    <div class="count" id="ocount">0 pictures (max 10)</div>
+    <div class="drop2" id="drop2" role="button" tabindex="0" title="click to add pictures, or drop them here">
+      <span class="big">📷</span>
+      <span><b>Drop other pictures here</b><br>or click to choose (each max 25 MB)</span>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="btn ghost file" for="file2">Add pictures…</label>
+      <input type="file" id="file2" accept="image/*" multiple>
+      <button class="btn ghost file" id="rmothers" hidden>Remove all</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="status" id="status"></div>
+    <div id="results" aria-live="polite"></div>
+  </div>
+  <div class="foot" id="foot">embeddings run locally · pictures are downscaled before scoring</div>
+</main>
+<script>
+const state = { image: null, others: [] };
+const $ = id => document.getElementById(id);
+
+async function boot() {
+  try {
+    const s = await (await fetch("/api/status")).json();
+    if (s && (s.model || s.api_url))
+      $("foot").textContent =
+        `model ${s.model || "?"} via ${s.api_type || "?"} @ ${s.api_url || "?"} · embeddings run locally · pictures are downscaled before scoring`;
+  } catch (e) {}
+}
+function escapeHtml(s) { return (s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function lines() {
+  return $("texts").value.split("\n").map(s => s.trim()).filter(Boolean);
+}
+function syncCount() {
+  const n = lines().length;
+  $("count").textContent = n + (n === 1 ? " line" : " lines") + (n > 20 ? " · only the first 20 are scored" : "");
+}
+function setStatus(html, isErr) {
+  const el = $("status");
+  el.className = "status" + (isErr ? " err" : "");
+  el.innerHTML = html || "";
+}
+function readAsDataURL(f) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(new Error("read failed"));
+    r.readAsDataURL(f);
+  });
+}
+function setImage(f, dataUrl) {
+  const m = /^data:([^;,]+)?;base64,([\s\S]*)$/.exec(dataUrl || "");
+  if (!m) { setStatus("could not read that image", true); return false; }
+  state.image = { base64: m[2], mime: f.type || m[1] || "image/png" };
+  const prev = $("preview");
+  prev.src = dataUrl; prev.hidden = false;
+  $("dropicon").style.display = "none";
+  $("pickmsg").innerHTML = "<b>looking good</b><br>drop another to replace it";
+  $("fname").textContent = `${f.name} · ${(f.size / 1048576).toFixed(1)} MB`;
+  $("rmimg").hidden = false;
+  setStatus("");
+  return true;
+}
+function clearImage() {
+  state.image = null;
+  const prev = $("preview");
+  prev.hidden = true; prev.removeAttribute("src");
+  $("dropicon").style.display = "";
+  $("pickmsg").innerHTML = "<b>Drop a picture here</b><br>or click to choose one (max 25 MB)";
+  $("fname").textContent = "";
+  $("rmimg").hidden = true;
+  $("file").value = "";
+}
+async function takeFile(f) {
+  if (!f) return;
+  if (f.type && !f.type.startsWith("image/")) { setStatus("that file is not an image", true); return; }
+  if (f.size > 25 * 1048576) { setStatus("image too large (max 25 MB)", true); return; }
+  try {
+    const url = await readAsDataURL(f);
+    if (setImage(f, url)) run();
+  } catch (e) { setStatus("could not read file", true); }
+}
+const drop = $("drop");
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => {
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) takeFile(f);
+});
+drop.addEventListener("click", () => $("file").click());
+drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") $("file").click(); });
+$("file").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) takeFile(f);
+});
+$("rmimg").onclick = e => { e.stopPropagation(); clearImage(); };
+
+function syncOCount() {
+  const n = state.others.length;
+  $("ocount").textContent = n + (n === 1 ? " picture" : " pictures") + " (max 10)" + (n >= 10 ? " · only the first 10 are scored" : "");
+  $("rmothers").hidden = n === 0;
+}
+function renderOthers() {
+  const box = $("thumbs");
+  box.innerHTML = "";
+  state.others.forEach((o, i) => {
+    const el = document.createElement("div");
+    el.className = "thumb";
+    const im = document.createElement("img");
+    im.src = o.dataUrl; im.alt = o.name;
+    const nm = document.createElement("div");
+    nm.className = "nm"; nm.textContent = o.name; nm.title = o.name;
+    const x = document.createElement("button");
+    x.className = "x"; x.textContent = "×"; x.title = "remove this picture";
+    x.onclick = e => { e.stopPropagation(); state.others.splice(i, 1); syncOCount(); renderOthers(); };
+    el.appendChild(im); el.appendChild(x); el.appendChild(nm);
+    box.appendChild(el);
+  });
+  syncOCount();
+}
+async function takeOtherFiles(files) {
+  const list = [...(files || [])];
+  if (!list.length) return;
+  let added = 0;
+  for (const f of list) {
+    if (state.others.length >= 10) { setStatus("max 10 other pictures — extra ones ignored", true); break; }
+    if (f.type && !f.type.startsWith("image/")) { setStatus(`"${f.name}" is not an image — skipped`, true); continue; }
+    if (f.size > 25 * 1048576) { setStatus(`"${f.name}" too large (max 25 MB) — skipped`, true); continue; }
+    try {
+      const dataUrl = await readAsDataURL(f);
+      const m = /^data:([^;,]+)?;base64,([\s\S]*)$/.exec(dataUrl || "");
+      if (!m) { setStatus(`could not read "${f.name}" — skipped`, true); continue; }
+      state.others.push({ base64: m[2], mime: f.type || m[1] || "image/png", name: f.name || `picture ${state.others.length + 1}`, dataUrl });
+      added++;
+    } catch (e) { setStatus(`could not read "${f.name}" — skipped`, true); }
+  }
+  renderOthers();
+  if (added) run();
+}
+const drop2 = $("drop2");
+["dragenter","dragover"].forEach(ev => drop2.addEventListener(ev, e => { e.preventDefault(); drop2.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop2.addEventListener(ev, e => { e.preventDefault(); drop2.classList.remove("over"); }));
+drop2.addEventListener("drop", e => { if (e.dataTransfer.files) takeOtherFiles(e.dataTransfer.files); });
+drop2.addEventListener("click", () => $("file2").click());
+drop2.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") $("file2").click(); });
+$("file2").addEventListener("change", e => { takeOtherFiles(e.target.files); $("file2").value = ""; });
+$("rmothers").onclick = () => { state.others = []; renderOthers(); };
+$("texts").addEventListener("input", syncCount);
+$("texts").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(); }
+});
+$("clear").onclick = () => {
+  clearImage(); state.others = []; renderOthers(); $("texts").value = "";
+  $("results").innerHTML = ""; setStatus(""); syncCount(); $("texts").focus();
+};
+$("go").onclick = () => run();
+
+function bestLabel(it) {
+  if (!it) return "";
+  return (it.kind === "image" ? (it.name || "a picture") : (it.text || ""));
+}
+
+async function run() {
+  const ts = lines().slice(0, 20);
+  const imgs = state.others.slice(0, 10).map(o => ({ base64: o.base64, mime: o.mime, name: o.name }));
+  if (!state.image) { setStatus("pick a picture first ☝️", true); return; }
+  if (!ts.length && !imgs.length) { setStatus("write some text or add another picture first ✏️📷", true); $("texts").focus(); return; }
+  const parts = [];
+  if (ts.length) parts.push(ts.length + (ts.length === 1 ? " line" : " lines"));
+  if (imgs.length) parts.push(imgs.length + (imgs.length === 1 ? " picture" : " pictures"));
+  setStatus('<span class="spinner"></span>scoring ' + parts.join(" + ") + "…");
+  $("results").innerHTML = "";
+  $("go").disabled = true;
+  try {
+    const r = await fetch("/api/match", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ image: state.image, texts: ts, images: imgs }) });
+    const data = await r.json();
+    if (data.error) { setStatus(escapeHtml(data.error), true); return; }
+    render(data.results || []);
+    const n = (data.results || []).length;
+    setStatus(n ? `done · best match <b>${escapeHtml(bestLabel(data.results[0]))}</b>` : "no scores came back", false);
+  } catch (e) { setStatus("request failed: " + escapeHtml(String(e)), true); }
+  finally { $("go").disabled = false; }
+}
+
+function render(items) {
+  const box = $("results");
+  box.innerHTML = "";
+  items.forEach((it, i) => {
+    const pct = Math.max(-100, Math.min(100, Number(it.pct) || 0));
+    const shown = pct.toFixed(1) + "%";
+    const isImg = it.kind === "image";
+    const label = isImg ? (it.name || "picture") : (it.text || "");
+    const el = document.createElement("div");
+    el.className = "result" + (i === 0 ? " top" : "");
+    const badge = `<span class="kbadge${isImg ? " pic" : ""}">${isImg ? "picture" : "text"}</span>`;
+    const thumb = (isImg && state.others[it.idx] && state.others[it.idx].dataUrl)
+      ? `<img class="rthumb" src="${state.others[it.idx].dataUrl}" alt="">` : "";
+    el.innerHTML =
+      `<div class="rhead"><span class="rank">${i === 0 ? "★ best" : "#" + (i + 1)}</span>` +
+      thumb + `<span class="rtext">${escapeHtml(label)}</span>` + badge +
+      `<span class="pct">${shown}</span></div>` +
+      `<div class="bar"><div class="fill" style="width:0%"></div></div>` +
+      `<div class="meta"><span>${i === 0 && items.length > 1 ? "closest to your picture" : "&nbsp;"}</span>` +
+      `<span>cosine × 100</span></div>`;
+    box.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.querySelector(".fill").style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }));
+  });
+}
+
+syncCount();
+renderOthers();
+boot();
+</script>
+</body>
+</html>

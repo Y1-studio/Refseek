@@ -1,0 +1,22 @@
+{
+  "browser-debug/egl/webui.py": "4d6dd84a3231f546c97e12875aaf00fcf6f32fa085867ae091235a732933412c",
+  "browser-debug/ui-assets/spicy-flame.svg": "916663868becd800a07a78f7ed78343b61a55bb63c2bd5804762c7c6dccc6237",
+  "browser-debug/ui-assets/pdf-book.svg": "aeff875998391a03917ea74eb2d06c26eb60896e5be5b790ab6d4b1d88124a80",
+  "browser-debug/ui-assets/media.js": "2ac409e78878232bc6cdad33cfe710bab5a8cfe0841a25c43338b7140a751c6f",
+  "browser-debug/ui-assets/navigation.js": "554cf44328ca63f4410de32cf2f2533131b9d480187b97915cd001956c08b0ca",
+  "browser-debug/ui-assets/folder-labels.js": "e0e407bdfe992b177fa7cae18b16ac1ded53e57c34379b82c349307116ec4031",
+  "browser-debug/ui-assets/login.html": "5c51b3244992b48ebfaf189ba301d0a56ae4e3c6aa9cbfdf26323c10895d77df",
+  "browser-debug/ui-assets/cobalt.css": "2a89dd7aa8df191fbad915e61a896b8378e53c2f9db3b03f3e863f8f03baf8b2",
+  "browser-debug/ui-assets/folder-map.css": "b77f6e62c09bd3fd7a75ba8e78f8fa1d48389f367904e8c9e25372fac2dbae5b",
+  "browser-debug/ui-assets/cobalt.js": "cbb5574f9af316f5cffe0b409bde77cfd9382a149db1b4f6a1c71fb1835fea41",
+  "browser-debug/ui-assets/chat-format.js": "cb4fb11e8e00d83c3a9a49f3e899aa5d23aecc427a1d8adffbde4f6b9b4b9337",
+  "browser-debug/ui-assets/folder-map.js": "c306580529992a98d52b72f2867e65e874630375da72e9d169b5e3fa0e28e2ba",
+  "browser-debug/ui-assets/pdf-reader.css": "af80a294e814b2da61dd7891242ba29c3231040d03a53ef429abfb362284b1ed",
+  "browser-debug/ui-assets/pdf-reader.js": "882384bab109f31a49f36dec6ed013c587bf5f6995ab7f94ba25026f13d2f925",
+  "browser-debug/ui-assets/refseek-pixel.ttf": "d2e50182387c8d4baca3a866c8afb01efb235808eb65e67e41fbc2b06f26de35",
+  "browser-debug/ui-assets/refseek-pixel-input.ttf": "7f982d5aae96057cdecd41333aa59614a6d230c6566bac6004688a7e80b6ad17",
+  "browser-debug/ui-assets/refseek-pixel-mixed.ttf": "a2eff03c1057248a87ade5c5c9b7b34270c69498b2c0c5e85abd67e8795f2606",
+  "browser-debug/ui-assets/mascot.png": "f0311c0c6a0e1a1e7bb57d56ba53bf3cf424d46459a8376c5344ece8f70f64cf",
+  "browser-debug/ui-assets/wordmark.svg": "40abc41804d7e74216992c7e15336c529b919bf2990dad539eecbde43aed9a2d",
+  "browser-debug/ui-assets/chat-invitation.svg": "5fcd7f3d2bc6eee6c6f10d1e08262f8cba2d131611b0f30c4e71254110338f13"
+}

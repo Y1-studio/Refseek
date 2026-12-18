@@ -1,0 +1,15 @@
+<svg shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <title>Update folder grants</title>
+  <g fill="currentColor">
+    <rect x="2" y="4" width="2" height="4" />
+    <rect x="3" y="3" width="9" height="2" />
+    <rect x="11" y="2" width="2" height="4" />
+    <rect x="13" y="3" width="1" height="2" />
+    <rect x="12" y="1" width="1" height="6" />
+    <rect x="12" y="8" width="2" height="4" />
+    <rect x="4" y="11" width="9" height="2" />
+    <rect x="3" y="10" width="2" height="4" />
+    <rect x="2" y="11" width="1" height="2" />
+    <rect x="3" y="9" width="1" height="6" />
+  </g>
+</svg>

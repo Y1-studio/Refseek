@@ -1,18 +1,26 @@
 {
   "format": 1,
-  "purpose": "Exact application resources; no library/index data. Binary files are recovered separately.",
+  "purpose": "Pinned Desktop 2.3.12 resources and third-party notices.",
   "files": {
     "assets/aspects.json": {
       "size": 45566,
       "sha256": "4573247d79fb2398f8ad68e0843009872b33c4db4182a7d172e4ff5627b1cb23"
     },
     "assets/assets-manifest.json": {
-      "size": 19464,
-      "sha256": "5bf394d4376b998e2426d243d6ce57e155a7a12a1bfe7bbda5eff6a9bc676fa7"
+      "size": 19711,
+      "sha256": "9fae7566a8104734e0356ee6fc18731e6c9617157f72845b40fafc52825734ea"
     },
     "assets/licenses/Apache-2.0.txt": {
       "size": 11358,
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "assets/licenses/Python-LICENSE.txt": {
+      "size": 36874,
+      "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419"
+    },
+    "assets/licenses/THIRD-PARTY-NOTICES.txt": {
+      "size": 1462,
+      "sha256": "e4e23fd6a5974bc78ca7039e8e6c01837da8dcb858e3af17804f20569c022b6e"
     },
     "assets/licenses/llama.cpp-MIT.txt": {
       "size": 1078,
@@ -74,10 +82,6 @@
       "size": 704,
       "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0"
     },
-    "assets/licenses/numpy-dragon4_LICENSE.txt": {
-      "size": 1441,
-      "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919"
-    },
     "assets/licenses/numpy-LICENSE": {
       "size": 1616,
       "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
@@ -90,6 +94,82 @@
       "size": 1039,
       "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
     },
+    "assets/licenses/numpy-dragon4_LICENSE.txt": {
+      "size": 1441,
+      "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919"
+    },
+    "assets/licenses/pdfium/LICENSES/Apache-2.0.txt": {
+      "size": 11560,
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    "assets/licenses/pdfium/LICENSES/BSD-3-Clause.txt": {
+      "size": 1485,
+      "sha256": "ad9a9e823df025f42389c1812eae28019f657d1ed7b3a4ebfd5010b0736a0da4"
+    },
+    "assets/licenses/pdfium/LICENSES/CC-BY-4.0.txt": {
+      "size": 14844,
+      "sha256": "f1b1748301cd4274f46733c218d510929661b4990855de5fc645dacd69c4371c"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/abseil.txt": {
+      "size": 11564,
+      "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/agg23.txt": {
+      "size": 725,
+      "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/fast_float.txt": {
+      "size": 1106,
+      "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/freetype.txt": {
+      "size": 6741,
+      "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/icu.txt": {
+      "size": 28286,
+      "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/lcms.txt": {
+      "size": 1353,
+      "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg": {
+      "size": 13059,
+      "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md": {
+      "size": 5755,
+      "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt": {
+      "size": 1794,
+      "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/libpng.txt": {
+      "size": 5479,
+      "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/llvm-libc.txt": {
+      "size": 15418,
+      "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt": {
+      "size": 1184,
+      "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/pdfium.txt": {
+      "size": 12818,
+      "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/simdutf.txt": {
+      "size": 1077,
+      "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719"
+    },
+    "assets/licenses/pdfium/data/windows_x64/BUILD_LICENSES/zlib.txt": {
+      "size": 1332,
+      "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+    },
     "assets/licenses/pillow-LICENSE": {
       "size": 78014,
       "sha256": "75bb81b58f9b39786eeb2e56a1eb829aae501042d49e1dc766ca187b6ce9656f"
@@ -98,9 +178,57 @@
       "size": 32138,
       "sha256": "dcf75fdb959db1e3b41c0f8505069d2ece781b5ec6b3d0a4d30975cfc6580245"
     },
-    "assets/licenses/Python-LICENSE.txt": {
-      "size": 36874,
-      "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419"
+    "assets/licenses/rust-toolchain/Apache-2.0.txt": {
+      "size": 10280,
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    "assets/licenses/rust-toolchain/BSD-2-Clause.txt": {
+      "size": 1267,
+      "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df"
+    },
+    "assets/licenses/rust-toolchain/CC-BY-SA-4.0.txt": {
+      "size": 20137,
+      "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
+    },
+    "assets/licenses/rust-toolchain/COPYRIGHT-library.html": {
+      "size": 425651,
+      "sha256": "78c163fcec50e64bfd85fedb850c273595602fafa2b41f30f75d4e410b80ee83"
+    },
+    "assets/licenses/rust-toolchain/GCC-exception-3.1.txt": {
+      "size": 3320,
+      "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54"
+    },
+    "assets/licenses/rust-toolchain/GPL-2.0-only.txt": {
+      "size": 17642,
+      "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af"
+    },
+    "assets/licenses/rust-toolchain/GPL-3.0-or-later.txt": {
+      "size": 34795,
+      "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2"
+    },
+    "assets/licenses/rust-toolchain/ISC.txt": {
+      "size": 730,
+      "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381"
+    },
+    "assets/licenses/rust-toolchain/LLVM-exception.txt": {
+      "size": 919,
+      "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e"
+    },
+    "assets/licenses/rust-toolchain/MIT.txt": {
+      "size": 1078,
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+    },
+    "assets/licenses/rust-toolchain/NCSA.txt": {
+      "size": 1676,
+      "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630"
+    },
+    "assets/licenses/rust-toolchain/OFL-1.1.txt": {
+      "size": 4016,
+      "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd"
+    },
+    "assets/licenses/rust-toolchain/Unicode-3.0.txt": {
+      "size": 1995,
+      "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443"
     },
     "assets/licenses/rust/adler2-2.0.1/LICENSE-0BSD": {
       "size": 665,
@@ -138,6 +266,38 @@
       "size": 1046,
       "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9"
     },
+    "assets/licenses/rust/android-activity-0.6.1/LICENSE": {
+      "size": 714,
+      "sha256": "9885fa029a2925a4cb30a3f9d7cd2d7b7e627ddc8d3ffaafd4583332d026a5b4"
+    },
+    "assets/licenses/rust/android-activity-0.6.1/LICENSE-APACHE": {
+      "size": 10173,
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    "assets/licenses/rust/android-activity-0.6.1/LICENSE-MIT": {
+      "size": 1036,
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+    },
+    "assets/licenses/rust/android-properties-0.2.2/LICENSE": {
+      "size": 1070,
+      "sha256": "e6cf2125132847ba7e2f46d64e64869873d0c097493329e2b4af3db04793151f"
+    },
+    "assets/licenses/rust/android_system_properties-0.1.6/LICENSE-APACHE": {
+      "size": 554,
+      "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+    },
+    "assets/licenses/rust/android_system_properties-0.1.6/LICENSE-MIT": {
+      "size": 1080,
+      "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+    },
+    "assets/licenses/rust/arbitrary-1.5.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/arbitrary-1.5.0/LICENSE-MIT": {
+      "size": 1074,
+      "sha256": "15656cc11a8331f28c0986b8ab97220d3e76f98e60ed388b5ffad37dfac4710c"
+    },
     "assets/licenses/rust/arboard-3.7.0/LICENSE-APACHE.txt": {
       "size": 10174,
       "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
@@ -154,6 +314,14 @@
       "size": 1071,
       "sha256": "4da95ec4ecb65b738d470b7d762894ad9c97da93e6cbfb18b570fc2c96f4b871"
     },
+    "assets/licenses/rust/as-raw-xcb-connection-1.0.1/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "assets/licenses/rust/as-raw-xcb-connection-1.0.1/LICENSE-MIT": {
+      "size": 1074,
+      "sha256": "9520ccef8aacc5e40e5158676a6c98c7bd8f8ffe8474a64ac0d213024be0bcd5"
+    },
     "assets/licenses/rust/ash-0.38.0+1.3.281/LICENSE-APACHE": {
       "size": 9691,
       "sha256": "0e8a410375e1ee5c75c6198b08b534fec6e5edef766cf971bab4a404542636ab"
@@ -161,6 +329,102 @@
     "assets/licenses/rust/ash-0.38.0+1.3.281/LICENSE-MIT": {
       "size": 1047,
       "sha256": "c733ccf8ab25df175a63d9d844677b98e3a5ab8f8de1c1616087e6868a7f948e"
+    },
+    "assets/licenses/rust/asn1-rs-0.7.2/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/asn1-rs-0.7.2/LICENSE-MIT": {
+      "size": 1060,
+      "sha256": "a5c61b93b6ee1d104af9920cf020ff3c7efe818e31fe562c72261847a728f513"
+    },
+    "assets/licenses/rust/asn1-rs-derive-0.6.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/asn1-rs-derive-0.6.0/LICENSE-MIT": {
+      "size": 1060,
+      "sha256": "a5c61b93b6ee1d104af9920cf020ff3c7efe818e31fe562c72261847a728f513"
+    },
+    "assets/licenses/rust/async-broadcast-0.7.2/LICENSE-APACHE": {
+      "size": 10757,
+      "sha256": "e4705ddab847449a2cdcb3c88b005ea10330aa249d9148ca2eef9c84c5d29895"
+    },
+    "assets/licenses/rust/async-broadcast-0.7.2/LICENSE-MIT": {
+      "size": 1079,
+      "sha256": "24e5860bf589d8501643e6ea51ffb3df66db2867492b09033d486183efbfa970"
+    },
+    "assets/licenses/rust/async-channel-2.5.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/async-channel-2.5.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/async-executor-1.14.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/async-executor-1.14.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/async-io-2.6.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/async-io-2.6.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/async-lock-3.4.2/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/async-lock-3.4.2/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/async-process-2.5.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/async-process-2.5.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/async-recursion-1.2.0/LICENSE-APACHE": {
+      "size": 11046,
+      "sha256": "b8601fc79bdf8d8088f0938bea861ffc63ed0eebbedf25f44ab2cf2e85bd7edc"
+    },
+    "assets/licenses/rust/async-recursion-1.2.0/LICENSE-MIT": {
+      "size": 1044,
+      "sha256": "cdbd06e25b8c9c5d6019949d2de8123f56d29cee4166396423d2ba8c81700845"
+    },
+    "assets/licenses/rust/async-signal-0.2.14/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/async-signal-0.2.14/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/async-task-4.7.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/async-task-4.7.1/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/async-trait-0.1.92/LICENSE-APACHE": {
+      "size": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "assets/licenses/rust/async-trait-0.1.92/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
     "assets/licenses/rust/atomic-waker-1.1.2/LICENSE-APACHE": {
       "size": 10847,
@@ -174,6 +438,30 @@
       "size": 1849,
       "sha256": "6226d0632e2e1a80c23597e964da9812ae193c535fe058154afb034e94167aa5"
     },
+    "assets/licenses/rust/atspi-0.29.0/LICENSE-APACHE2.txt": {
+      "size": 11324,
+      "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a"
+    },
+    "assets/licenses/rust/atspi-0.29.0/LICENSE-MIT.txt": {
+      "size": 1071,
+      "sha256": "a94bf521d21b7db984c8b141b6f9341bbedbe24e617c1a55d952f8ef613ef1cd"
+    },
+    "assets/licenses/rust/atspi-common-0.13.0/LICENSE-APACHE2.txt": {
+      "size": 11324,
+      "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a"
+    },
+    "assets/licenses/rust/atspi-common-0.13.0/LICENSE-MIT.txt": {
+      "size": 1071,
+      "sha256": "a94bf521d21b7db984c8b141b6f9341bbedbe24e617c1a55d952f8ef613ef1cd"
+    },
+    "assets/licenses/rust/atspi-proxies-0.13.0/LICENSE-APACHE2.txt": {
+      "size": 11324,
+      "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a"
+    },
+    "assets/licenses/rust/atspi-proxies-0.13.0/LICENSE-MIT.txt": {
+      "size": 1071,
+      "sha256": "a94bf521d21b7db984c8b141b6f9341bbedbe24e617c1a55d952f8ef613ef1cd"
+    },
     "assets/licenses/rust/autocfg-1.5.1/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -182,6 +470,14 @@
       "size": 1054,
       "sha256": "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac"
     },
+    "assets/licenses/rust/axum-0.8.9/LICENSE": {
+      "size": 1061,
+      "sha256": "6a13bc24a100a6812f053879ec51b126b103af7cda6dbf48c4188722da44da9f"
+    },
+    "assets/licenses/rust/axum-core-0.5.6/LICENSE": {
+      "size": 1080,
+      "sha256": "008c87afcd2e626eaf564093250bed06dd7efb5732113264bba3dda8f1c556a1"
+    },
     "assets/licenses/rust/base64-0.22.1/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -189,6 +485,14 @@
     "assets/licenses/rust/base64-0.22.1/LICENSE-MIT": {
       "size": 1076,
       "sha256": "0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7"
+    },
+    "assets/licenses/rust/base64-0.23.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/base64-0.23.1/LICENSE-MIT": {
+      "size": 1093,
+      "sha256": "ab499c75a0f0da8e0fe83bf9ba3a27e5c39705310f07107c6c66b69958d2401c"
     },
     "assets/licenses/rust/bit-set-0.9.1/LICENSE-APACHE": {
       "size": 10850,
@@ -205,6 +509,14 @@
     "assets/licenses/rust/bit-vec-0.9.1/LICENSE-MIT": {
       "size": 1071,
       "sha256": "f51ac2c59a222f7476ce507ca879960e2b64ea64bb2786eefdbeb7b0b538d1b7"
+    },
+    "assets/licenses/rust/bitflags-1.3.2/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/bitflags-1.3.2/LICENSE-MIT": {
+      "size": 1071,
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
     },
     "assets/licenses/rust/bitflags-2.13.2/LICENSE-APACHE": {
       "size": 10847,
@@ -229,6 +541,14 @@
     "assets/licenses/rust/block-padding-0.3.3/LICENSE-MIT": {
       "size": 1082,
       "sha256": "d5c22aa3118d240e877ad41c5d9fa232f9c77d757d4aac0c2f943afc0a95e0ef"
+    },
+    "assets/licenses/rust/blocking-1.7.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/blocking-1.7.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
     "assets/licenses/rust/bumpalo-3.20.3/LICENSE-APACHE": {
       "size": 10847,
@@ -278,6 +598,26 @@
       "size": 1211,
       "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
     },
+    "assets/licenses/rust/bytes-1.12.1/LICENSE": {
+      "size": 1055,
+      "sha256": "45f522cacecb1023856e46df79ca625dfc550c94910078bd8aec6e02880b3d42"
+    },
+    "assets/licenses/rust/calloop-0.13.0/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "4b71658d3410d813b6fc6ceb654ce2aa8c2d3094c944dc59c2041da6227810e3"
+    },
+    "assets/licenses/rust/calloop-0.14.5/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "4b71658d3410d813b6fc6ceb654ce2aa8c2d3094c944dc59c2041da6227810e3"
+    },
+    "assets/licenses/rust/calloop-wayland-source-0.3.0/LICENSE.txt": {
+      "size": 1058,
+      "sha256": "e7ed841a425ba764fd8599031dcf67c5b3d8de2d638779eb3e740a21d3d6eb1c"
+    },
+    "assets/licenses/rust/calloop-wayland-source-0.4.1/LICENSE.txt": {
+      "size": 1058,
+      "sha256": "e7ed841a425ba764fd8599031dcf67c5b3d8de2d638779eb3e740a21d3d6eb1c"
+    },
     "assets/licenses/rust/cbc-0.1.2/LICENSE-APACHE": {
       "size": 10849,
       "sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
@@ -286,11 +626,27 @@
       "size": 1103,
       "sha256": "63af4bea227c94d021e99427f6ca3a4b8efddadcca93ab6130f708cf6138cf68"
     },
+    "assets/licenses/rust/cc-1.9.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/cc-1.9.0/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
     "assets/licenses/rust/cff-parser-0.1.0/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
     },
     "assets/licenses/rust/cff-parser-0.1.0/LICENSE-MIT": {
+      "size": 1061,
+      "sha256": "f3c9fe731c701ed77fd5fbaac573872af04dc5869385eb9bd5e3c73c42713814"
+    },
+    "assets/licenses/rust/cff-parser-0.2.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/cff-parser-0.2.0/LICENSE-MIT": {
       "size": 1061,
       "sha256": "f3c9fe731c701ed77fd5fbaac573872af04dc5869385eb9bd5e3c73c42713814"
     },
@@ -309,6 +665,26 @@
     "assets/licenses/rust/cfg_aliases-0.2.2/NOTICES.md": {
       "size": 1472,
       "sha256": "1e2b7ade3fb228130408b9990cae6a7618eb314c75aa0b164bfe485d9d9756ee"
+    },
+    "assets/licenses/rust/cgl-0.3.2/COPYING": {
+      "size": 321,
+      "sha256": "ec82b96487e9e778ee610c7ab245162464782cfa1f555c2299333f8dbe5c036a"
+    },
+    "assets/licenses/rust/cgl-0.3.2/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/cgl-0.3.2/LICENSE-MIT": {
+      "size": 1067,
+      "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3"
+    },
+    "assets/licenses/rust/chacha20-0.10.2/LICENSE-APACHE": {
+      "size": 10849,
+      "sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    },
+    "assets/licenses/rust/chacha20-0.10.2/LICENSE-MIT": {
+      "size": 1082,
+      "sha256": "b8c6939380a400f53e11923d50fcc4dd2fa1ba8339fd9d04cda38a0251b6c9b0"
     },
     "assets/licenses/rust/cipher-0.4.4/LICENSE-APACHE": {
       "size": 10849,
@@ -334,6 +710,50 @@
       "size": 1083,
       "sha256": "592dc80f1a865d20d61a2006a2d29ce34a2bc28cd7e868ab300fdeed6da154ca"
     },
+    "assets/licenses/rust/combine-4.6.9/LICENSE": {
+      "size": 1085,
+      "sha256": "9bbc1b3dc4674a9ebb12c2a62f54fe3c08672539717f8d05828f684b6cc419a3"
+    },
+    "assets/licenses/rust/concurrent-queue-2.5.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/concurrent-queue-2.5.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/core-foundation-0.9.4/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/core-foundation-0.9.4/LICENSE-MIT": {
+      "size": 1067,
+      "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3"
+    },
+    "assets/licenses/rust/core-foundation-sys-0.8.7/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/core-foundation-sys-0.8.7/LICENSE-MIT": {
+      "size": 1067,
+      "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3"
+    },
+    "assets/licenses/rust/core-graphics-0.23.2/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/core-graphics-0.23.2/LICENSE-MIT": {
+      "size": 1067,
+      "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3"
+    },
+    "assets/licenses/rust/core-graphics-types-0.1.3/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/core-graphics-types-0.1.3/LICENSE-MIT": {
+      "size": 1067,
+      "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3"
+    },
     "assets/licenses/rust/core_detect-1.0.0/LICENSE-APACHE": {
       "size": 10846,
       "sha256": "769f80b5bcb42ed0af4e4d2fd74e1ac9bf843cb80c5a29219d1ef3544428a6bb"
@@ -350,6 +770,14 @@
       "size": 1082,
       "sha256": "ae9baa7beea910273c2f384c2a6b721fb7bd02bda3436074a1072e4ee689f985"
     },
+    "assets/licenses/rust/cpufeatures-0.3.1/LICENSE-APACHE": {
+      "size": 10849,
+      "sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    },
+    "assets/licenses/rust/cpufeatures-0.3.1/LICENSE-MIT": {
+      "size": 1082,
+      "sha256": "73b9dc2e79c7308998dd30296e073aefaefb944a68fb89aa412c23c0edcabcaa"
+    },
     "assets/licenses/rust/crc32fast-1.5.3/LICENSE-APACHE": {
       "size": 11358,
       "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
@@ -357,6 +785,18 @@
     "assets/licenses/rust/crc32fast-1.5.3/LICENSE-MIT": {
       "size": 1097,
       "sha256": "61d383b05b87d78f94d2937e2580cce47226d17823c0430fbcad09596537efcf"
+    },
+    "assets/licenses/rust/crossbeam-utils-0.8.23/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/crossbeam-utils-0.8.23/LICENSE-MIT": {
+      "size": 1099,
+      "sha256": "5734ed989dfca1f625b40281ee9f4530f91b2411ec01cb748223e7eb87e201ab"
+    },
+    "assets/licenses/rust/crunchy-0.2.4/LICENSE": {
+      "size": 1082,
+      "sha256": "3eab77734a181b2a2e8418af9004f960f715f04aac4d76a26cf774f63a7b13d1"
     },
     "assets/licenses/rust/crypto-common-0.1.7/LICENSE-APACHE": {
       "size": 10849,
@@ -378,6 +818,34 @@
       "size": 844,
       "sha256": "01e533bd94e8f1c32b2c2531e2c398de7d35d7804add3d574b4e1fe581d53537"
     },
+    "assets/licenses/rust/data-encoding-2.11.1/LICENSE": {
+      "size": 1121,
+      "sha256": "b68ad1a3367b825447089e1f8d6829b97f47a89eb78d2f4ebaef4672f5606186"
+    },
+    "assets/licenses/rust/der-parser-10.0.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/der-parser-10.0.0/LICENSE-MIT": {
+      "size": 1060,
+      "sha256": "a5c61b93b6ee1d104af9920cf020ff3c7efe818e31fe562c72261847a728f513"
+    },
+    "assets/licenses/rust/deranged-0.5.9/LICENSE-Apache": {
+      "size": 11349,
+      "sha256": "edd65bdd88957a205c47d53fa499eed8865a70320f0f03f6391668cb304ea376"
+    },
+    "assets/licenses/rust/deranged-0.5.9/LICENSE-MIT": {
+      "size": 1062,
+      "sha256": "231c837c45eb53f108fb48929e488965bc4fcc14e9ea21d35f50e6b99d98685b"
+    },
+    "assets/licenses/rust/derive_arbitrary-1.5.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/derive_arbitrary-1.5.0/LICENSE-MIT": {
+      "size": 1074,
+      "sha256": "15656cc11a8331f28c0986b8ab97220d3e76f98e60ed388b5ffad37dfac4710c"
+    },
     "assets/licenses/rust/digest-0.10.7/LICENSE-APACHE": {
       "size": 10849,
       "sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
@@ -394,6 +862,10 @@
       "size": 1023,
       "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
+    "assets/licenses/rust/dlib-0.5.3/LICENSE.txt": {
+      "size": 1056,
+      "sha256": "10e5daea68c3ab7da6468ea51860e9d4ac87ea6a9a2d34127beff17b7193b618"
+    },
     "assets/licenses/rust/document-features-0.2.12/LICENSE-APACHE": {
       "size": 10280,
       "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
@@ -401,6 +873,14 @@
     "assets/licenses/rust/document-features-0.2.12/LICENSE-MIT": {
       "size": 1082,
       "sha256": "aa893340d14b9844625be6a50ac644169a01b52f0211cbf81b09e1874c8cd81d"
+    },
+    "assets/licenses/rust/downcast-rs-1.2.1/LICENSE-APACHE": {
+      "size": 10850,
+      "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+    },
+    "assets/licenses/rust/downcast-rs-1.2.1/LICENSE-MIT": {
+      "size": 1073,
+      "sha256": "fb252fecf98d9af8f1d9201c5860319a514f5a8a24700dc84fc6ea287a7a4958"
     },
     "assets/licenses/rust/dpi-0.1.2/LICENSE": {
       "size": 11323,
@@ -426,6 +906,26 @@
       "size": 1501,
       "sha256": "838118388fe5c2e7f1dbbaeed13e1c7f3ebf88be91319c7c1d77c18e987d1a50"
     },
+    "assets/licenses/rust/endi-1.1.1/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/enumflags2-0.7.12/LICENSE-APACHE": {
+      "size": 9715,
+      "sha256": "41ba8a366e4129d0b7551f8b98211f59635b2e30c0a3c7845e828e2a7ce42064"
+    },
+    "assets/licenses/rust/enumflags2-0.7.12/LICENSE-MIT": {
+      "size": 1077,
+      "sha256": "2e3edd2716fb15616e867bd53f724f0906732242e9ae76bb1faad1d88f7eeebd"
+    },
+    "assets/licenses/rust/enumflags2_derive-0.7.12/LICENSE-APACHE": {
+      "size": 9696,
+      "sha256": "68d7c3ae5b131ec533fb33a9fd63753eb82fac77d7597bb5058a5af07adf9f06"
+    },
+    "assets/licenses/rust/enumflags2_derive-0.7.12/LICENSE-MIT": {
+      "size": 1054,
+      "sha256": "d13669f0eaff9b7015bff0d8637297213b53d9f239826636c07a15633acf7052"
+    },
     "assets/licenses/rust/equivalent-1.0.3/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -433,6 +933,14 @@
     "assets/licenses/rust/equivalent-1.0.3/LICENSE-MIT": {
       "size": 1049,
       "sha256": "7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349"
+    },
+    "assets/licenses/rust/errno-0.3.14/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/errno-0.3.14/LICENSE-MIT": {
+      "size": 1054,
+      "sha256": "8764a597675778ddfd4e25f81b08a05dbcf089ac05662df7613fe67f150e3aa2"
     },
     "assets/licenses/rust/error-code-3.4.0/LICENSE": {
       "size": 1338,
@@ -454,6 +962,46 @@
       "size": 1067,
       "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3"
     },
+    "assets/licenses/rust/event-listener-5.4.2/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/event-listener-5.4.2/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/event-listener-strategy-0.5.4/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/event-listener-strategy-0.5.4/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/fallible-iterator-0.3.0/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    "assets/licenses/rust/fallible-iterator-0.3.0/LICENSE-MIT": {
+      "size": 1078,
+      "sha256": "0816e154b159ba255c563f7c8c7df5bbb8cc5fc96f5ab8cf9f4743b4f41fe7eb"
+    },
+    "assets/licenses/rust/fallible-streaming-iterator-0.1.9/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    "assets/licenses/rust/fallible-streaming-iterator-0.1.9/LICENSE-MIT": {
+      "size": 1086,
+      "sha256": "8dcec5569a9be5b0e086c80faed6f1aefa670af0ec29cecc2f714303096887e0"
+    },
+    "assets/licenses/rust/fastrand-2.5.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/fastrand-2.5.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
     "assets/licenses/rust/fax-0.2.7/LICENSE": {
       "size": 1075,
       "sha256": "7101390b4c8edd752f4c0de47f35d61b44d9cf0ee8dd032115e25644e277cfff"
@@ -473,6 +1021,14 @@
     "assets/licenses/rust/fearless_simd-0.3.0/LICENSE-MIT": {
       "size": 1055,
       "sha256": "23c23145f6eac25c28cdcc03d38506a5712a9a8cffb5bd5301457f6173ea696e"
+    },
+    "assets/licenses/rust/find-msvc-tools-0.1.15/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/find-msvc-tools-0.1.15/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
     },
     "assets/licenses/rust/flate2-1.1.10/LICENSE-APACHE": {
       "size": 10847,
@@ -498,6 +1054,30 @@
       "size": 1058,
       "sha256": "8a62fa27ffdccc3df19dce90f8bb3d572e27aecffc1a383d0c2601834dcec434"
     },
+    "assets/licenses/rust/foreign-types-0.5.0/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    "assets/licenses/rust/foreign-types-0.5.0/LICENSE-MIT": {
+      "size": 1072,
+      "sha256": "333ea3aaa3cadb819f4acd9f9153f9feee060a995ca8710f32bc5bd9a4b91734"
+    },
+    "assets/licenses/rust/foreign-types-macros-0.2.4/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    "assets/licenses/rust/foreign-types-macros-0.2.4/LICENSE-MIT": {
+      "size": 1072,
+      "sha256": "333ea3aaa3cadb819f4acd9f9153f9feee060a995ca8710f32bc5bd9a4b91734"
+    },
+    "assets/licenses/rust/foreign-types-shared-0.3.1/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    "assets/licenses/rust/foreign-types-shared-0.3.1/LICENSE-MIT": {
+      "size": 1072,
+      "sha256": "333ea3aaa3cadb819f4acd9f9153f9feee060a995ca8710f32bc5bd9a4b91734"
+    },
     "assets/licenses/rust/form_urlencoded-1.2.2/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -506,9 +1086,73 @@
       "size": 1072,
       "sha256": "20c7855c364d57ea4c97889a5e8d98470a9952dade37bd9248b9a54431670e5e"
     },
+    "assets/licenses/rust/futures-core-0.3.34/LICENSE-APACHE": {
+      "size": 10874,
+      "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427"
+    },
+    "assets/licenses/rust/futures-core-0.3.34/LICENSE-MIT": {
+      "size": 1094,
+      "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd"
+    },
+    "assets/licenses/rust/futures-io-0.3.34/LICENSE-APACHE": {
+      "size": 10874,
+      "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427"
+    },
+    "assets/licenses/rust/futures-io-0.3.34/LICENSE-MIT": {
+      "size": 1094,
+      "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd"
+    },
+    "assets/licenses/rust/futures-lite-2.6.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/futures-lite-2.6.1/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/futures-lite-2.6.1/LICENSE-THIRD-PARTY": {
+      "size": 1849,
+      "sha256": "6226d0632e2e1a80c23597e964da9812ae193c535fe058154afb034e94167aa5"
+    },
+    "assets/licenses/rust/futures-macro-0.3.34/LICENSE-APACHE": {
+      "size": 10874,
+      "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427"
+    },
+    "assets/licenses/rust/futures-macro-0.3.34/LICENSE-MIT": {
+      "size": 1094,
+      "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd"
+    },
+    "assets/licenses/rust/futures-task-0.3.34/LICENSE-APACHE": {
+      "size": 10874,
+      "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427"
+    },
+    "assets/licenses/rust/futures-task-0.3.34/LICENSE-MIT": {
+      "size": 1094,
+      "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd"
+    },
+    "assets/licenses/rust/futures-util-0.3.34/LICENSE-APACHE": {
+      "size": 10874,
+      "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427"
+    },
+    "assets/licenses/rust/futures-util-0.3.34/LICENSE-MIT": {
+      "size": 1094,
+      "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd"
+    },
     "assets/licenses/rust/generic-array-0.14.7/LICENSE": {
       "size": 1107,
       "sha256": "c09aae9d3c77b531f56351a9947bc7446511d6b025b3255312d3e3442a9a7583"
+    },
+    "assets/licenses/rust/gethostname-1.1.0/LICENSE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/getrandom-0.2.17/LICENSE-APACHE": {
+      "size": 10849,
+      "sha256": "aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf"
+    },
+    "assets/licenses/rust/getrandom-0.2.17/LICENSE-MIT": {
+      "size": 1130,
+      "sha256": "42fa16951ce7f24b5a467a40e5b449a1d41e662f97ca779864f053f39e097737"
     },
     "assets/licenses/rust/getrandom-0.3.4/LICENSE-APACHE": {
       "size": 10849,
@@ -517,6 +1161,14 @@
     "assets/licenses/rust/getrandom-0.3.4/LICENSE-MIT": {
       "size": 1130,
       "sha256": "29e9fe5074bd27e0e5d5d110394fbbcd841baee2651a3c4b4560a632702cede4"
+    },
+    "assets/licenses/rust/getrandom-0.4.3/LICENSE-APACHE": {
+      "size": 10849,
+      "sha256": "aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf"
+    },
+    "assets/licenses/rust/getrandom-0.4.3/LICENSE-MIT": {
+      "size": 1130,
+      "sha256": "523a42c25d245dde9c015f882cec7f4555aad883382a6cf19b4b7d9b2cd5419b"
     },
     "assets/licenses/rust/gif-0.14.2/LICENSE-APACHE": {
       "size": 10846,
@@ -593,6 +1245,78 @@
     "assets/licenses/rust/hashbrown-0.17.1/LICENSE-MIT": {
       "size": 1060,
       "sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2"
+    },
+    "assets/licenses/rust/hashlink-0.12.2/LICENSE-APACHE": {
+      "size": 10849,
+      "sha256": "c144680885b29e4719e2a51f0aab5439a1e02d980692b5aaf086cae12727f28b"
+    },
+    "assets/licenses/rust/hashlink-0.12.2/LICENSE-MIT": {
+      "size": 1133,
+      "sha256": "e915669a595b11a200873df8286561881b0e04932f6412a585db6297ba0bc97c"
+    },
+    "assets/licenses/rust/hermit-abi-0.5.3/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/hermit-abi-0.5.3/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/hex-0.4.3/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    "assets/licenses/rust/hex-0.4.3/LICENSE-MIT": {
+      "size": 1125,
+      "sha256": "f7bdb3426d045cd50efd4953026e3eb5a83d0199f458a075602611b9344da5b9"
+    },
+    "assets/licenses/rust/hmac-0.12.1/LICENSE-APACHE": {
+      "size": 10849,
+      "sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    },
+    "assets/licenses/rust/hmac-0.12.1/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "9e0dfd2dd4173a530e238cb6adb37aa78c34c6bc7444e0e10c1ab5d8881f63ba"
+    },
+    "assets/licenses/rust/http-1.5.0/LICENSE-APACHE": {
+      "size": 10835,
+      "sha256": "8bb1b50b0e5c9399ae33bd35fab2769010fa6c14e8860c729a52295d84896b7a"
+    },
+    "assets/licenses/rust/http-1.5.0/LICENSE-MIT": {
+      "size": 1059,
+      "sha256": "dc91f8200e4b2a1f9261035d4c18c33c246911a6c0f7b543d75347e61b249cff"
+    },
+    "assets/licenses/rust/http-body-1.1.0/LICENSE": {
+      "size": 1083,
+      "sha256": "248378d0a3383c173fb925f17141b88e71580b3ba17ddc6ac3d2a344683232ab"
+    },
+    "assets/licenses/rust/http-body-util-0.1.5/LICENSE": {
+      "size": 1083,
+      "sha256": "248378d0a3383c173fb925f17141b88e71580b3ba17ddc6ac3d2a344683232ab"
+    },
+    "assets/licenses/rust/httparse-1.10.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/httparse-1.10.1/LICENSE-MIT": {
+      "size": 1063,
+      "sha256": "391a5396cec6230bfabd4ef4eb2350eb895bc5efce377a2218f5702ed020d3e3"
+    },
+    "assets/licenses/rust/httpdate-1.0.3/LICENSE-APACHE": {
+      "size": 10255,
+      "sha256": "4d10fe5f3aa176b05b229a248866bad70b834c173f1252a814ff4748d8a13837"
+    },
+    "assets/licenses/rust/httpdate-1.0.3/LICENSE-MIT": {
+      "size": 1051,
+      "sha256": "934887691e05d69d7c86ad3f2c360980fa30c15b035e351f3c9865e99da4debc"
+    },
+    "assets/licenses/rust/hyper-1.12.0/LICENSE": {
+      "size": 1062,
+      "sha256": "2d01890414494742ba4a509fcec8efa40f6d8be22cbd72be7cff08d6fda4ec89"
+    },
+    "assets/licenses/rust/hyper-util-0.1.21/LICENSE": {
+      "size": 1062,
+      "sha256": "9e0a97848ea543aef745c98e84fde696a9a3e0735538f6daefdd3cb1942effc1"
     },
     "assets/licenses/rust/icu_collections-2.3.0/LICENSE": {
       "size": 2195,
@@ -678,6 +1402,38 @@
       "size": 1023,
       "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
+    "assets/licenses/rust/jni-sys-0.3.1/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    "assets/licenses/rust/jni-sys-0.3.1/LICENSE-MIT": {
+      "size": 1071,
+      "sha256": "1d85bd754b04ceec93e98e890edd1fa3c6a22e81bcb32135806beeccefa51cd1"
+    },
+    "assets/licenses/rust/jni-sys-0.4.1/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    "assets/licenses/rust/jni-sys-0.4.1/LICENSE-MIT": {
+      "size": 1071,
+      "sha256": "1d85bd754b04ceec93e98e890edd1fa3c6a22e81bcb32135806beeccefa51cd1"
+    },
+    "assets/licenses/rust/jobserver-0.1.35/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/jobserver-0.1.35/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    "assets/licenses/rust/js-sys-0.3.106/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/js-sys-0.3.106/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
     "assets/licenses/rust/khronos-egl-6.0.0/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -693,6 +1449,14 @@
     "assets/licenses/rust/kurbo-0.13.1/LICENSE-MIT": {
       "size": 1055,
       "sha256": "23c23145f6eac25c28cdcc03d38506a5712a9a8cffb5bd5301457f6173ea696e"
+    },
+    "assets/licenses/rust/lazy_static-1.5.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/lazy_static-1.5.1/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
     "assets/licenses/rust/libc-0.2.191/LICENSE-APACHE": {
       "size": 9723,
@@ -710,6 +1474,14 @@
       "size": 14088,
       "sha256": "3823dda7cf046602f4b4e77ec8e227863dc4736037cc85bb33d9f19febe16bb7"
     },
+    "assets/licenses/rust/libredox-0.1.25/LICENSE": {
+      "size": 1062,
+      "sha256": "8d073a6a80d1ef2d2fc2bc6c809aa221161bf1906c76d4aeef55fd2b999d9413"
+    },
+    "assets/licenses/rust/libsqlite3-sys-0.40.0/LICENSE": {
+      "size": 1067,
+      "sha256": "c10c1f27337546471e5f7e4e97fdd398b35b9d4e126115dcd22de8d8e65abf6f"
+    },
     "assets/licenses/rust/linebender_resource_handle-0.1.1/LICENSE-APACHE": {
       "size": 10173,
       "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
@@ -717,6 +1489,30 @@
     "assets/licenses/rust/linebender_resource_handle-0.1.1/LICENSE-MIT": {
       "size": 1036,
       "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+    },
+    "assets/licenses/rust/linux-raw-sys-0.12.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/linux-raw-sys-0.12.1/LICENSE-Apache-2.0_WITH_LLVM-exception": {
+      "size": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "assets/licenses/rust/linux-raw-sys-0.12.1/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/linux-raw-sys-0.4.15/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/linux-raw-sys-0.4.15/LICENSE-Apache-2.0_WITH_LLVM-exception": {
+      "size": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "assets/licenses/rust/linux-raw-sys-0.4.15/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
     "assets/licenses/rust/litemap-0.8.3/LICENSE": {
       "size": 2195,
@@ -750,6 +1546,18 @@
       "size": 1068,
       "sha256": "2fb01e6708ea9d53e8b7e74bd82af23bce5256f19f4de93915027a53173c50d8"
     },
+    "assets/licenses/rust/lopdf-0.42.0/LICENSE": {
+      "size": 1068,
+      "sha256": "2fb01e6708ea9d53e8b7e74bd82af23bce5256f19f4de93915027a53173c50d8"
+    },
+    "assets/licenses/rust/matchit-0.8.4/LICENSE": {
+      "size": 1071,
+      "sha256": "de701d0618d694feb1af90f02181a1763d9b0bdeb70a3a592781e529077dba65"
+    },
+    "assets/licenses/rust/matchit-0.8.4/LICENSE.httprouter": {
+      "size": 1522,
+      "sha256": "162ce11ad71338d0a0c6ebaf5c48af72c6ae237b468859d3656fe2d9ed3f3a85"
+    },
     "assets/licenses/rust/matrixmultiply-0.3.11/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -778,9 +1586,37 @@
       "size": 1211,
       "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
     },
+    "assets/licenses/rust/memmap2-0.9.11/LICENSE-APACHE": {
+      "size": 10835,
+      "sha256": "04ea4849dba9dcae07113850c6f1b1a69052c625210639914eee352023f750ad"
+    },
+    "assets/licenses/rust/memmap2-0.9.11/LICENSE-MIT": {
+      "size": 1091,
+      "sha256": "0d25d03b5ab49576178ad0cae7a2648d12c17ad0452fe49c07e55e4b59aa5257"
+    },
     "assets/licenses/rust/memoffset-0.9.1/LICENSE": {
       "size": 1055,
       "sha256": "3234ac55816264ee7b6c7ee27efd61cf0a1fe775806870e3d9b4c41ea73c5cb1"
+    },
+    "assets/licenses/rust/mime-0.3.18/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/mime-0.3.18/LICENSE-MIT": {
+      "size": 1058,
+      "sha256": "df9cfd06d8a44d9a671eadd39ffd97f166481da015a30f45dfd27886209c5922"
+    },
+    "assets/licenses/rust/minimal-lexical-0.2.1/LICENSE-APACHE": {
+      "size": 10850,
+      "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+    },
+    "assets/licenses/rust/minimal-lexical-0.2.1/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/minimal-lexical-0.2.1/LICENSE.md": {
+      "size": 2003,
+      "sha256": "dbe1fff0fb1314b6af94f161511406275cf01c5a32441fbf24528a57a051d599"
     },
     "assets/licenses/rust/miniz_oxide-0.8.9/LICENSE": {
       "size": 1213,
@@ -814,6 +1650,10 @@
       "size": 984,
       "sha256": "0a54e647fe54104658b5e563c04c6f9edf251710e47bce692e0bd990a4ddaa39"
     },
+    "assets/licenses/rust/mio-1.2.5/LICENSE": {
+      "size": 1082,
+      "sha256": "07919255c7e04793d8ea760d6c2ce32d19f9ff02bdbdde3ce90b1e1880929a9b"
+    },
     "assets/licenses/rust/moxcms-0.8.1/LICENSE-APACHE.md": {
       "size": 11348,
       "sha256": "90bf2d659c43045111b65c733ab2a6d4cbcb422a098368c8c58a9ba3db4ed0c5"
@@ -846,6 +1686,10 @@
       "size": 1069,
       "sha256": "ec353d4fecf7963b4c054384557e5dbc3c7a717997eb4a3815b315721a6aa75a"
     },
+    "assets/licenses/rust/nom-7.1.3/LICENSE": {
+      "size": 1065,
+      "sha256": "4dbda04344456f09a7a588140455413a9ac59b6b26a1ef7cdf9c800c012d87f0"
+    },
     "assets/licenses/rust/nom-8.0.0/LICENSE": {
       "size": 1065,
       "sha256": "4dbda04344456f09a7a588140455413a9ac59b6b26a1ef7cdf9c800c012d87f0"
@@ -853,6 +1697,30 @@
     "assets/licenses/rust/nom_locate-5.0.0/LICENSE": {
       "size": 1078,
       "sha256": "12de15dd3b3b4eae2ace70f8cb7ead8e780c07e5aadf25f61e3ebdc981c01c15"
+    },
+    "assets/licenses/rust/num-bigint-0.4.8/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/num-bigint-0.4.8/LICENSE-MIT": {
+      "size": 1071,
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    "assets/licenses/rust/num-conv-0.2.2/LICENSE-Apache": {
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "assets/licenses/rust/num-conv-0.2.2/LICENSE-MIT": {
+      "size": 1050,
+      "sha256": "e2e245f2b566d0bfafb0f6a04c16b82d710c4e6e7d799e39bb4ef6e541b85b98"
+    },
+    "assets/licenses/rust/num-integer-0.1.47/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/num-integer-0.1.47/LICENSE-MIT": {
+      "size": 1071,
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
     },
     "assets/licenses/rust/num-traits-0.2.19/LICENSE-APACHE": {
       "size": 10847,
@@ -862,6 +1730,38 @@
       "size": 1071,
       "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
     },
+    "assets/licenses/rust/num_enum-0.7.6/LICENSE-APACHE": {
+      "size": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "assets/licenses/rust/num_enum-0.7.6/LICENSE-BSD": {
+      "size": 1484,
+      "sha256": "0be96d891d00e0ae0df75d7f3289b12871c000a1f5ac744f3b570768d4bb277c"
+    },
+    "assets/licenses/rust/num_enum-0.7.6/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/num_enum_derive-0.7.6/LICENSE-APACHE": {
+      "size": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "assets/licenses/rust/num_enum_derive-0.7.6/LICENSE-BSD": {
+      "size": 1484,
+      "sha256": "0be96d891d00e0ae0df75d7f3289b12871c000a1f5ac744f3b570768d4bb277c"
+    },
+    "assets/licenses/rust/num_enum_derive-0.7.6/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/oid-registry-0.8.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/oid-registry-0.8.1/LICENSE-MIT": {
+      "size": 1060,
+      "sha256": "a5c61b93b6ee1d104af9920cf020ff3c7efe818e31fe562c72261847a728f513"
+    },
     "assets/licenses/rust/once_cell-1.21.4/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -870,13 +1770,37 @@
       "size": 1023,
       "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
+    "assets/licenses/rust/orbclient-0.3.55/LICENSE": {
+      "size": 1085,
+      "sha256": "3d3568e12e4408beb59fe51fd3265faa1fa7d2299f3064502a63e80ce208ca63"
+    },
     "assets/licenses/rust/ordered-float-5.5.0/LICENSE-MIT": {
       "size": 1057,
       "sha256": "f7715d38a3fa1b4ac97c5729740752505a39cb92ee83ab5b102aeb5eaa7cdea4"
     },
+    "assets/licenses/rust/ordered-stream-0.2.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/ordered-stream-0.2.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
     "assets/licenses/rust/packages.json": {
-      "size": 34608,
-      "sha256": "ac06ee07ec09d13eb6471109b3c9ac9d5514826534c0d639e6f20fc440516602"
+      "size": 72350,
+      "sha256": "1a8d377adadad3ef1c7e72a5dffd16fb72be5316cde747f877fea5548354ac99"
+    },
+    "assets/licenses/rust/parking-2.2.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/parking-2.2.1/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/parking-2.2.1/LICENSE-THIRD-PARTY": {
+      "size": 451,
+      "sha256": "9a6d7a3c1b8edcc706c4b6c37f8dae9a77f02c7f9051df603f975db136b55419"
     },
     "assets/licenses/rust/parking_lot-0.12.5/LICENSE-APACHE": {
       "size": 10847,
@@ -894,6 +1818,18 @@
       "size": 1071,
       "sha256": "c9a75f18b9ab2927829a208fc6aa2cf4e63b8420887ba29cdb265d6619ae82d5"
     },
+    "assets/licenses/rust/pbkdf2-0.12.2/LICENSE-APACHE": {
+      "size": 10849,
+      "sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    },
+    "assets/licenses/rust/pbkdf2-0.12.2/LICENSE-MIT": {
+      "size": 1115,
+      "sha256": "8ea5cea8ddecc46a64a004406414d25529fca7eb71cfd8c0cfe49c343bff79c5"
+    },
+    "assets/licenses/rust/pem-4.0.0/LICENSE.md": {
+      "size": 1085,
+      "sha256": "b7c76ff4466a3aeb6a7d903e81b651335e97d64ecb857e2ee9812a36c6fd1acf"
+    },
     "assets/licenses/rust/peniko-0.6.1/LICENSE-APACHE": {
       "size": 11361,
       "sha256": "f9946796a8a5bd5981565142fa42e3b0cc36aef6f80e86beaf5905b3c0fef1b5"
@@ -910,11 +1846,51 @@
       "size": 1072,
       "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5"
     },
+    "assets/licenses/rust/phf-0.13.1/LICENSE": {
+      "size": 1099,
+      "sha256": "0ab4d106b6faac07fb6a051815fd1b4d862d730895e2d7d7358c2f13565e7a38"
+    },
+    "assets/licenses/rust/phf_generator-0.13.1/LICENSE": {
+      "size": 1099,
+      "sha256": "0ab4d106b6faac07fb6a051815fd1b4d862d730895e2d7d7358c2f13565e7a38"
+    },
+    "assets/licenses/rust/phf_macros-0.13.1/LICENSE": {
+      "size": 1099,
+      "sha256": "0ab4d106b6faac07fb6a051815fd1b4d862d730895e2d7d7358c2f13565e7a38"
+    },
+    "assets/licenses/rust/phf_shared-0.13.1/LICENSE": {
+      "size": 1099,
+      "sha256": "0ab4d106b6faac07fb6a051815fd1b4d862d730895e2d7d7358c2f13565e7a38"
+    },
+    "assets/licenses/rust/pin-project-1.1.13/LICENSE-APACHE": {
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "assets/licenses/rust/pin-project-1.1.13/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/pin-project-internal-1.1.13/LICENSE-APACHE": {
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "assets/licenses/rust/pin-project-internal-1.1.13/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
     "assets/licenses/rust/pin-project-lite-0.2.17/LICENSE-APACHE": {
       "size": 10174,
       "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
     },
     "assets/licenses/rust/pin-project-lite-0.2.17/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/piper-0.2.5/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/piper-0.2.5/LICENSE-MIT": {
       "size": 1023,
       "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
@@ -926,6 +1902,14 @@
       "size": 1057,
       "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
     },
+    "assets/licenses/rust/plain-0.2.3/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/plain-0.2.3/LICENSE-MIT": {
+      "size": 1062,
+      "sha256": "bc12b75fd81829814d843a03fa52aad0e53355b1f13665e309ff7fa33c66e5b5"
+    },
     "assets/licenses/rust/png-0.18.1/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -933,6 +1917,14 @@
     "assets/licenses/rust/png-0.18.1/LICENSE-MIT": {
       "size": 1048,
       "sha256": "eaf40297c75da471f7cda1f3458e8d91b4b2ec866e609527a13acfa93b638652"
+    },
+    "assets/licenses/rust/polling-3.11.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/polling-3.11.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
     "assets/licenses/rust/pollster-0.4.0/LICENSE-APACHE": {
       "size": 10847,
@@ -954,6 +1946,22 @@
       "size": 1068,
       "sha256": "2fb01e6708ea9d53e8b7e74bd82af23bce5256f19f4de93915027a53173c50d8"
     },
+    "assets/licenses/rust/portable-atomic-1.13.1/LICENSE-APACHE": {
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "assets/licenses/rust/portable-atomic-1.13.1/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/portable-atomic-util-0.2.7/LICENSE-APACHE": {
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "assets/licenses/rust/portable-atomic-util-0.2.7/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
     "assets/licenses/rust/postscript-0.14.1/LICENSE.md": {
       "size": 2047,
       "sha256": "7887d2aceab31d91abc135a3de469ec548b66a8c6f000252fd2203857347eae8"
@@ -961,6 +1969,14 @@
     "assets/licenses/rust/potential_utf-0.1.6/LICENSE": {
       "size": 2195,
       "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "assets/licenses/rust/powerfmt-0.2.1/LICENSE-Apache": {
+      "size": 11349,
+      "sha256": "155420c6403d4e0fca34105e3c03fdd6939b64c393c7ec6f95f5b72c5474eab0"
+    },
+    "assets/licenses/rust/powerfmt-0.2.1/LICENSE-MIT": {
+      "size": 1062,
+      "sha256": "070dbc7dda03a29296f2d58bdb9b7331af90f2abc9f31df22875d1eabaf29852"
     },
     "assets/licenses/rust/ppv-lite86-0.2.21/LICENSE-APACHE": {
       "size": 10854,
@@ -977,6 +1993,14 @@
     "assets/licenses/rust/presser-0.3.1/LICENSE-MIT": {
       "size": 1058,
       "sha256": "090a294a492ab2f41388252312a65cf2f0e423330b721a68c6665ac64766753b"
+    },
+    "assets/licenses/rust/proc-macro-crate-3.5.0/LICENSE-APACHE": {
+      "size": 10860,
+      "sha256": "8ada45cd9f843acf64e4722ae262c622a2b3b3007c7310ef36ac1061a30f6adb"
+    },
+    "assets/licenses/rust/proc-macro-crate-3.5.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
     "assets/licenses/rust/proc-macro2-1.0.107/LICENSE-APACHE": {
       "size": 9723,
@@ -1002,6 +2026,10 @@
       "size": 1070,
       "sha256": "058f01fe181608d027fcde7e528fc03ea3cf90f30903c407644b0a9bbc54f500"
     },
+    "assets/licenses/rust/quick-xml-0.41.0/LICENSE-MIT.md": {
+      "size": 1105,
+      "sha256": "5b2c207dcf571267ebe0bbdd5bf321f561ddc22ff597e7b363e96f4539507a29"
+    },
     "assets/licenses/rust/quote-1.0.47/LICENSE-APACHE": {
       "size": 9723,
       "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
@@ -1009,6 +2037,14 @@
     "assets/licenses/rust/quote-1.0.47/LICENSE-MIT": {
       "size": 1023,
       "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/rand-0.10.4/LICENSE-APACHE": {
+      "size": 9724,
+      "sha256": "35242e7a83f69875e6edeff02291e688c97caafe2f8902e4e19b49d3e78b4cab"
+    },
+    "assets/licenses/rust/rand-0.10.4/LICENSE-MIT": {
+      "size": 1117,
+      "sha256": "209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b"
     },
     "assets/licenses/rust/rand-0.9.5/LICENSE-APACHE": {
       "size": 9724,
@@ -1025,6 +2061,14 @@
     "assets/licenses/rust/rand_chacha-0.9.0/LICENSE-MIT": {
       "size": 1117,
       "sha256": "209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b"
+    },
+    "assets/licenses/rust/rand_core-0.10.1/LICENSE-APACHE": {
+      "size": 10282,
+      "sha256": "6df43f6f4b5d4587f3d8d71e45532c688fd168afa5fe89d571cb32fa09c4ef51"
+    },
+    "assets/licenses/rust/rand_core-0.10.1/LICENSE-MIT": {
+      "size": 1076,
+      "sha256": "8b6e9feec03e7c9a5facb26855cecd31662bf989b636bcfe79521bdf8ac863f0"
     },
     "assets/licenses/rust/rand_core-0.9.5/LICENSE-APACHE": {
       "size": 10282,
@@ -1062,6 +2106,14 @@
       "size": 836,
       "sha256": "ae895c8576e682f310fb70d93d9f99b1dd82872094c54a8f6cdfe2ca5c2d6ecb"
     },
+    "assets/licenses/rust/raw-window-metal-1.1.0/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "assets/licenses/rust/raw-window-metal-1.1.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "f9c4c77baa3828004ee54b8a4f2db2e88ed44a6237a493965bf551fac0fcb62d"
+    },
     "assets/licenses/rust/rawpointer-0.2.1/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -1069,6 +2121,10 @@
     "assets/licenses/rust/rawpointer-0.2.1/LICENSE-MIT": {
       "size": 1043,
       "sha256": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
+    },
+    "assets/licenses/rust/rcgen-0.14.10/LICENSE": {
+      "size": 11670,
+      "sha256": "debe6fed7ac143217c7f533759c54b14f18cd01d5fe195c51d83c2ae2d136cb4"
     },
     "assets/licenses/rust/read-fonts-0.37.0/LICENSE-APACHE": {
       "size": 9695,
@@ -1078,6 +2134,18 @@
       "size": 1058,
       "sha256": "8a62fa27ffdccc3df19dce90f8bb3d572e27aecffc1a383d0c2601834dcec434"
     },
+    "assets/licenses/rust/redox_syscall-0.4.1/LICENSE": {
+      "size": 1076,
+      "sha256": "efcfee7981ff72431fffb06925cad00a23dce079ed4354f61030ad5abdb78829"
+    },
+    "assets/licenses/rust/redox_syscall-0.5.18/LICENSE": {
+      "size": 1076,
+      "sha256": "efcfee7981ff72431fffb06925cad00a23dce079ed4354f61030ad5abdb78829"
+    },
+    "assets/licenses/rust/redox_syscall-0.9.5/LICENSE": {
+      "size": 1076,
+      "sha256": "efcfee7981ff72431fffb06925cad00a23dce079ed4354f61030ad5abdb78829"
+    },
     "assets/licenses/rust/renderdoc-sys-1.1.0/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -1085,6 +2153,22 @@
     "assets/licenses/rust/renderdoc-sys-1.1.0/LICENSE-MIT": {
       "size": 1057,
       "sha256": "24b2f2eff5a7622e87162823e260f00c6dfbce0e26d585d3d28c785f1edc80ed"
+    },
+    "assets/licenses/rust/ring-0.17.14/LICENSE": {
+      "size": 499,
+      "sha256": "b3d734001a94efff3579978d953391aa7115f877657d25eb54037a43875d078a"
+    },
+    "assets/licenses/rust/ring-0.17.14/LICENSE-BoringSSL": {
+      "size": 14870,
+      "sha256": "005fc765ddc5115da796cca915baa9557abae13ff35e0a47c47affc56f6c414d"
+    },
+    "assets/licenses/rust/ring-0.17.14/LICENSE-other-bits": {
+      "size": 731,
+      "sha256": "f025ccfb7dfb6bdfedc75ca0f67acc69e6fb4998143d834f7c2f38a29989680f"
+    },
+    "assets/licenses/rust/rusqlite-0.42.0/LICENSE": {
+      "size": 1067,
+      "sha256": "c10c1f27337546471e5f7e4e97fdd398b35b9d4e126115dcd22de8d8e65abf6f"
     },
     "assets/licenses/rust/rustc-hash-1.1.0/LICENSE-APACHE": {
       "size": 10847,
@@ -1102,6 +2186,70 @@
       "size": 1022,
       "sha256": "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652"
     },
+    "assets/licenses/rust/rustc_version-0.4.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/rustc_version-0.4.1/LICENSE-MIT": {
+      "size": 1071,
+      "sha256": "c9a75f18b9ab2927829a208fc6aa2cf4e63b8420887ba29cdb265d6619ae82d5"
+    },
+    "assets/licenses/rust/rusticata-macros-4.1.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/rusticata-macros-4.1.0/LICENSE-MIT": {
+      "size": 1060,
+      "sha256": "a5c61b93b6ee1d104af9920cf020ff3c7efe818e31fe562c72261847a728f513"
+    },
+    "assets/licenses/rust/rustix-0.38.44/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/rustix-0.38.44/LICENSE-Apache-2.0_WITH_LLVM-exception": {
+      "size": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "assets/licenses/rust/rustix-0.38.44/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/rustix-1.1.5/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/rustix-1.1.5/LICENSE-Apache-2.0_WITH_LLVM-exception": {
+      "size": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "assets/licenses/rust/rustix-1.1.5/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/rustls-0.23.46/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/rustls-0.23.46/LICENSE-ISC": {
+      "size": 775,
+      "sha256": "7cfafc877eccc46c0e346ccbaa5c51bb6b894d2b818e617d970211e232785ad4"
+    },
+    "assets/licenses/rust/rustls-0.23.46/LICENSE-MIT": {
+      "size": 1082,
+      "sha256": "709e3175b4212f7b13aa93971c9f62ff8c69ec45ad8c6532a7e0c41d7a7d6f8c"
+    },
+    "assets/licenses/rust/rustls-pki-types-1.16.0/LICENSE-APACHE": {
+      "size": 10835,
+      "sha256": "45fd05c4865e7c350b98ad7ac50e1b15462d49af4a91e9b0c9dd933dc9a69742"
+    },
+    "assets/licenses/rust/rustls-pki-types-1.16.0/LICENSE-MIT": {
+      "size": 1080,
+      "sha256": "9117d922e667125508dde62b02c1f57ed22f5ad21eb536aa2e2d99e1c796e639"
+    },
+    "assets/licenses/rust/rustls-webpki-0.103.17/LICENSE": {
+      "size": 916,
+      "sha256": "5b698ca13897be3afdb7174256fa1574f8c6892b8bea1a66dd6469d3fe27885a"
+    },
     "assets/licenses/rust/rustversion-1.0.23/LICENSE-APACHE": {
       "size": 9723,
       "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
@@ -1109,6 +2257,42 @@
     "assets/licenses/rust/rustversion-1.0.23/LICENSE-MIT": {
       "size": 1023,
       "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/ryu-1.0.23/LICENSE-APACHE": {
+      "size": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "assets/licenses/rust/ryu-1.0.23/LICENSE-BOOST": {
+      "size": 1338,
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    "assets/licenses/rust/salsa20-0.10.2/LICENSE-APACHE": {
+      "size": 10849,
+      "sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    },
+    "assets/licenses/rust/salsa20-0.10.2/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "5f48cbaa21c857be3080d8e7bca0f55633a09c5fb7ba1ab3aa1360345a2bf525"
+    },
+    "assets/licenses/rust/same-file-1.0.6/COPYING": {
+      "size": 126,
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+    },
+    "assets/licenses/rust/same-file-1.0.6/LICENSE-MIT": {
+      "size": 1081,
+      "sha256": "cb3c929a05e6cbc9de9ab06a4c57eeb60ca8c724bef6c138c87d3a577e27aa14"
+    },
+    "assets/licenses/rust/same-file-1.0.6/UNLICENSE": {
+      "size": 1211,
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+    },
+    "assets/licenses/rust/scoped-tls-1.0.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/scoped-tls-1.0.1/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
     },
     "assets/licenses/rust/scopeguard-1.2.0/LICENSE-APACHE": {
       "size": 10847,
@@ -1118,6 +2302,14 @@
       "size": 1097,
       "sha256": "fb77f0a9c53e473abe5103c8632ef9f0f2874d4fb3f17cb2d8c661aab9cee9d7"
     },
+    "assets/licenses/rust/scrypt-0.11.0/LICENSE-APACHE": {
+      "size": 10849,
+      "sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    },
+    "assets/licenses/rust/scrypt-0.11.0/LICENSE-MIT": {
+      "size": 1082,
+      "sha256": "c995204cc6bad2ed67dd41f7d89bb9f1a9d48e0edd745732b30640d7912089a4"
+    },
     "assets/licenses/rust/self_cell-1.3.0/LICENSE-APACHE": {
       "size": 11357,
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
@@ -1125,6 +2317,14 @@
     "assets/licenses/rust/self_cell-1.3.0/LICENSE-GPLv2": {
       "size": 18091,
       "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+    },
+    "assets/licenses/rust/semver-1.0.28/LICENSE-APACHE": {
+      "size": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "assets/licenses/rust/semver-1.0.28/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
     "assets/licenses/rust/serde-1.0.228/LICENSE-APACHE": {
       "size": 9723,
@@ -1158,6 +2358,30 @@
       "size": 1023,
       "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
+    "assets/licenses/rust/serde_path_to_error-0.1.20/LICENSE-APACHE": {
+      "size": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "assets/licenses/rust/serde_path_to_error-0.1.20/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/serde_repr-0.1.21/LICENSE-APACHE": {
+      "size": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "assets/licenses/rust/serde_repr-0.1.21/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/serde_urlencoded-0.7.1/LICENSE-APACHE": {
+      "size": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "assets/licenses/rust/serde_urlencoded-0.7.1/LICENSE-MIT": {
+      "size": 1058,
+      "sha256": "b9eb266294324f672cbe945fe8f2e32f85024f0d61a1a7d14382cdde0ac44769"
+    },
     "assets/licenses/rust/sha2-0.10.9/LICENSE-APACHE": {
       "size": 10849,
       "sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
@@ -1166,9 +2390,33 @@
       "size": 1138,
       "sha256": "b4eb00df6e2a4d22518fcaa6a2b4646f249b3a3c9814509b22bd2091f1392ff1"
     },
+    "assets/licenses/rust/shlex-2.0.1/LICENSE-APACHE": {
+      "size": 566,
+      "sha256": "553fffcd9b1cb158bc3e9edc35da85ca5c3b3d7d2e61c883ebcfa8a65814b583"
+    },
+    "assets/licenses/rust/shlex-2.0.1/LICENSE-MIT": {
+      "size": 1092,
+      "sha256": "4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1"
+    },
+    "assets/licenses/rust/signal-hook-registry-1.4.8/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/signal-hook-registry-1.4.8/LICENSE-MIT": {
+      "size": 1068,
+      "sha256": "503558bfefe66ca15e4e3f7955b3cb0ec87fd52f29bf24b336af7bd00e946d5c"
+    },
     "assets/licenses/rust/simd-adler32-0.3.10/LICENSE.md": {
       "size": 1078,
       "sha256": "42a35170233e83e18856792e748de4c1ce4a63b2afce9a370c89ef3fe23f9f2d"
+    },
+    "assets/licenses/rust/simd_cesu8-1.2.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/simd_cesu8-1.2.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
     "assets/licenses/rust/simdutf8-0.1.5/LICENSE-Apache": {
       "size": 10173,
@@ -1177,6 +2425,18 @@
     "assets/licenses/rust/simdutf8-0.1.5/LICENSE-MIT": {
       "size": 1035,
       "sha256": "1847e0e0698142ed4347c1441a9fa81c8fbddd44b1d8bbcd5e3647f991759d7f"
+    },
+    "assets/licenses/rust/siphasher-1.0.4/COPYING": {
+      "size": 281,
+      "sha256": "c962ee4d1d05ddc138b202b2540219ebc57893fcf97b364852094a9a94ce1365"
+    },
+    "assets/licenses/rust/siphasher-1.0.4/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "assets/licenses/rust/siphasher-1.0.4/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "f9c4c77baa3828004ee54b8a4f2db2e88ed44a6237a493965bf551fac0fcb62d"
     },
     "assets/licenses/rust/skrifa-0.40.0/LICENSE-APACHE": {
       "size": 9695,
@@ -1190,6 +2450,10 @@
       "size": 1055,
       "sha256": "8ce0830173fdac609dfb4ea603fdc002c2f4af0dc9b1a005653f5da9cf534b18"
     },
+    "assets/licenses/rust/slotmap-1.1.1/LICENSE": {
+      "size": 884,
+      "sha256": "6cec81441b2ab2b5090954c1fb5d0bcca81b86487b5849061fa8952d20ef67d4"
+    },
     "assets/licenses/rust/smallvec-1.16.3/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -1198,6 +2462,18 @@
       "size": 1072,
       "sha256": "0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9"
     },
+    "assets/licenses/rust/smithay-client-toolkit-0.19.2/LICENSE.txt": {
+      "size": 1056,
+      "sha256": "13c0147abe1c7607fde840e2dffcde75bf925aea504b2845b7be4869a5af2afc"
+    },
+    "assets/licenses/rust/smithay-client-toolkit-0.20.0/LICENSE.txt": {
+      "size": 1056,
+      "sha256": "13c0147abe1c7607fde840e2dffcde75bf925aea504b2845b7be4869a5af2afc"
+    },
+    "assets/licenses/rust/smithay-clipboard-0.7.3/LICENSE": {
+      "size": 1073,
+      "sha256": "21c2bc064d4ad1bba2a66c6b6d111b859a616283687a11f7a32c1350814542c9"
+    },
     "assets/licenses/rust/smol_str-0.2.2/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -1205,6 +2481,18 @@
     "assets/licenses/rust/smol_str-0.2.2/LICENSE-MIT": {
       "size": 1023,
       "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/socket2-0.6.5/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/socket2-0.6.5/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    "assets/licenses/rust/sqlite-wasm-rs-0.6.3/LICENSE": {
+      "size": 1061,
+      "sha256": "e1c1975c3474cce31722836f101a40ffaf1cc784e4d2f38ce3e77b9712934e78"
     },
     "assets/licenses/rust/stable_deref_trait-1.2.1/LICENSE-APACHE": {
       "size": 10847,
@@ -1230,6 +2518,10 @@
       "size": 1074,
       "sha256": "a07450fd4496cb8b58466e6d529f1f502444eee4a235659337e9194d694739d6"
     },
+    "assets/licenses/rust/subtle-2.6.1/LICENSE": {
+      "size": 1582,
+      "sha256": "d1fc1bc0d155df60b2e7705b6b2ae02a05c96f948e1cec6e2fb86360b09f346b"
+    },
     "assets/licenses/rust/syn-2.0.119/LICENSE-APACHE": {
       "size": 9723,
       "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
@@ -1246,9 +2538,25 @@
       "size": 1023,
       "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
+    "assets/licenses/rust/sync_wrapper-1.0.2/LICENSE": {
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "assets/licenses/rust/synstructure-0.13.2/LICENSE": {
+      "size": 1052,
+      "sha256": "219920e865eee70b7dcfc948a86b099e7f4fe2de01bcca2ca9a20c0a033f2b59"
+    },
     "assets/licenses/rust/synstructure-0.14.0/LICENSE": {
       "size": 1052,
       "sha256": "219920e865eee70b7dcfc948a86b099e7f4fe2de01bcca2ca9a20c0a033f2b59"
+    },
+    "assets/licenses/rust/tempfile-3.27.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/tempfile-3.27.0/LICENSE-MIT": {
+      "size": 1056,
+      "sha256": "8b427f5bc501764575e52ba4f9d95673cf8f6d80a86d0d06599852e1a9a20a36"
     },
     "assets/licenses/rust/termcolor-1.4.1/COPYING": {
       "size": 126,
@@ -1262,11 +2570,27 @@
       "size": 1211,
       "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
     },
+    "assets/licenses/rust/thiserror-1.0.69/LICENSE-APACHE": {
+      "size": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "assets/licenses/rust/thiserror-1.0.69/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
     "assets/licenses/rust/thiserror-2.0.21/LICENSE-APACHE": {
       "size": 9723,
       "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
     },
     "assets/licenses/rust/thiserror-2.0.21/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/thiserror-impl-1.0.69/LICENSE-APACHE": {
+      "size": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "assets/licenses/rust/thiserror-impl-1.0.69/LICENSE-MIT": {
       "size": 1023,
       "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
@@ -1281,6 +2605,30 @@
     "assets/licenses/rust/tiff-0.11.3/LICENSE": {
       "size": 1073,
       "sha256": "20c097d0de27e2adc179140a3d542091951a030699c7e1c78655f2a2d08d4e3e"
+    },
+    "assets/licenses/rust/time-0.3.55/LICENSE-Apache": {
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "assets/licenses/rust/time-0.3.55/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc"
+    },
+    "assets/licenses/rust/time-core-0.1.9/LICENSE-Apache": {
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "assets/licenses/rust/time-core-0.1.9/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc"
+    },
+    "assets/licenses/rust/time-macros-0.2.32/LICENSE-Apache": {
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "assets/licenses/rust/time-macros-0.2.32/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc"
     },
     "assets/licenses/rust/tinystr-0.8.4/LICENSE": {
       "size": 2195,
@@ -1297,6 +2645,58 @@
     "assets/licenses/rust/tinyvec-1.13.3/LICENSE-ZLIB.md": {
       "size": 851,
       "sha256": "84b34dd7608f7fb9b17bd588a6bf392bf7de504e2716f024a77d89f1b145a151"
+    },
+    "assets/licenses/rust/tokio-1.54.1/LICENSE": {
+      "size": 1070,
+      "sha256": "253cd04c6714889df2d32f3f64d669179a1c95c76ac43c40882c52eb06bc3552"
+    },
+    "assets/licenses/rust/tokio-macros-2.7.2/LICENSE": {
+      "size": 1102,
+      "sha256": "0b83dc40cba89b9922bb84b0a9c7d2768ce37c1d7e138b7424fd4549915778c9"
+    },
+    "assets/licenses/rust/tokio-rustls-0.26.6/LICENSE-APACHE": {
+      "size": 10832,
+      "sha256": "cc117d90b498b32b11a886f279b359da16a73c3b01efbb2f5cc004b20262334e"
+    },
+    "assets/licenses/rust/tokio-rustls-0.26.6/LICENSE-MIT": {
+      "size": 1056,
+      "sha256": "e20fa2b8e0a2565f24a792b94b4bf4b6c2b9d36f781d8a9516e218a036e6677a"
+    },
+    "assets/licenses/rust/toml_datetime-1.1.2+spec-1.1.0/LICENSE-APACHE": {
+      "size": 11349,
+      "sha256": "249fdb6694467dd615b259f7ddde07be3f8ae5a72cecebb0e24f6629af4215fe"
+    },
+    "assets/licenses/rust/toml_datetime-1.1.2+spec-1.1.0/LICENSE-MIT": {
+      "size": 1062,
+      "sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6"
+    },
+    "assets/licenses/rust/toml_edit-0.25.17+spec-1.1.0/LICENSE-APACHE": {
+      "size": 11349,
+      "sha256": "249fdb6694467dd615b259f7ddde07be3f8ae5a72cecebb0e24f6629af4215fe"
+    },
+    "assets/licenses/rust/toml_edit-0.25.17+spec-1.1.0/LICENSE-MIT": {
+      "size": 1062,
+      "sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6"
+    },
+    "assets/licenses/rust/toml_parser-1.1.5+spec-1.1.0/LICENSE-APACHE": {
+      "size": 11349,
+      "sha256": "249fdb6694467dd615b259f7ddde07be3f8ae5a72cecebb0e24f6629af4215fe"
+    },
+    "assets/licenses/rust/toml_parser-1.1.5+spec-1.1.0/LICENSE-MIT": {
+      "size": 1062,
+      "sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6"
+    },
+    "assets/licenses/rust/tower-0.5.3/LICENSE": {
+      "size": 1062,
+      "sha256": "4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482"
+    },
+    "assets/licenses/rust/tower-layer-0.3.3/LICENSE": {
+      "size": 1062,
+      "sha256": "4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482"
+    },
+    "assets/licenses/rust/tower-service-0.3.3/LICENSE": {
+      "size": 1062,
+      "sha256": "4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482"
     },
     "assets/licenses/rust/tracing-0.1.44/LICENSE": {
       "size": 1062,
@@ -1337,6 +2737,10 @@
     "assets/licenses/rust/typenum-1.20.1/LICENSE-MIT": {
       "size": 1083,
       "sha256": "a825bd853ab71619a4923d7b4311221427848070ff44d990da39b0b274c1683f"
+    },
+    "assets/licenses/rust/uds_windows-1.2.1/LICENSE": {
+      "size": 1162,
+      "sha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0"
     },
     "assets/licenses/rust/unicode-bidi-0.3.18/LICENSE-APACHE": {
       "size": 10847,
@@ -1394,6 +2798,10 @@
       "size": 1071,
       "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
     },
+    "assets/licenses/rust/untrusted-0.9.0/LICENSE.txt": {
+      "size": 769,
+      "sha256": "7abd9b6960dcf7d4d0a48606a5b71bfe37d472db68d70637f3a58a56785f1621"
+    },
     "assets/licenses/rust/url-2.5.8/LICENSE-APACHE": {
       "size": 10847,
       "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
@@ -1418,6 +2826,14 @@
       "size": 1157,
       "sha256": "436bc5a105d8e57dcd8778730f3754f7bf39c14d2f530e4cde4bd2d17a83ec3d"
     },
+    "assets/licenses/rust/vcpkg-0.2.15/LICENSE-APACHE": {
+      "size": 11050,
+      "sha256": "60c93a31f490375aadf64098b75f10715010379541021e00261045d7800611d3"
+    },
+    "assets/licenses/rust/vcpkg-0.2.15/LICENSE-MIT": {
+      "size": 1082,
+      "sha256": "016d20f335060a70e79d9fcf8dfaa6201114d65d592211f4bdfb8ae9ca2bc1dc"
+    },
     "assets/licenses/rust/vello_common-0.0.6/LICENSE-APACHE": {
       "size": 10173,
       "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
@@ -1441,6 +2857,134 @@
     "assets/licenses/rust/version_check-0.9.5/LICENSE-MIT": {
       "size": 1085,
       "sha256": "b7e650f3fce5c53249d1cdc608b54df156a97edd636cf9d23498d0cfe7aec63e"
+    },
+    "assets/licenses/rust/walkdir-2.5.0/COPYING": {
+      "size": 126,
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+    },
+    "assets/licenses/rust/walkdir-2.5.0/LICENSE-MIT": {
+      "size": 1081,
+      "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+    },
+    "assets/licenses/rust/walkdir-2.5.0/UNLICENSE": {
+      "size": 1211,
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+    },
+    "assets/licenses/rust/wasi-0.11.1+wasi-snapshot-preview1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/wasi-0.11.1+wasi-snapshot-preview1/LICENSE-Apache-2.0_WITH_LLVM-exception": {
+      "size": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "assets/licenses/rust/wasi-0.11.1+wasi-snapshot-preview1/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/wasip2-1.0.4+wasi-0.2.12/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/wasip2-1.0.4+wasi-0.2.12/LICENSE-Apache-2.0_WITH_LLVM-exception": {
+      "size": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "assets/licenses/rust/wasip2-1.0.4+wasi-0.2.12/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/wasm-bindgen-0.2.129/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/wasm-bindgen-0.2.129/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    "assets/licenses/rust/wasm-bindgen-futures-0.4.79/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/wasm-bindgen-futures-0.4.79/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    "assets/licenses/rust/wasm-bindgen-macro-0.2.129/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/wasm-bindgen-macro-0.2.129/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    "assets/licenses/rust/wasm-bindgen-macro-support-0.2.129/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/wasm-bindgen-macro-support-0.2.129/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    "assets/licenses/rust/wasm-bindgen-shared-0.2.129/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/wasm-bindgen-shared-0.2.129/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    "assets/licenses/rust/wayland-backend-0.3.17/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "1cb6f4dee8c649f175736380495f0af0c753c87f22d50931692968bb24bf2161"
+    },
+    "assets/licenses/rust/wayland-client-0.31.15/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "1cb6f4dee8c649f175736380495f0af0c753c87f22d50931692968bb24bf2161"
+    },
+    "assets/licenses/rust/wayland-csd-frame-0.3.0/LICENSE": {
+      "size": 1059,
+      "sha256": "c138726a726ac37bae09d0f8a48e74e8e3aa8a8952fcd10fae0fb224cc1c05f1"
+    },
+    "assets/licenses/rust/wayland-cursor-0.31.14/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "1cb6f4dee8c649f175736380495f0af0c753c87f22d50931692968bb24bf2161"
+    },
+    "assets/licenses/rust/wayland-protocols-0.32.13/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "1cb6f4dee8c649f175736380495f0af0c753c87f22d50931692968bb24bf2161"
+    },
+    "assets/licenses/rust/wayland-protocols-experimental-20250721.0.1/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "1cb6f4dee8c649f175736380495f0af0c753c87f22d50931692968bb24bf2161"
+    },
+    "assets/licenses/rust/wayland-protocols-misc-0.3.12/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "1cb6f4dee8c649f175736380495f0af0c753c87f22d50931692968bb24bf2161"
+    },
+    "assets/licenses/rust/wayland-protocols-plasma-0.3.12/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "1cb6f4dee8c649f175736380495f0af0c753c87f22d50931692968bb24bf2161"
+    },
+    "assets/licenses/rust/wayland-protocols-wlr-0.3.12/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "1cb6f4dee8c649f175736380495f0af0c753c87f22d50931692968bb24bf2161"
+    },
+    "assets/licenses/rust/wayland-scanner-0.31.11/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "1cb6f4dee8c649f175736380495f0af0c753c87f22d50931692968bb24bf2161"
+    },
+    "assets/licenses/rust/wayland-sys-0.31.11/LICENSE.txt": {
+      "size": 1057,
+      "sha256": "1cb6f4dee8c649f175736380495f0af0c753c87f22d50931692968bb24bf2161"
+    },
+    "assets/licenses/rust/web-sys-0.3.106/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/web-sys-0.3.106/LICENSE-MIT": {
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
     },
     "assets/licenses/rust/web-time-1.1.0/LICENSE-APACHE": {
       "size": 11338,
@@ -1479,6 +3023,30 @@
       "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
     },
     "assets/licenses/rust/wgpu-core-29.0.3/LICENSE.MIT": {
+      "size": 1078,
+      "sha256": "dc0d97139e8205818c703741c7be7cb3b96888bd5917b8d6fc6133731e403c21"
+    },
+    "assets/licenses/rust/wgpu-core-deps-apple-29.0.4/LICENSE.APACHE": {
+      "size": 10173,
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    "assets/licenses/rust/wgpu-core-deps-apple-29.0.4/LICENSE.MIT": {
+      "size": 1078,
+      "sha256": "dc0d97139e8205818c703741c7be7cb3b96888bd5917b8d6fc6133731e403c21"
+    },
+    "assets/licenses/rust/wgpu-core-deps-emscripten-29.0.4/LICENSE.APACHE": {
+      "size": 10173,
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    "assets/licenses/rust/wgpu-core-deps-emscripten-29.0.4/LICENSE.MIT": {
+      "size": 1078,
+      "sha256": "dc0d97139e8205818c703741c7be7cb3b96888bd5917b8d6fc6133731e403c21"
+    },
+    "assets/licenses/rust/wgpu-core-deps-wasm-29.0.4/LICENSE.APACHE": {
+      "size": 10173,
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    "assets/licenses/rust/wgpu-core-deps-wasm-29.0.4/LICENSE.MIT": {
       "size": 1078,
       "sha256": "dc0d97139e8205818c703741c7be7cb3b96888bd5917b8d6fc6133731e403c21"
     },
@@ -1614,6 +3182,14 @@
       "size": 1141,
       "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
     },
+    "assets/licenses/rust/windows-sys-0.59.0/license-apache-2.0": {
+      "size": 11351,
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+    },
+    "assets/licenses/rust/windows-sys-0.59.0/license-mit": {
+      "size": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
     "assets/licenses/rust/windows-sys-0.61.2/license-apache-2.0": {
       "size": 11351,
       "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
@@ -1638,11 +3214,59 @@
       "size": 1141,
       "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
     },
+    "assets/licenses/rust/windows_aarch64_gnullvm-0.52.6/license-apache-2.0": {
+      "size": 11351,
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+    },
+    "assets/licenses/rust/windows_aarch64_gnullvm-0.52.6/license-mit": {
+      "size": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    "assets/licenses/rust/windows_aarch64_msvc-0.52.6/license-apache-2.0": {
+      "size": 11351,
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+    },
+    "assets/licenses/rust/windows_aarch64_msvc-0.52.6/license-mit": {
+      "size": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    "assets/licenses/rust/windows_i686_gnu-0.52.6/license-apache-2.0": {
+      "size": 11351,
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+    },
+    "assets/licenses/rust/windows_i686_gnu-0.52.6/license-mit": {
+      "size": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    "assets/licenses/rust/windows_i686_gnullvm-0.52.6/license-apache-2.0": {
+      "size": 11351,
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+    },
+    "assets/licenses/rust/windows_i686_gnullvm-0.52.6/license-mit": {
+      "size": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    "assets/licenses/rust/windows_i686_msvc-0.52.6/license-apache-2.0": {
+      "size": 11351,
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+    },
+    "assets/licenses/rust/windows_i686_msvc-0.52.6/license-mit": {
+      "size": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
     "assets/licenses/rust/windows_x86_64_gnu-0.52.6/license-apache-2.0": {
       "size": 11351,
       "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
     },
     "assets/licenses/rust/windows_x86_64_gnu-0.52.6/license-mit": {
+      "size": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    "assets/licenses/rust/windows_x86_64_gnullvm-0.52.6/license-apache-2.0": {
+      "size": 11351,
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+    },
+    "assets/licenses/rust/windows_x86_64_gnullvm-0.52.6/license-mit": {
       "size": 1141,
       "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
     },
@@ -1658,13 +3282,85 @@
       "size": 11323,
       "sha256": "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
     },
+    "assets/licenses/rust/winnow-1.0.4/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "cb5aedb296c5246d1f22e9099f925a65146f9f0d6b4eebba97fd27a6cdbbab2d"
+    },
+    "assets/licenses/rust/wit-bindgen-0.57.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/wit-bindgen-0.57.1/LICENSE-Apache-2.0_WITH_LLVM-exception": {
+      "size": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "assets/licenses/rust/wit-bindgen-0.57.1/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
     "assets/licenses/rust/writeable-0.6.4/LICENSE": {
       "size": 2195,
       "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
     },
+    "assets/licenses/rust/x11-dl-2.21.0/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/x11rb-0.13.2/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "assets/licenses/rust/x11rb-0.13.2/LICENSE-MIT": {
+      "size": 1058,
+      "sha256": "a72561f47c1f665535930f606739d9098a6186802d5e2e8ec491faf00f4add5b"
+    },
+    "assets/licenses/rust/x11rb-protocol-0.13.2/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "assets/licenses/rust/x11rb-protocol-0.13.2/LICENSE-MIT": {
+      "size": 1058,
+      "sha256": "a72561f47c1f665535930f606739d9098a6186802d5e2e8ec491faf00f4add5b"
+    },
+    "assets/licenses/rust/x509-parser-0.18.1/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/x509-parser-0.18.1/LICENSE-MIT": {
+      "size": 1060,
+      "sha256": "a5c61b93b6ee1d104af9920cf020ff3c7efe818e31fe562c72261847a728f513"
+    },
+    "assets/licenses/rust/xcursor-0.3.11/LICENSE": {
+      "size": 1073,
+      "sha256": "31dc8e96da19f1bb02bb4b6cd18d35c50287fa778c4722efd349ae2f2d5938be"
+    },
+    "assets/licenses/rust/xkbcommon-dl-0.4.2/LICENSE": {
+      "size": 1082,
+      "sha256": "d1459611105ccc285fd21dec180864b33490d946150356599bd3105e40705861"
+    },
+    "assets/licenses/rust/xkeysym-0.2.1/LICENSE-APACHE": {
+      "size": 11347,
+      "sha256": "d4aca2f5936fa638b062f0585df37eec086ca8620d437b2d6be2c95f01199d1a"
+    },
+    "assets/licenses/rust/xkeysym-0.2.1/LICENSE-MIT": {
+      "size": 1060,
+      "sha256": "875e64a5df9f892ebd29c71ad0b58a765b5789d7e9142aa70ec07fae74a67686"
+    },
+    "assets/licenses/rust/xkeysym-0.2.1/LICENSE-ZLIB": {
+      "size": 845,
+      "sha256": "319736510aa7dbd6f49546f6ee57c787dbe2c7dfa0507dfbd543375f86a4416d"
+    },
     "assets/licenses/rust/xml-rs-0.8.29/LICENSE": {
       "size": 1083,
       "sha256": "0dc18d924dc0a5f41172a393012843a5eaaef338e795b3645da9cc3b6068220b"
+    },
+    "assets/licenses/rust/yasna-0.6.0/LICENSE-APACHE": {
+      "size": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "assets/licenses/rust/yasna-0.6.0/LICENSE-MIT": {
+      "size": 1055,
+      "sha256": "2a7df90e60fd5512b8bca35d3ce90e068f21c52d962855053fd1d9e2e7ca0f16"
     },
     "assets/licenses/rust/yoke-0.8.3/LICENSE": {
       "size": 2195,
@@ -1673,6 +3369,34 @@
     "assets/licenses/rust/yoke-derive-0.8.4/LICENSE": {
       "size": 2195,
       "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "assets/licenses/rust/zbus-5.19.0/LICENSE": {
+      "size": 1080,
+      "sha256": "260e4ff3fc493695880c90774283eb1e3d018f898fabe655bbd52dd2cbd2fcad"
+    },
+    "assets/licenses/rust/zbus-lockstep-0.5.2/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/zbus-lockstep-macros-0.5.2/LICENSE-MIT": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "assets/licenses/rust/zbus_macros-5.19.0/LICENSE": {
+      "size": 1080,
+      "sha256": "260e4ff3fc493695880c90774283eb1e3d018f898fabe655bbd52dd2cbd2fcad"
+    },
+    "assets/licenses/rust/zbus_names-4.3.5/LICENSE": {
+      "size": 1080,
+      "sha256": "260e4ff3fc493695880c90774283eb1e3d018f898fabe655bbd52dd2cbd2fcad"
+    },
+    "assets/licenses/rust/zbus_xml-5.2.1/LICENSE": {
+      "size": 1080,
+      "sha256": "260e4ff3fc493695880c90774283eb1e3d018f898fabe655bbd52dd2cbd2fcad"
+    },
+    "assets/licenses/rust/zcheapstr-1.1.0/LICENSE": {
+      "size": 1085,
+      "sha256": "59871bb1612f8a0569655c10b995636827eceab42c6578cebdc45ad2922e0142"
     },
     "assets/licenses/rust/zerocopy-0.8.63/LICENSE-APACHE": {
       "size": 11350,
@@ -1705,6 +3429,14 @@
     "assets/licenses/rust/zerofrom-derive-0.1.8/LICENSE": {
       "size": 2195,
       "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "assets/licenses/rust/zeroize-1.9.1/LICENSE-APACHE": {
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "assets/licenses/rust/zeroize-1.9.1/LICENSE-MIT": {
+      "size": 1082,
+      "sha256": "8c7516d4b27b1e495be5e38b612298b63de48d05f49cdac94f70f3cd70f8864b"
     },
     "assets/licenses/rust/zerotrie-0.2.5/LICENSE": {
       "size": 2195,
@@ -1758,61 +3490,17 @@
       "size": 859,
       "sha256": "d201d14804d3bcd3b944147173175e4abfbd838b7c8069b6bd3452496bf13e6c"
     },
-    "assets/licenses/rust-toolchain/Apache-2.0.txt": {
-      "size": 10280,
-      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    "assets/licenses/rust/zvariant-5.15.1/LICENSE": {
+      "size": 1080,
+      "sha256": "260e4ff3fc493695880c90774283eb1e3d018f898fabe655bbd52dd2cbd2fcad"
     },
-    "assets/licenses/rust-toolchain/BSD-2-Clause.txt": {
-      "size": 1267,
-      "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df"
+    "assets/licenses/rust/zvariant_derive-5.15.1/LICENSE": {
+      "size": 1080,
+      "sha256": "260e4ff3fc493695880c90774283eb1e3d018f898fabe655bbd52dd2cbd2fcad"
     },
-    "assets/licenses/rust-toolchain/CC-BY-SA-4.0.txt": {
-      "size": 20137,
-      "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
-    },
-    "assets/licenses/rust-toolchain/COPYRIGHT-library.html": {
-      "size": 425651,
-      "sha256": "78c163fcec50e64bfd85fedb850c273595602fafa2b41f30f75d4e410b80ee83"
-    },
-    "assets/licenses/rust-toolchain/GCC-exception-3.1.txt": {
-      "size": 3320,
-      "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54"
-    },
-    "assets/licenses/rust-toolchain/GPL-2.0-only.txt": {
-      "size": 17642,
-      "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af"
-    },
-    "assets/licenses/rust-toolchain/GPL-3.0-or-later.txt": {
-      "size": 34795,
-      "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2"
-    },
-    "assets/licenses/rust-toolchain/ISC.txt": {
-      "size": 730,
-      "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381"
-    },
-    "assets/licenses/rust-toolchain/LLVM-exception.txt": {
-      "size": 919,
-      "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e"
-    },
-    "assets/licenses/rust-toolchain/MIT.txt": {
-      "size": 1078,
-      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
-    },
-    "assets/licenses/rust-toolchain/NCSA.txt": {
-      "size": 1676,
-      "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630"
-    },
-    "assets/licenses/rust-toolchain/OFL-1.1.txt": {
-      "size": 4016,
-      "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd"
-    },
-    "assets/licenses/rust-toolchain/Unicode-3.0.txt": {
-      "size": 1995,
-      "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443"
-    },
-    "assets/licenses/THIRD-PARTY-NOTICES.txt": {
-      "size": 1462,
-      "sha256": "e4e23fd6a5974bc78ca7039e8e6c01837da8dcb858e3af17804f20569c022b6e"
+    "assets/licenses/rust/zvariant_utils-4.2.0/LICENSE": {
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
     },
     "assets/math-reference.json": {
       "size": 65337,
@@ -1825,6 +3513,14 @@
     "assets/models/mmproj-Q8_0.gguf": {
       "size": 554821120,
       "sha256": "90e7b0238009e2954f856f2081dcf7f35af026b64c765e98f4777053e1754460"
+    },
+    "assets/pdf-text/pdfium.dll": {
+      "size": 7397168,
+      "sha256": "3ade5bbf384e2ad25ab8766bf0901583a98523a1cc3e2633ca040602e9f67d3c"
+    },
+    "assets/runtimes/cpu/LICENSE-LLVM-OpenMP": {
+      "size": 19741,
+      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
     },
     "assets/runtimes/cpu/ggml-base.dll": {
       "size": 803840,
@@ -1898,10 +3594,6 @@
       "size": 768000,
       "sha256": "a12116ba72d1d6820407cf30be23da04ce79d6bb8a71a5ee71759c5a1faa6f1c"
     },
-    "assets/runtimes/cpu/LICENSE-LLVM-OpenMP": {
-      "size": 19741,
-      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
-    },
     "assets/runtimes/cpu/llama-batched-bench-impl.dll": {
       "size": 61952,
       "sha256": "776d6ae9bb0f8f1c2b0f792add74bec1757ed28a8bfaeb32e743733918606ca8"
@@ -1962,6 +3654,10 @@
       "size": 49792,
       "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
     },
+    "assets/runtimes/cuda/LICENSE-LLVM-OpenMP": {
+      "size": 19741,
+      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+    },
     "assets/runtimes/cuda/cublas64_12.dll": {
       "size": 100033536,
       "sha256": "e40202fe4223c1cd2d2dce7beec59e1ed61c7801bd827309183be9b50e358f4c"
@@ -1976,135 +3672,131 @@
     },
     "assets/runtimes/cuda/ggml-base.dll": {
       "size": 803840,
-      "sha256": "c37155612dc0a3ade654c9196d5f17670b3fed4c2871769da975f59744483814"
+      "sha256": "8d4f4b5b3433a9547d250504067962f90b100af4215553fdaf02d0c84bc3aafa"
     },
     "assets/runtimes/cuda/ggml-cpu-alderlake.dll": {
       "size": 1415680,
-      "sha256": "dc5a80f125c9182d9606e515337dd05a8da34695d55276687c5f53ed1175036a"
+      "sha256": "0111a1f4c0c9c62cccfcd0fed6ad0ba5417a0dafad8675f94bc41e60c33cc9da"
     },
     "assets/runtimes/cuda/ggml-cpu-cannonlake.dll": {
       "size": 1611264,
-      "sha256": "62101d2a55ac521753d1f16574f4a289f49f85e37bfd27d1e1aad14c7cfa5eca"
+      "sha256": "230a083e2c3187c2526fe7c58ec3aa69b810f5076bdb70b508efc58fffd0adb8"
     },
     "assets/runtimes/cuda/ggml-cpu-cascadelake.dll": {
       "size": 1584128,
-      "sha256": "88d1e562303d7fc0c64eadf5aec0f7eec9f05bc37df40b093e22ca1e1db7dd4f"
+      "sha256": "5e4c84b29c0e4ee56fe42fca1863b7f08f49864783a58e9882e5c8e5b8d97a04"
     },
     "assets/runtimes/cuda/ggml-cpu-cooperlake.dll": {
       "size": 1593856,
-      "sha256": "4dd09238ea63d8c9e6238e6637490ed1c242244bade181282a5895c5febea189"
+      "sha256": "26ae3869d849fef314692392c97c547b96277d8a3f8caab5212f10169e5081b2"
     },
     "assets/runtimes/cuda/ggml-cpu-haswell.dll": {
       "size": 1420800,
-      "sha256": "9422be5994ed25e1522e2f89b0dc1342cae36328cdf1face4a6617b349f2c31a"
+      "sha256": "7a926f1ebc20c32050e32f51695760a46061e04d11c07bdc1099e88b4130bff0"
     },
     "assets/runtimes/cuda/ggml-cpu-icelake.dll": {
       "size": 1590784,
-      "sha256": "8669668455f44d43a7ea3e4732188b5f72a5a076624aa3d9c7e59ce5853bd425"
+      "sha256": "e81367eda8a64d8e4f67c5a1c2f2e307b4cc4f84278944d47952d5b0332233b4"
     },
     "assets/runtimes/cuda/ggml-cpu-ivybridge.dll": {
       "size": 1302016,
-      "sha256": "2ae64ee0435639d1600295f4ee4ae93f009cacc11a9639296f754a4688a77edc"
+      "sha256": "e572ac7e5bcae9a0e50860e89de8817d30b1959cfc117354f8b604a9f1914f78"
     },
     "assets/runtimes/cuda/ggml-cpu-piledriver.dll": {
       "size": 1294848,
-      "sha256": "a274a76f625637275b3cb77ee5ef776e17bc7c56660f904927db8658be852165"
+      "sha256": "9200d32fb394b285a56554e5e3c38d5338b3074bac1dfc97327542844597630b"
     },
     "assets/runtimes/cuda/ggml-cpu-sandybridge.dll": {
       "size": 1291776,
-      "sha256": "9db3420ede2b1c7869e25889368cd29a3ddb3b76ea8d822bef492a4553e0751b"
+      "sha256": "9faa9766ce77b9d9b604d92c1d820c48bd1ded464c108a61cfb60b20af79f2fe"
     },
     "assets/runtimes/cuda/ggml-cpu-sapphirerapids.dll": {
       "size": 1870336,
-      "sha256": "89294c1a82619c7a42572b5a6c2580602920a1e0d6fc59fbfd286c11b216896e"
+      "sha256": "773a6b85995b797403e4280143817aeccd0bc3abfcb18e5b0a83fc384e37669b"
     },
     "assets/runtimes/cuda/ggml-cpu-skylakex.dll": {
       "size": 1604096,
-      "sha256": "1be3570c4398e8e657e53bafe2dc60a52c29afe394c2fbcf231ce9ee0cf7c32c"
+      "sha256": "807f47674989f4d1dd4b02b169dcec170a225378fa4b6f97a89760e50dd8c2cb"
     },
     "assets/runtimes/cuda/ggml-cpu-sse42.dll": {
       "size": 917504,
-      "sha256": "7b2e111c6b3323b9b6d6dee144e7c90c26ef07f8a915c77cba9bf4f0f9c82d03"
+      "sha256": "46386304581739a241f50520d0727fcf83b3e9061c8e8faa6bd27c5f92e3639e"
     },
     "assets/runtimes/cuda/ggml-cpu-x64.dll": {
       "size": 910336,
-      "sha256": "a946aec3e3f66bbec4da02b14d8da89f25a99297142ddaccf0ae818b35cf2d7d"
+      "sha256": "c1e1cf78095854b27cd1a39f40f6a1161ac11c47152f9247da4124f0e6b0582b"
     },
     "assets/runtimes/cuda/ggml-cpu-zen4.dll": {
       "size": 1600512,
-      "sha256": "8352e1e9f98b2f2c6f7ca8de51691a6844c55515d16bdbdea74e16aa53882cf9"
+      "sha256": "ed9e68718ebe7570cb57c643a5a250fc5e1e1b904a6fbb5cd7ca76796dbf22bb"
     },
     "assets/runtimes/cuda/ggml-cuda.dll": {
-      "size": 577119744,
-      "sha256": "60a970a74832fd986e0e176110e467dbfc4b81ab2d99f9299d451ebfcf7789a8"
+      "size": 577337344,
+      "sha256": "e22d3defdb7162d25c35a225454268e7bd76f111d57336af78a587a5fc8e84fd"
     },
     "assets/runtimes/cuda/ggml-rpc.dll": {
       "size": 231424,
-      "sha256": "ebf31624183ded416a32506f8aee725e64e0af157142a72c54bee4a9826431e0"
+      "sha256": "1641c98591a5a7690259397b604b9e0874b1772c284e2b08a94f4364437b378d"
     },
     "assets/runtimes/cuda/ggml.dll": {
       "size": 78848,
-      "sha256": "19406e5cdca3119e600a87fbfcc7bd5447200739f2ad0ad531c019a8d912a6dc"
+      "sha256": "deab740f4f7c9e19ed3ebcf54a4b4b790d59ec27eefd6cb0ce9b9bb205b992b8"
     },
     "assets/runtimes/cuda/libomp.dll": {
       "size": 768000,
       "sha256": "a12116ba72d1d6820407cf30be23da04ce79d6bb8a71a5ee71759c5a1faa6f1c"
     },
-    "assets/runtimes/cuda/LICENSE-LLVM-OpenMP": {
-      "size": 19741,
-      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
-    },
     "assets/runtimes/cuda/llama-batched-bench-impl.dll": {
       "size": 61952,
-      "sha256": "776d6ae9bb0f8f1c2b0f792add74bec1757ed28a8bfaeb32e743733918606ca8"
+      "sha256": "7ff0e1bb58acf05ddc013e3b4330df348bdf6aaca92e0b41c17ddfd29d676489"
     },
     "assets/runtimes/cuda/llama-bench-impl.dll": {
       "size": 404480,
-      "sha256": "6a4ea6201d850add85018b3c1fd5a1695e2b7eb1e04edf3ad3c4c4c96aac5b7f"
+      "sha256": "1d93ff53e6586d5d8ba98a4072fe2334799757c654c6ac21430e8f65ea051203"
     },
     "assets/runtimes/cuda/llama-cli-impl.dll": {
-      "size": 3345408,
-      "sha256": "bcf082781022b603bc9ba1c7b6ecf44ad723ddc8fd400dcd8109dea9eaffcbf1"
+      "size": 3346944,
+      "sha256": "217e85b2bba62a05deec8ab11e3f3d4dc4c88fa182474b2cf3604835a681f5bc"
     },
     "assets/runtimes/cuda/llama-common.dll": {
-      "size": 8187904,
-      "sha256": "bfee1b3ae00f50d2ad09c812ba9d618261cb8894a79666ac1fbe61cf0d59b0b7"
+      "size": 8189952,
+      "sha256": "289268d9bc1a5715bb6d8f088aa0e5522abe606af62fe7d07bfe2cd02d003cbf"
     },
     "assets/runtimes/cuda/llama-completion-impl.dll": {
       "size": 140800,
-      "sha256": "2167cda0b75a6ab3babe16fcb83f3729b08ad82559fd0feb7e4b23b253fefbaa"
+      "sha256": "3b2949f00e030a4ded194af92316fbba736bcd9bf6c1c80a3c0a17b550acbb1a"
     },
     "assets/runtimes/cuda/llama-fit-params-impl.dll": {
-      "size": 43008,
-      "sha256": "86fbe95485d9f2a4fb126119924c5fa0c6d6dd3eaf2c0c886e39e6e5c792c108"
+      "size": 43520,
+      "sha256": "4719b1d73c4b85f6377f97ba4f7fef06f0777a18e6e1a0588d1a1f78ba1fa49d"
     },
     "assets/runtimes/cuda/llama-perplexity-impl.dll": {
       "size": 197632,
-      "sha256": "ed0ed42f58020c1c2eed5b064e3f419399a86d2ffa2885fd5b4915af49fc0ffc"
+      "sha256": "f76aa7fd659b56ea8eb40ae118fec9905621bbd837f064ef97639a3552ea21a9"
     },
     "assets/runtimes/cuda/llama-quantize-impl.dll": {
       "size": 137216,
-      "sha256": "34540941ae9a1472bf8c3d53fb35792169ef2f6bbde608c00c3078f605388d78"
+      "sha256": "acadac900bd4a40c0e68d481ff2d3830afab6242ae2befa9e12bff52d54e9d55"
     },
     "assets/runtimes/cuda/llama-server-impl.dll": {
-      "size": 9377280,
-      "sha256": "982ac645998fa1da9f41bc9e3909a8f3d30cead914937c86fe153540613eed1d"
+      "size": 9406464,
+      "sha256": "d66eae336b1a66d9c98253640f498be9f16f8587929812eece837f85955bbc24"
     },
     "assets/runtimes/cuda/llama-server.exe": {
       "size": 9216,
-      "sha256": "0f028a8d938d7d99757f83ef903b5654d11e1db285d3c7e241257cb3ce4edd49"
+      "sha256": "b409f530dac56ff1e3d91071cdaaccb08d5e2653a8adc60e5b0b37af3a12ff4f"
     },
     "assets/runtimes/cuda/llama.dll": {
-      "size": 3582976,
-      "sha256": "c7440694ed4068cda2f34bbbd762992d838e5ff0e0989b9f03b5ce8fd511cd24"
+      "size": 3587584,
+      "sha256": "3c4a0536b55aa7a9179a0876c8347212c97fdd7b547fbea285f2d79e96ac8236"
     },
     "assets/runtimes/cuda/msvcp140.dll": {
       "size": 557728,
       "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
     },
     "assets/runtimes/cuda/mtmd.dll": {
-      "size": 1905664,
-      "sha256": "3aa95dcda3e6396e3e27f065756bd5ae0d654400a4a1e651ecf4ec58d424daaf"
+      "size": 1907200,
+      "sha256": "5482d3c0ad9362ee2086d26b020a314a453bd4051d6222bf431d655c6a0dde9e"
     },
     "assets/runtimes/cuda/vcruntime140.dll": {
       "size": 124544,
@@ -2113,6 +3805,10 @@
     "assets/runtimes/cuda/vcruntime140_1.dll": {
       "size": 49792,
       "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+    },
+    "assets/runtimes/vulkan/LICENSE-LLVM-OpenMP": {
+      "size": 19741,
+      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
     },
     "assets/runtimes/vulkan/ggml-base.dll": {
       "size": 803840,
@@ -2190,10 +3886,6 @@
       "size": 768000,
       "sha256": "a12116ba72d1d6820407cf30be23da04ce79d6bb8a71a5ee71759c5a1faa6f1c"
     },
-    "assets/runtimes/vulkan/LICENSE-LLVM-OpenMP": {
-      "size": 19741,
-      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
-    },
     "assets/runtimes/vulkan/llama-batched-bench-impl.dll": {
       "size": 61952,
       "sha256": "776d6ae9bb0f8f1c2b0f792add74bec1757ed28a8bfaeb32e743733918606ca8"
@@ -2254,6 +3946,10 @@
       "size": 49792,
       "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
     },
+    "assets/style-models/README.txt": {
+      "size": 823,
+      "sha256": "307f30ea05806c76b461a39396d3cbdbf3757ac6ebd09753ec30613c7c13f4b5"
+    },
     "assets/style-models/artist-style-adapter.npz": {
       "size": 4732122,
       "sha256": "5b585837b07b1f7475dd4293f405ce4894b6fe8064d8befa6f7c6b1ca522c0e9"
@@ -2293,10 +3989,6 @@
     "assets/style-models/probe-text.npy": {
       "size": 6272,
       "sha256": "cfeae90e65fac55b620aa88ad1e4779dace9f0c2792e6511f14876685d6e0767"
-    },
-    "assets/style-models/README.txt": {
-      "size": 823,
-      "sha256": "307f30ea05806c76b461a39396d3cbdbf3757ac6ebd09753ec30613c7c13f4b5"
     },
     "assets/style-models/report.html": {
       "size": 3026,

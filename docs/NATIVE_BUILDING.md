@@ -16,7 +16,7 @@ Run the commands below from `native/`.
 
 ## Recover resources
 
-Download the matching [desktop EXE](https://github.com/Y1-studio/Refseek/releases/tag/v2.2.0), then recover its resources:
+Compilation works without the model bundle. For a standalone package, recover the resources from the matching Desktop 2.5.0 executable or use a verified local resource directory. The 2.2.0 bundle has different runtime files.
 
 ```powershell
 python tooling/prepare-assets.py --from-exe "C:\Downloads\Refseek-Desktop.exe"
@@ -33,6 +33,8 @@ The script copies resources into `assets/`, checks every file against `resource-
 `assets/assets-manifest.json` records the public model/runtime URLs and hashes. Those downloads don't contain Refseek's trained adapters and probes, so they aren't a substitute for the complete matching bundle.
 
 ## Compile and run
+
+The script compiles the GNU Windows release with locked dependencies and all optional features off. Use `-CargoHome` and `-TargetDir` with absolute paths for build directories outside the source tree. Use `-OutputPath` with `-Package` to select a different EXE destination.
 
 ```powershell
 .\build.ps1
@@ -67,7 +69,7 @@ To select another Python interpreter:
 .\build.ps1 -Package -Python "C:\Tools\Python312\python.exe"
 ```
 
-`tooling/package.py` appends the verified resources to the native binary and writes `Refseek-Desktop.exe` and `build-manifest.json` here. Keep component notices with the recovered resources. The packager also collects available Rust dependency licenses from the local registry.
+`tooling/package.py` appends the verified resources to the native binary and writes `Refseek-Desktop.exe` here. It prints the file size and SHA-256 after verifying the archive. Keep component notices with the recovered resources. The lock includes the Rust dependency notices. When changing dependencies, update the notices and resource lock together.
 
 On first launch the EXE extracts resources beside itself and reuses them on later launches. It tries CUDA, Vulkan, then CPU, accepting a device only after text and image compatibility checks. On closing, it stops its own model process.
 

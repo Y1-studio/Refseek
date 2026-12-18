@@ -1,10 +1,12 @@
 # Browser guide
 
+> **Deprecated since Desktop 2.5.0.** This guide covers the standalone Python Browser 2.2.0. For new setups, use the [Rust web server](../docs/RELEASE_NOTES.md). Keep your old installation and backups until you have rebuilt your index and accounts in Desktop.
+
 Refseek Browser opens a search page on your computer in your usual browser. A separate launcher window loads the model and keeps it running.
 
 ## Open and index
 
-Download [Refseek-Browser.exe](https://github.com/Y1-studio/Refseek/releases/latest/download/Refseek-Browser.exe), put it in its own folder, and double-click it. An `.exe` is a Windows application file; you don't need to install Python.
+Download [Refseek-Browser.exe](https://github.com/Y1-studio/Refseek/releases/download/v2.2.0/Refseek-Browser.exe), put it in its own folder, and double-click it. An `.exe` is a Windows application file; you don't need to install Python.
 
 Choose your access mode and tunnel address in the launcher, then click **Start**. Refseek loads the model and opens the search page. Keep the launcher open while searching. The app extracts its included files on each launch, so leave several gigabytes free for temporary resources. It tries CUDA, Vulkan, then CPU using your installed graphics drivers.
 
@@ -24,11 +26,11 @@ With a reference, choose an aspect such as **Subject**, **Style**, or **Pose**. 
 
 When using words and an image, move the slider between **text** and **image** to balance their influence. The display shows their percentages. **Aspect strength** sets how much the selected feature influences matching.
 
-Open **Refine search · extra terms & exclusions** and click **+ want** for more descriptions. For text-only queries, **match all** combines them, while **match any** uses the best individual match. With an image, the descriptions are combined before the text/image blend.
+Open **Refine search Â· extra terms & exclusions** and click **+ want** for more descriptions. For text-only queries, **match all** combines them, while **match any** uses the best individual match. With an image, the descriptions are combined before the text/image blend.
 
-For a negative image, click **Choose ignore-image** under **Refine search** or **Use negative** in a result preview. It lowers the rank of pictures that resemble that example. The number beside the image sets the strength. Use the **×** beside its preview to remove it.
+For a negative image, click **Choose ignore-image** under **Refine search** or **Use negative** in a result preview. It lowers the rank of pictures that resemble that example. The number beside the image sets the strength. Use the **Ã—** beside its preview to remove it.
 
-Enter unwanted concepts in **Exclude…** inside Refine. Open **Folders and subfolders** and click **+** beside an indexed root to see its children. Use **Include** and **Skip** to control which branches are searched. Deeper rules take precedence. **Search all folders** clears these rules and repeats the search.
+Enter unwanted concepts in **Excludeâ€¦** inside Refine. Open **Folders and subfolders** and click **+** beside an indexed root to see its children. Use **Include** and **Skip** to control which branches are searched. Deeper rules take precedence. **Search all folders** clears these rules and repeats the search.
 
 ## Preview and close
 
@@ -90,7 +92,7 @@ Replace `refseek.example.lan` with a hostname or LAN address that resolves to th
 
 Use **Account mode** and run `cloudflared` on the same computer as Refseek. For a Quick Tunnel, point it at the local address shown in the launcher, for example `cloudflared tunnel --url http://127.0.0.1:8088`. Keep Cloudflare's default Host header handling.
 
-Click **Cloudflare tunnel…** in the Refseek launcher and paste the public HTTPS address Cloudflare prints, then click **Start**. Use that public address to sign in. If a Quick Tunnel gives you a different address, update it in the launcher. Changes made after Refseek has started require a restart. [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
+Click **Cloudflare tunnelâ€¦** in the Refseek launcher and paste the public HTTPS address Cloudflare prints, then click **Start**. Use that public address to sign in. If a Quick Tunnel gives you a different address, update it in the launcher. Changes made after Refseek has started require a restart. [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 
 ## Troubleshooting
 
@@ -99,9 +101,9 @@ Click **Cloudflare tunnel…** in the Refseek launcher and paste the public HTTP
 - **Results don't match what you wanted:** clear old references and exclusions, simplify the description, or change the selected aspect.
 - **A file was skipped:** check the indexing details and logs. Export layered artwork as PNG or JPEG; incomplete or damaged files still need replacing.
 
-The [desktop guide](USER_GUIDE.md) explains the shared search ideas in more detail. Its [screenshots](screenshots/README.md) show the Rust interface, whose layout differs from the browser app.
+The [desktop guide](USER_GUIDE.md) explains the shared search ideas in more detail. The Desktop and Browser layouts differ.
 
-[Overview](../README.md) · [Python build instructions](../python/README.md)
+[Overview](../README.md) Â· [Python build instructions](../python/README.md)
 
 ## Update and verify a folder
 

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Sign in · Refseek</title>
+<style>
+@font-face{font-family:RefseekPixel;src:url('/ui-assets/refseek-pixel.ttf');font-display:swap}
+:root{--bg:#e7edff;--paper:#fffdf3;--ink:#11132b;--muted:#505a78;--line:#7581ad;--blue:#173bff;--field:#fff;--error:#a6254e;color-scheme:light;font-size:18px}
+:root[data-theme=dark]{--bg:#11132b;--paper:#202a4c;--ink:#fffdf3;--muted:#b4c7e1;--line:#86d9ff;--field:#11132b;--error:#ffb2cb;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;min-height:100dvh;padding:clamp(16px,5vw,64px);display:grid;place-items:center}
+main{width:min(100%,980px);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--paper)}
+.titlebar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;background:var(--blue);color:#fff;font:1rem RefseekPixel,monospace}.titlebar span{flex:1}.titlebar button{background:#fff;color:#11132b;min-height:38px;padding:6px 12px;font:inherit;border:1px solid #11132b}
+.content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.intro{padding:clamp(20px,4vw,44px);border-right:1px solid var(--line);background:linear-gradient(155deg,transparent 55%,#173bff18)}
+.brand{font:clamp(24px,4vw,42px) RefseekPixel,monospace;overflow-wrap:anywhere}.intro p{color:var(--muted)}.badge{display:inline-block;border:1px solid var(--line);padding:5px 10px;font-size:.85rem}.form-area{padding:clamp(20px,4vw,44px)}h1{font:1.6rem RefseekPixel,monospace;margin:0 0 12px;overflow-wrap:anywhere}p{margin:0 0 20px}form,label{display:grid;gap:8px}form{gap:20px}input{font:inherit;width:100%;min-width:0;min-height:52px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:10px 12px;border-radius:0}button{cursor:pointer;min-height:44px;padding:8px 12px;font:inherit}button:focus-visible,input:focus-visible{outline:3px solid #49aaff;outline-offset:3px}.password-row{display:flex;gap:8px;min-width:0}.password-row input{flex:1}.password-row button{font:inherit;flex:none;min-width:64px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}#login-submit{width:100%;min-height:52px;font:1.1rem RefseekPixel,monospace;border:1px solid var(--ink);background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--ink)}button:disabled{cursor:wait;opacity:.65}#error{color:var(--error);min-height:1.5em;overflow-wrap:anywhere;margin:0}.hint{font-size:.85rem;color:var(--muted)}footer{border-top:1px solid var(--line);padding:14px 20px;color:var(--muted);font-size:.85rem}
+@media(max-width:680px){.content{grid-template-columns:minmax(0,1fr)}.intro{border-right:0;border-bottom:1px solid var(--line);padding:20px}.intro p{margin-bottom:0}.badge{display:none}.brand{font-size:26px}.form-area{padding:24px 20px}}
+@media(prefers-reduced-motion:no-preference){#login-submit{transition:background .15s}#login-submit:hover{background:#354fff}}
+</style></head><body>
+<main aria-label="Refseek sign in"><div class="titlebar"><span>REFSEEK · SIGN IN</span><button id="login-theme" type="button" aria-label="Switch color theme">Dark mode</button></div>
+<div class="content"><aside class="intro"><div class="brand">Find your next<br>reference.</div><p>Your host's indexed collection, with access set for your account.</p><span class="badge">Private account access</span></aside>
+<section class="form-area"><h1>Welcome back</h1><p>Sign in to open the shared library.</p>
+<section id="personal-choice" hidden><p id="personal-explanation"></p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px"><button type="button" id="choose-create" style="min-height:48px">Create my account</button><button type="button" id="choose-login" style="min-height:48px">Sign in to my account</button></div><button type="button" id="leave-entry">Use a different shared entry</button></section>
+<form id="login" method="post" action="/api/login">
+<label for="login-username">Username<input id="login-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="64"></label>
+<label for="login-password">Password<span class="password-row"><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128"><button id="show-password" type="button" aria-pressed="false" aria-label="Show password">Show</button></span></label>
+<label id="password-confirm-label" hidden>Repeat your new password<input id="password-confirm" type="password" autocomplete="new-password" maxlength="128"></label>
+<button id="login-submit" type="submit">Sign in</button><p id="error" role="alert" aria-live="polite"></p>
+</form><p><button type="button" id="forgot-password">Forgot password?</button></p><p id="recovery-note" hidden>Forgot your password? DM me on Discord for help.</p><p class="hint">Need an account or folder access? Ask the host to check Settings > Manage accounts on the hosting Desktop.</p></section></div>
+<footer id="session-note">Use your Refseek account. Your password is never saved in this page.</footer></main>
+<script nonce="__REFSEEK_NONCE__">
+(()=>{'use strict';const form=document.getElementById('login'),message=document.getElementById('error'),submit=document.getElementById('login-submit'),password=document.getElementById('login-password'),theme=document.getElementById('login-theme');
+if(document.documentElement.dataset.server==='public')document.getElementById('session-note').textContent='Sign in again after the server restarts. You can log out at any time from the main tabs.';
+let dark=matchMedia('(prefers-color-scheme: dark)').matches;try{const saved=localStorage.getItem('refseek-login-theme');if(saved)dark=saved==='dark';}catch{}
+function paint(){document.documentElement.dataset.theme=dark?'dark':'light';theme.textContent=dark?'Light mode':'Dark mode';theme.setAttribute('aria-pressed',String(dark));}paint();theme.onclick=()=>{dark=!dark;paint();try{localStorage.setItem('refseek-login-theme',dark?'dark':'light');}catch{}};
+document.getElementById('show-password').onclick=e=>{const show=password.type==='password';password.type=show?'text':'password';e.currentTarget.textContent=show?'Hide':'Show';e.currentTarget.setAttribute('aria-pressed',String(show));e.currentTarget.setAttribute('aria-label',show?'Hide password':'Show password');};
+let create=false,busy=false;
+const confirm=document.getElementById('password-confirm'),confirmLabel=document.getElementById('password-confirm-label');
+const inviteLabel=document.createElement('label');inviteLabel.textContent='Invite key';const invite=document.createElement('input');invite.name='key';invite.type='password';invite.autocomplete='off';invite.maxLength=47;inviteLabel.append(invite);inviteLabel.hidden=true;form.prepend(inviteLabel);
+const change=document.createElement('button');change.type='button';change.textContent='Create an account with an invite key';form.before(change);
+change.onclick=()=>{create=!create;inviteLabel.hidden=!create;invite.required=create;confirmLabel.hidden=!create;confirm.required=create;password.minLength=create?15:0;password.autocomplete=create?'new-password':'current-password';submit.textContent=create?'Create my account':'Sign in';change.textContent=create?'Already have an account? Sign in':'Create an account with an invite key';document.querySelector('h1').textContent=create?'Create your account':'Welcome back';message.textContent='';};
+document.getElementById('personal-choice').hidden=true;
+document.getElementById('forgot-password').onclick=()=>document.getElementById('recovery-note').hidden=false;
+form.onsubmit=async event=>{event.preventDefault();if(busy)return;if(create&&confirm.value!==password.value){message.textContent='The passwords do not match.';return;}busy=true;submit.disabled=true;message.textContent='';
+try{const response=await fetch(create?'/api/invite/redeem':'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:invite.value.trim(),username:form.elements.username.value.trim(),password:password.value})});const result=await response.json().catch(()=>({}));if(response.ok){password.value='';confirm.value='';invite.value='';location.replace('/');return;}message.textContent=result.error||(response.status===429?'Too many attempts. Try again later.':'Could not sign in. Check your details and try again.');}catch{message.textContent='Could not reach the server. Check your connection.';}finally{busy=false;submit.disabled=false;}};
+})();
+</script></body></html>

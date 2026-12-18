@@ -17,6 +17,8 @@ impl Api {
         self.request_inner(path, body, timeout, None)
     }
     fn request_inner(&self, path:&str, body:Option<&Value>, timeout:u64, cancel:Option<&AtomicBool>) -> Res<Value> {
+        let _stage=crate::debug_log::stage("inference_request", ||json!({"endpoint":path,"port":self.port,
+            "timeout_seconds":timeout,"inputs":body.and_then(|b|b["input"].as_array()).map(Vec::len)}));
         let deadline = Instant::now() + Duration::from_secs(timeout);
         let check = || -> Res<()> {
             if cancel.is_some_and(|c|c.load(Ordering::Relaxed)) {

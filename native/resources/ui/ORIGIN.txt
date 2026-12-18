@@ -1,0 +1,1 @@
+Refseek project wordmark and mascot. The wordmark uses the original SVG grid. The mascot export trims transparent margins only.

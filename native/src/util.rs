@@ -1,11 +1,24 @@
-use sha2::{Digest, Sha256};
 use std::{
     fs::{self, File},
-    io::{Read, Write},
+    io::Write,
     path::{Path, PathBuf},
     time::{SystemTime, UNIX_EPOCH},
 };
 pub type Res<T> = Result<T, String>;
+/// Count labels whose English plural is formed by adding "s".
+pub fn counted(n: usize, singular: &str) -> String {
+    let suffix = if n == 1 { "" } else { "s" };
+    format!("{n} {singular}{suffix}")
+}
+
+#[test]
+fn count_labels_agree_with_each_total() {
+    assert_eq!(counted(0, "file"), "0 files");
+    assert_eq!(counted(1, "file"), "1 file");
+    assert_eq!(counted(1, "vector"), "1 vector");
+    assert_eq!(counted(2, "vector"), "2 vectors");
+}
+
 pub fn err(e: impl std::fmt::Display) -> String {
     e.to_string()
 }
@@ -24,7 +37,7 @@ pub fn parse_json<T: serde::de::DeserializeOwned>(p: &Path, bytes: &[u8]) -> Res
     })
 }
 pub fn hash(b: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(b))
+    crate::sha256::bytes(b)
 }
 pub fn file_hash(p: &Path) -> Res<String> {
     file_hash_inner(p,None)
@@ -34,17 +47,7 @@ pub fn file_hash_cancellable(p:&Path,cancel:&std::sync::atomic::AtomicBool)->Res
 }
 fn file_hash_inner(p:&Path,cancel:Option<&std::sync::atomic::AtomicBool>)->Res<String>{
     let mut f = File::open(p).map_err(err)?;
-    let mut h = Sha256::new();
-    let mut b = [0u8; 131072];
-    loop {
-        if cancel.is_some_and(|c|c.load(std::sync::atomic::Ordering::Relaxed)) {return Err("File hashing cancelled".into());}
-        let n = f.read(&mut b).map_err(err)?;
-        if n == 0 {
-            break;
-        }
-        h.update(&b[..n]);
-    }
-    Ok(format!("{:x}", h.finalize()))
+    crate::sha256::reader(&mut f,cancel,"File hashing cancelled")
 }
 pub fn stamp() -> u128 {
     SystemTime::now()

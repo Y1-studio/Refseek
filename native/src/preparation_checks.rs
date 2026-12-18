@@ -18,6 +18,7 @@ fn reference(path:&Path)->Res<(String,Vec<u8>)>{
     Ok(("image/jpeg".into(),bytes))
 }
 pub fn run(home:&Path,assets:&Path)->Res<serde_json::Value>{
+    let hash_compatibility=crate::sha256::manual_check()?;
     let base=home.join("verification/preparation").join(stamp().to_string());fs::create_dir_all(&base).map_err(err)?;
     let mut paths=vec![];
     for n in 0..12u32 {
@@ -81,7 +82,7 @@ pub fn run(home:&Path,assets:&Path)->Res<serde_json::Value>{
     let four=rounds.iter().filter(|r|r["requested_workers"]==4).map(|r|r["seconds"].as_f64().unwrap()).sum::<f64>()/2.;
     Ok(serde_json::json!({"passed":isolated && cancelled,"files":paths.len(),"rounds":rounds,
         "one_worker_mean_seconds":one,"four_worker_mean_seconds":four,"preparation_speedup":one/four,
-        "resize_compatibility":compatibility,"cached_digest_identical":true,
+        "resize_compatibility":compatibility,"hash_compatibility":hash_compatibility,"cached_digest_identical":true,
         "transport":transport,"bad_file_isolated":isolated,"cancelled_and_joined":cancelled,
         "cancellation_join_seconds":start.elapsed().as_secs_f64(),"fixture":display_path(&base),
         "note":"Freshly hashes, decodes and resizes 12 distinct full-frame generated images each round. CPU preparation only; no GPU inference or retrieval-quality claim."}))
@@ -96,10 +97,12 @@ fn resize_compatibility()->Res<serde_json::Value>{
         let rgba=image::DynamicImage::ImageRgba8(rgba);
         for img in [rgba.clone(),image::DynamicImage::ImageRgb8(rgba.to_rgb8()),
             image::DynamicImage::ImageLuma8(rgba.to_luma8()),image::DynamicImage::ImageLumaA8(rgba.to_luma_alpha8())] {
-            let reference=img.resize(1024,1024,image::imageops::FilterType::Lanczos3).to_rgb8();
-            for simd in [false,true] {
-                let actual=crate::fast_resize::resize(&img,1024,simd).ok_or("Fast resize missing")?;
-                if actual!=reference {return Err(format!("Resize pixels changed for {:?} {w}x{h} SIMD={simd}",img.color()));}
+            for bound in [500,1024] {
+                let reference=img.resize(bound,bound,image::imageops::FilterType::Lanczos3).to_rgb8();
+                for simd in [false,true] {
+                    let actual=crate::fast_resize::resize(&img,bound,simd).ok_or("Fast resize missing")?;
+                    if actual!=reference {return Err(format!("Resize pixels changed for {:?} {w}x{h} bound={bound} SIMD={simd}",img.color()));}
+                }
             }
             cases.push(serde_json::json!({"width":w,"height":h,"color":format!("{:?}",img.color()),"scalar_and_simd_identical":true}));
         }
